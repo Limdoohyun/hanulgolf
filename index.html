@@ -96,6 +96,8 @@
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-primary { width: 100%; padding: 12px; background: var(--gold); color: #0b1914; border: none; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
     .btn-secondary { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-outline-gold { width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.12); color: var(--gold-light); border: 1px solid var(--gold); border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .btn-green { width: 100%; padding: 12px; background: var(--green-accent); color: #052e16; border: none; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
 
     .seg-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .seg-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--card-border); background: #0b1914; color: var(--text-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -177,13 +179,11 @@
     .edit-card-title { font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
     .edit-actions { display: flex; gap: 8px; margin-top: 16px; }
 
-    /* 사진 확대 라이트박스 */
     #img-lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 10005; flex-direction: column; justify-content: center; align-items: center; padding: 16px; }
     .lightbox-close-btn { position: fixed; top: 16px; right: 16px; background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; }
     #img-lightbox img { max-width: 96%; max-height: 76vh; border-radius: 10px; border: 1.5px solid var(--gold); object-fit: contain; background: #07120e; }
     #img-lightbox-caption { color: var(--gold-light); font-size: 14px; font-weight: 700; margin-top: 10px; text-align: center; }
 
-    /* 뒤로가기 2회 종료 토스트 메시지 */
     #back-exit-toast { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(14px); background: rgba(10, 22, 17, 0.96); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 10010; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.55); }
     #back-exit-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -198,6 +198,8 @@
     .pwa-guide-box { background: var(--card-dark); border: 1.5px solid var(--gold); border-radius: 16px; padding: 22px; max-width: 380px; width: 100%; }
     .pwa-guide-step { background: #0b1914; border: 1px solid var(--card-border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.55; }
     .pwa-guide-step b { color: var(--gold); display: block; margin-bottom: 3px; }
+
+    .settings-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
 
     @media (min-width: 768px) {
       body { max-width: 1140px; border-left: 1px solid var(--card-border); border-right: 1px solid var(--card-border); }
@@ -579,8 +581,39 @@
       </div>
     </div>
 
+    <!-- 12. 관리자 전용: 설정 (CSV 내보내기 + 100% JSON 백업/복구 + 라이브 초기화) -->
     <div id="t-settings" class="tab-pane">
-      <div class="card"><div class="card-title"><span>⚙ 데이터 관리</span></div><button class="btn-primary" style="background:var(--red-accent); color:#fff;" onclick="clearLive()">라이브 스코어보드 전체 초기화</button></div>
+      <div class="admin-single-wrap">
+        <div class="card">
+          <div class="card-title"><span>📊 엑셀(CSV) 한 번에 내보내기</span></div>
+          <div class="settings-desc">
+            회원 명단, 라운딩 전체 성적(18홀 포함), 회비·벌금 내역, 개별 포인트, 공지사항을
+            <b>엑셀용 CSV 파일 1개</b>로 한 번에 내려받습니다. (한글 깨짐 방지 적용)
+          </div>
+          <button class="btn-green" onclick="exportAllCsv()">📥 엑셀(CSV) 통합 내보내기</button>
+        </div>
+
+        <div class="card" style="border-color: var(--gold);">
+          <div class="card-title"><span>💾 전체 백업 & 100% 완전 복구 (.json)</span></div>
+          <div class="settings-desc">
+            골프장 54홀·홀 사진 URL, 라운딩 18홀 상세, 대회 히든홀 설정, 회원, 포인트, 회비까지
+            <b>모든 데이터를 100% 그대로 백업하고 원상 복구</b>할 수 있습니다.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn-primary" onclick="exportFullBackupJson()">💾 전체 백업 파일 저장 (.json)</button>
+            <button class="btn-outline-gold" onclick="document.getElementById('restore-json-input').click()">♻ 백업 파일로 완전 복구 (.json)</button>
+            <input type="file" id="restore-json-input" accept=".json,application/json" style="display:none;" onchange="restoreFullBackupJson(this)">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>⚙ 라이브 데이터 관리</span></div>
+          <div class="settings-desc">
+            현재 진행 중인 실시간 순위표만 비웁니다. (이미 18홀 완료되어 저장된 정식 성적과 벌금은 유지됩니다)
+          </div>
+          <button class="btn-primary" style="background:var(--red-accent); color:#fff;" onclick="clearLive()">라이브 스코어보드 전체 초기화</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -626,27 +659,15 @@
     window.isAdmin = false;
     let deferredPrompt = null;
 
-    // ==========================================
     // 뒤로가기(Back) 방어 및 오버레이 히스토리 관리
-    // ==========================================
-    let baseGuardArmed = false;
-    let overlayStack = [];
-    let ignoreNextPop = false;
-    let lastBackToastAt = 0;
-    let backToastTimer = null;
+    let baseGuardArmed = false, overlayStack = [], ignoreNextPop = false, lastBackToastAt = 0, backToastTimer = null;
 
     function armBaseHistoryGuard() {
       if (baseGuardArmed) return;
       const loginScreen = document.getElementById('login-screen');
       if (loginScreen && loginScreen.style.display !== 'none') return;
-      try {
-        history.replaceState({ hanulRoot: true }, '');
-        history.pushState({ hanulGuard: true }, '');
-        baseGuardArmed = true;
-      } catch(e) {}
+      try { history.replaceState({ hanulRoot: true }, ''); history.pushState({ hanulGuard: true }, ''); baseGuardArmed = true; } catch(e) {}
     }
-
-    // 사용자 첫 터치/클릭 시 기본 화면 뒤로가기 방어막 활성화
     document.addEventListener('pointerdown', armBaseHistoryGuard, { capture: true, passive: true });
     document.addEventListener('click', armBaseHistoryGuard, { capture: true, passive: true });
 
@@ -667,73 +688,43 @@
     };
 
     function hideOverlayByName(name) {
-      if (name === 'lightbox') {
-        document.getElementById('img-lightbox').style.display = 'none';
-      } else if (name === 'edit') {
+      if (name === 'lightbox') document.getElementById('img-lightbox').style.display = 'none';
+      else if (name === 'edit') {
         document.getElementById('edit-modal').style.display = 'none';
         document.getElementById('edit-modal-actions').innerHTML = `<button class="btn-secondary" onclick="closeEditModal()">취소</button><button class="btn-primary" onclick="submitEdit()">저장</button>`;
         if (window._clearCurrentEdit) window._clearCurrentEdit();
-      } else if (name === 'pwaGuide') {
-        document.getElementById('pwa-guide-modal').style.display = 'none';
-      } else if (name === 'achieve') {
-        document.getElementById('achievement-modal').style.display = 'none';
-      }
+      } else if (name === 'pwaGuide') document.getElementById('pwa-guide-modal').style.display = 'none';
+      else if (name === 'achieve') document.getElementById('achievement-modal').style.display = 'none';
     }
 
     function showBackExitToast() {
-      const toast = document.getElementById('back-exit-toast');
-      if (!toast) return;
-      toast.classList.add('show');
-      clearTimeout(backToastTimer);
+      const toast = document.getElementById('back-exit-toast'); if (!toast) return;
+      toast.classList.add('show'); clearTimeout(backToastTimer);
       backToastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
     window.addEventListener('popstate', () => {
-      if (ignoreNextPop) {
-        ignoreNextPop = false;
-        return;
-      }
-      // 1) 열려있는 사진 또는 팝업이 있으면 그것만 닫기
-      if (overlayStack.length > 0) {
-        const top = overlayStack.pop();
-        hideOverlayByName(top);
-        return;
-      }
-      // 2) 로그인 화면이 떠 있으면 그냥 동작
+      if (ignoreNextPop) { ignoreNextPop = false; return; }
+      if (overlayStack.length > 0) { hideOverlayByName(overlayStack.pop()); return; }
       const loginScreen = document.getElementById('login-screen');
       if (loginScreen && loginScreen.style.display !== 'none') return;
-
-      // 3) 기본 화면에서 뒤로가기: 2초 내 재입력 시 종료, 첫 번째는 안내 토스트
       const now = Date.now();
       if (now - lastBackToastAt < 2000) {
-        const toast = document.getElementById('back-exit-toast');
-        if (toast) toast.classList.remove('show');
-        baseGuardArmed = false;
-        try { history.back(); } catch(e) {}
+        const toast = document.getElementById('back-exit-toast'); if (toast) toast.classList.remove('show');
+        baseGuardArmed = false; try { history.back(); } catch(e) {}
       } else {
-        lastBackToastAt = now;
-        showBackExitToast();
+        lastBackToastAt = now; showBackExitToast();
         try { history.pushState({ hanulGuard: true }, ''); } catch(e) {}
       }
     });
 
-    window.closeLightbox = function() {
-      document.getElementById('img-lightbox').style.display = 'none';
-      window.popOverlayState('lightbox');
-    };
-    window.closePwaGuide = function() {
-      document.getElementById('pwa-guide-modal').style.display = 'none';
-      window.popOverlayState('pwaGuide');
-    };
-    window.closeAchieveModal = function() {
-      document.getElementById('achievement-modal').style.display = 'none';
-      window.popOverlayState('achieve');
-    };
+    window.closeLightbox = function() { document.getElementById('img-lightbox').style.display = 'none'; window.popOverlayState('lightbox'); };
+    window.closePwaGuide = function() { document.getElementById('pwa-guide-modal').style.display = 'none'; window.popOverlayState('pwaGuide'); };
+    window.closeAchieveModal = function() { document.getElementById('achievement-modal').style.display = 'none'; window.popOverlayState('achieve'); };
 
     (function setupPWA() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const btn = document.getElementById('pwa-install-btn');
-      if (isStandalone && btn) btn.style.display = 'none';
+      const btn = document.getElementById('pwa-install-btn'); if (isStandalone && btn) btn.style.display = 'none';
       try {
         const cvs = document.createElement('canvas'); cvs.width = 192; cvs.height = 192;
         const ctx = cvs.getContext('2d');
@@ -753,10 +744,7 @@
     function triggerPwaInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choice) => {
-          if (choice.outcome === 'accepted') { const btn = document.getElementById('pwa-install-btn'); if (btn) btn.style.display = 'none'; }
-          deferredPrompt = null;
-        });
+        deferredPrompt.userChoice.then((c) => { if (c.outcome === 'accepted') { const b = document.getElementById('pwa-install-btn'); if (b) b.style.display = 'none'; } deferredPrompt = null; });
       } else {
         document.getElementById('pwa-guide-modal').style.display = 'flex';
         window.pushOverlayState('pwaGuide');
@@ -788,7 +776,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
-    import { getDatabase, ref, onValue, push, remove, update, set } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js";
+    import { getDatabase, ref, onValue, push, remove, update, set, get } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 
     const firebaseConfig = {
@@ -957,13 +945,150 @@
       }
     });
 
+    // ==========================================
+    // CSV 통합 내보내기 & 100% JSON 백업 / 완전 복구
+    // ==========================================
+    const downloadFile = (content, filename, mimeType) => {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+    };
+
+    const csvRow = (cells) => cells.map(v => {
+      const s = String(v ?? '');
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }).join(',');
+
+    window.exportAllCsv = () => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const today = new Date().toISOString().slice(0, 10);
+      const lines = [];
+
+      // 1. 회원 명단 & 누적 포인트
+      lines.push(csvRow(['[1. 회원 명단 및 누적 포인트]']));
+      lines.push(csvRow(['회원명', '직책', '참여횟수', '베스트타수', '등록핸디', '누적포인트']));
+      const mList = Object.entries(memberStats).map(([name, s]) => ({
+        name, role: s.role, count: s.scores.length, best: s.best, regHandi: s.regHandi, pts: memberTotalPoints[name] || 0
+      })).sort((a, b) => a.regHandi - b.regHandi);
+      mList.forEach(m => lines.push(csvRow([m.name, m.role, m.count, m.best, m.regHandi, m.pts])));
+      lines.push('');
+
+      // 2. 전체 라운딩 성적 (18홀 상세 포함)
+      lines.push(csvRow(['[2. 전체 라운딩 성적]']));
+      lines.push(csvRow(['날짜', '골프장', '회원명', '총타수', '적용핸디', '핸디대비', '벌금(동)', ...Array.from({length: 18}, (_, i) => `${i + 1}H`)]));
+      allRounds.forEach(r => {
+        const handi = getEffectiveRoundHandi(r);
+        const vs = Number(r.score) - (72 + handi);
+        const { amount: fine } = calcFineAmount(r);
+        const holeCols = Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '');
+        lines.push(csvRow([r.date, r.course, r.player, r.score, handi, vs, fine, ...holeCols]));
+      });
+      lines.push('');
+
+      // 3. 회비 / 년회비 / 벌금 내역
+      let bal = 0;
+      allFinance.forEach(f => { bal += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); });
+      lines.push(csvRow(['[3. 회비 및 벌금 입출금 내역]', `현재 총 잔액: ${bal.toLocaleString()} 동`]));
+      lines.push(csvRow(['날짜', '구분', '회원명', '내역', '입출금', '금액(동)']));
+      allFinance.forEach(f => {
+        lines.push(csvRow([f.date, f.category || '', f.player || '', f.desc, f.type === 'in' ? '입금(+)' : '출금(-)', f.amount]));
+      });
+      lines.push('');
+
+      // 4. 개별 포인트 내역
+      lines.push(csvRow(['[4. 개별 포인트 지급/차감 내역]']));
+      lines.push(csvRow(['날짜', '회원명', '포인트', '사유']));
+      allPoints.forEach(p => {
+        lines.push(csvRow([p.date, p.player, p.amount, p.reason]));
+      });
+      lines.push('');
+
+      // 5. 동호회 소식
+      lines.push(csvRow(['[5. 동호회 소식/공지]']));
+      lines.push(csvRow(['날짜', '제목', '내용']));
+      allNews.forEach(n => {
+        lines.push(csvRow([n.date || '', n.title, n.body]));
+      });
+
+      const csvContent = '\uFEFF' + lines.join('\r\n');
+      downloadFile(csvContent, `한울골프_통합내역_${today}.csv`, 'text/csv;charset=utf-8;');
+    };
+
+    window.exportFullBackupJson = () => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const today = new Date().toISOString().slice(0, 10);
+      get(ref(db, '/'))
+        .then((snap) => {
+          const backupObj = {
+            app: 'hanul-golf',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: snap.val() || {}
+          };
+          downloadFile(JSON.stringify(backupObj, null, 2), `hanul-golf-backup-${today}.json`, 'application/json;charset=utf-8;');
+          alert('전체 백업 파일(.json)이 다운로드되었습니다.\n이 파일을 보관해 두시면 언제든 100% 원상태로 복구할 수 있습니다.');
+        })
+        .catch(err => alert('백업 생성 실패: ' + err.message));
+    };
+
+    window.restoreFullBackupJson = (inputEl) => {
+      if (!window.isAdmin) { inputEl.value = ''; return alert("관리자 권한이 필요합니다."); }
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || parsed.app !== 'hanul-golf' || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
+            inputEl.value = '';
+            return alert('올바른 한울골프 백업 파일(.json)이 아닙니다.');
+          }
+          const d = parsed.data;
+          const cntMembers = d.members ? Object.keys(d.members).length : 0;
+          const cntRounds = d.rounds ? Object.keys(d.rounds).length : 0;
+          const cntCourses = d.courses ? Object.keys(d.courses).length : 0;
+          const cntFin = d.finance ? Object.keys(d.finance).length : 0;
+          const cntPts = d.points ? Object.keys(d.points).length : 0;
+          const when = parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : '알 수 없음';
+
+          const msg = `백업 날짜: ${when}\n` +
+            `회원 ${cntMembers}명 · 라운딩 ${cntRounds}건 · 골프장 ${cntCourses}개 · 회비 ${cntFin}건 · 포인트 ${cntPts}건\n\n` +
+            `⚠️ 주의: 현재 DB의 모든 데이터를 이 백업 파일 내용으로 덮어씁니다.\n정말 복구할까요?`;
+
+          if (!confirm(msg)) { inputEl.value = ''; return; }
+
+          set(ref(db, '/'), d)
+            .then(() => {
+              inputEl.value = '';
+              alert('✅ 전체 데이터가 백업 시점 상태로 100% 복구되었습니다!');
+            })
+            .catch(err => {
+              inputEl.value = '';
+              alert('복구 실패: ' + err.message);
+            });
+        } catch (err) {
+          inputEl.value = '';
+          alert('파일을 읽을 수 없습니다: ' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    };
+
+    // ==========================================
+    // 공통 유틸 & 기존 로직
+    // ==========================================
     const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const safeKey = (s) => encodeURIComponent(String(s).trim()).replace(/\./g, '%2E');
     const safeImgUrl = (url) => (/^https?:\/\//i.test((url || '').trim()) ? (url || '').trim() : '');
 
     window.openLightbox = (url, caption) => {
-      const safe = safeImgUrl(url);
-      if (!safe) return;
+      const safe = safeImgUrl(url); if (!safe) return;
       document.getElementById('img-lightbox-pic').src = safe;
       document.getElementById('img-lightbox-caption').innerText = caption || '';
       document.getElementById('img-lightbox').style.display = 'flex';
@@ -971,8 +1096,7 @@
     };
 
     const incrementUrlNumber = (url, offset) => {
-      const trimmed = (url || '').trim();
-      if (!trimmed) return '';
+      const trimmed = (url || '').trim(); if (!trimmed) return '';
       const m = trimmed.match(/^(.*?)(\d+)(\.[a-zA-Z0-9]+(?:[?#].*)?)$/);
       if (m) {
         const [, prefix, numStr, suffix] = m, nextNum = Number(numStr) + offset;
@@ -1062,8 +1186,7 @@
     };
 
     const readBuilderSubCourses = (containerId) => {
-      const container = document.getElementById(containerId);
-      if (!container) return [];
+      const container = document.getElementById(containerId); if (!container) return [];
       return Array.from(container.querySelectorAll('.sub-course-box')).map((box, idx) => ({
         name: box.querySelector('.sc-name-inp').value.trim() || DEFAULT_COURSE_LABELS[idx] || `${idx + 1}코스`,
         pars: Array.from(box.querySelectorAll('.sc-par-sel')).map(s => Number(s.value)),
@@ -1071,21 +1194,14 @@
       }));
     };
 
-    window.toggleCourseImgWrap = (btn) => {
-      const wrap = btn.closest('.sub-course-box').querySelector('.sc-imgs-wrap');
-      const isOpen = wrap.classList.toggle('open');
-      btn.innerText = isOpen ? '📷 홀 사진 URL ▲' : '📷 홀 사진 URL ▼';
-    };
-
+    window.toggleCourseImgWrap = (btn) => { const wrap = btn.closest('.sub-course-box').querySelector('.sc-imgs-wrap'), isOpen = wrap.classList.toggle('open'); btn.innerText = isOpen ? '📷 홀 사진 URL ▲' : '📷 홀 사진 URL ▼'; };
     window.autoFillSubCourseUrls = (btn) => {
-      const box = btn.closest('.sub-course-box'), wrap = box.querySelector('.sc-imgs-wrap');
-      wrap.classList.add('open');
+      const box = btn.closest('.sub-course-box'), wrap = box.querySelector('.sc-imgs-wrap'); wrap.classList.add('open');
       const toggleBtn = box.querySelector('.sc-img-toggle-btn'); if (toggleBtn) toggleBtn.innerText = '📷 홀 사진 URL ▲';
       const inputs = Array.from(box.querySelectorAll('.sc-img-inp')), firstUrl = inputs[0]?.value.trim();
       if (!firstUrl) return alert("이 코스의 1H 칸에 첫 번째 사진 주소를 먼저 붙여넣으세요.");
       inputs.forEach((inp, idx) => { inp.value = incrementUrlNumber(firstUrl, idx); });
     };
-
     window.autoFillAllCourseUrls = (containerId) => {
       const container = document.getElementById(containerId); if (!container) return;
       const boxes = Array.from(container.querySelectorAll('.sub-course-box')); if (!boxes.length) return;
@@ -1226,7 +1342,10 @@
       const found = allCourses.find(c => c.key === liveConfig.courseKey);
       if (found && subWrap && fSel && bSel) {
         const subs = normalizeSubCourses(found), opts = subs.map((sc, idx) => `<option value="${idx}">${esc(sc.name)} (Par ${sc.pars.reduce((a,b)=>a+Number(b),0)})</option>`).join('');
-        fSel.innerHTML = opts; bSel.innerHTML = opts; fSel.value = String(Math.min(liveConfig.frontIdx ?? 0, subs.length - 1)); bSel.value = String(Math.min(liveConfig.backIdx ?? (subs.length > 1 ? 1 : 0), subs.length - 1)); subWrap.style.display = 'grid';
+        fSel.innerHTML = opts; bSel.innerHTML = opts;
+        fSel.value = String(Math.min(liveConfig.frontIdx ?? 0, subs.length - 1));
+        bSel.value = String(Math.min(liveConfig.backIdx ?? (subs.length > 1 ? 1 : 0), subs.length - 1));
+        subWrap.style.display = 'grid';
       } else if (subWrap) subWrap.style.display = 'none';
       const pars = liveConfig.pars || DEFAULT_PARS, f = pars.slice(0, 9).reduce((a, b) => a + Number(b), 0), b = pars.slice(9, 18).reduce((a, b) => a + Number(b), 0), infoEl = document.getElementById('live-course-par-info');
       if (infoEl) infoEl.innerText = `선택 코스: ${liveConfig.courseName} · 총 Par ${f + b} (전반 ${f} / 후반 ${b})`;
