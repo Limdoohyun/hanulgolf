@@ -89,6 +89,7 @@
     .btn-del { background: rgba(239, 68, 68, 0.2); color: var(--red-accent); border: 1px solid var(--red-accent); padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
     .btn-sm { background: #0b1914; color: var(--gold-light); border: 1px solid var(--card-border); padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
     .btn-sm.active { background: var(--gold); color: #0b1914; border-color: var(--gold); font-weight: 800; }
+    .btn-sm-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 6px 10px; border-radius: 7px; font-size: 12px; cursor: pointer; font-weight: 800; }
 
     .form-row { margin-bottom: 12px; }
     .form-row label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
@@ -317,7 +318,7 @@
 
     <div id="t-live" class="tab-pane">
       <div class="card">
-        <div class="card-title"><span>⛳ 실시간 라운드 설정</span><span class="live-badge">LIVE AUTO SAVE</span></div>
+        <div class="card-title"><span>⛳ 실시간 라운드 설정</span><span class="live-badge">LIVE</span></div>
         <div class="form-row-2">
           <div class="form-row" style="margin-bottom:8px;"><label>라운드 날짜</label><input type="date" id="live-date-input" onchange="updateLiveConfig(true)"></div>
           <div class="form-row" style="margin-bottom:8px;"><label>골프장 선택</label><select id="live-course-select" onchange="updateLiveConfig(true)"><option value="">기본 코스 (Par 72)</option></select></div>
@@ -331,7 +332,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📝 실시간 스코어 입력</span><span style="font-size:11px; color:var(--text-muted);">18홀 완료 시 정식기록·벌금 자동저장</span></div>
+        <div class="card-title"><span>📝 실시간 스코어 입력</span><span style="font-size:11px; color:var(--text-muted);">실시간 공유 전용 · 경기 후 관리자가 정식 저장</span></div>
         <div class="seg-tabs">
           <button class="seg-btn active" id="btn-mode-single" onclick="setLiveMode('single')">개별 입력</button>
           <button class="seg-btn" id="btn-mode-group" onclick="setLiveMode('group')">조별 입력 (최대 4명)</button>
@@ -383,7 +384,13 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🏆 실시간 순위표</span><span style="font-size:11px; color:var(--text-muted);">이름 클릭 시 1~18홀 상세확인</span></div>
+        <div class="card-title">
+          <div>
+            <span>🏆 실시간 순위표</span>
+            <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">이름 클릭 시 1~18홀 상세확인</span>
+          </div>
+          <button class="btn-sm-green admin-only" onclick="finalizeLiveToRounds()">✅ 18홀 완료자 정식 반영</button>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>순위</th><th>조</th><th>플레이어</th><th>진행</th><th>현재 스코어</th><th class="admin-only">관리</th></tr></thead>
@@ -581,24 +588,17 @@
       </div>
     </div>
 
-    <!-- 12. 관리자 전용: 설정 (CSV 내보내기 + 100% JSON 백업/복구 + 라이브 초기화) -->
     <div id="t-settings" class="tab-pane">
       <div class="admin-single-wrap">
         <div class="card">
           <div class="card-title"><span>📊 엑셀(CSV) 한 번에 내보내기</span></div>
-          <div class="settings-desc">
-            회원 명단, 라운딩 전체 성적(18홀 포함), 회비·벌금 내역, 개별 포인트, 공지사항을
-            <b>엑셀용 CSV 파일 1개</b>로 한 번에 내려받습니다. (한글 깨짐 방지 적용)
-          </div>
+          <div class="settings-desc">회원 명단, 라운딩 전체 성적(18홀 포함), 회비·벌금 내역, 개별 포인트, 공지사항을 <b>엑셀용 CSV 파일 1개</b>로 한 번에 내려받습니다. (한글 깨짐 방지 적용)</div>
           <button class="btn-green" onclick="exportAllCsv()">📥 엑셀(CSV) 통합 내보내기</button>
         </div>
 
         <div class="card" style="border-color: var(--gold);">
           <div class="card-title"><span>💾 전체 백업 & 100% 완전 복구 (.json)</span></div>
-          <div class="settings-desc">
-            골프장 54홀·홀 사진 URL, 라운딩 18홀 상세, 대회 히든홀 설정, 회원, 포인트, 회비까지
-            <b>모든 데이터를 100% 그대로 백업하고 원상 복구</b>할 수 있습니다.
-          </div>
+          <div class="settings-desc">골프장 54홀·홀 사진 URL, 라운딩 18홀 상세, 대회 히든홀 설정, 회원, 포인트, 회비까지 <b>모든 데이터를 100% 그대로 백업하고 원상 복구</b>할 수 있습니다.</div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <button class="btn-primary" onclick="exportFullBackupJson()">💾 전체 백업 파일 저장 (.json)</button>
             <button class="btn-outline-gold" onclick="document.getElementById('restore-json-input').click()">♻ 백업 파일로 완전 복구 (.json)</button>
@@ -608,9 +608,7 @@
 
         <div class="card">
           <div class="card-title"><span>⚙ 라이브 데이터 관리</span></div>
-          <div class="settings-desc">
-            현재 진행 중인 실시간 순위표만 비웁니다. (이미 18홀 완료되어 저장된 정식 성적과 벌금은 유지됩니다)
-          </div>
+          <div class="settings-desc">현재 진행 중인 실시간 순위표만 비웁니다. (이미 정식 반영된 성적과 벌금은 유지됩니다)</div>
           <button class="btn-primary" style="background:var(--red-accent); color:#fff;" onclick="clearLive()">라이브 스코어보드 전체 초기화</button>
         </div>
       </div>
@@ -658,8 +656,6 @@
   <script>
     window.isAdmin = false;
     let deferredPrompt = null;
-
-    // 뒤로가기(Back) 방어 및 오버레이 히스토리 관리
     let baseGuardArmed = false, overlayStack = [], ignoreNextPop = false, lastBackToastAt = 0, backToastTimer = null;
 
     function armBaseHistoryGuard() {
@@ -846,6 +842,28 @@
 
     const stopDbListeners = () => { unsubscribes.forEach(fn => { try { fn(); } catch(e) {} }); unsubscribes = []; dbListenersActive = false; };
 
+    const renderLiveBoard = () => {
+      const sorted = allLive.map(l => ({ ...l, ...getLiveSummary(l) })).sort((a, b) => (a.played === 0 ? 999 : a.diff) - (b.played === 0 ? 999 : b.diff));
+      document.getElementById('live-tbody').innerHTML = sorted.length ? sorted.map((l, i) => {
+        const rDate = l.date || liveConfig.date;
+        const isFinalized = l.played === 18 && allRounds.some(r => r.key === 'auto_' + rDate + '_' + l.key);
+        const statusHtml = l.played === 18
+          ? (isFinalized
+              ? '<span class="sub-note" style="color:var(--green-accent);">✅ 정식반영됨</span>'
+              : '<span class="sub-note" style="color:var(--gold);">🏁 18홀 완료</span>')
+          : '';
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="font-size:11px;color:var(--text-muted);">${esc(l.group || '-')}</td>
+            <td><button onclick="openScorecardModal('live','${l.key}')" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;text-decoration:underline dotted rgba(212,175,55,0.6);">${esc(l.name)}</button>${statusHtml}</td>
+            <td>${l.played}/18H</td>
+            <td style="color:var(--gold);font-weight:700;">${l.diffStr} ${l.played > 0 ? `<span class="sub-note">(${l.totalStrokes}타)</span>` : ''}</td>
+            <td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openScorecardModal('live','${l.key}')">수정</button><button class="btn-del" onclick="deleteLive('${l.key}')">삭제</button></div></td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="6">진행 중인 라이브 기록이 없습니다.</td></tr>';
+    };
+
     const startDbListeners = () => {
       if (dbListenersActive) return;
       dbListenersActive = true;
@@ -865,16 +883,7 @@
       unsubscribes.push(onValue(ref(db, 'live'), (snap) => {
         const data = snap.val();
         allLive = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
-        const sorted = allLive.map(l => ({ ...l, ...getLiveSummary(l) })).sort((a, b) => (a.played === 0 ? 999 : a.diff) - (b.played === 0 ? 999 : b.diff));
-        document.getElementById('live-tbody').innerHTML = sorted.length ? sorted.map((l, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td style="font-size:11px;color:var(--text-muted);">${esc(l.group || '-')}</td>
-            <td><button onclick="openScorecardModal('live','${l.key}')" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;text-decoration:underline dotted rgba(212,175,55,0.6);">${esc(l.name)}</button>${l.played === 18 ? '<span class="sub-note" style="color:var(--green-accent);">✅ 자동저장</span>' : ''}</td>
-            <td>${l.played}/18H</td>
-            <td style="color:var(--gold);font-weight:700;">${l.diffStr} ${l.played > 0 ? `<span class="sub-note">(${l.totalStrokes}타)</span>` : ''}</td>
-            <td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openScorecardModal('live','${l.key}')">수정</button><button class="btn-del" onclick="deleteLive('${l.key}')">삭제</button></div></td>
-          </tr>`).join('') : '<tr><td colspan="6">진행 중인 라이브 기록이 없습니다.</td></tr>';
+        renderLiveBoard();
         renderLiveInputUI();
       }));
 
@@ -897,6 +906,7 @@
       unsubscribes.push(onValue(ref(db, 'rounds'), (snap) => {
         const data = snap.val();
         allRounds = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
+        renderLiveBoard();
         window.renderAll();
       }));
 
@@ -951,137 +961,81 @@
     const downloadFile = (content, filename, mimeType) => {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
       setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
     };
 
-    const csvRow = (cells) => cells.map(v => {
-      const s = String(v ?? '');
-      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    }).join(',');
+    const csvRow = (cells) => cells.map(v => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',');
 
     window.exportAllCsv = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
-      const today = new Date().toISOString().slice(0, 10);
-      const lines = [];
+      const today = new Date().toISOString().slice(0, 10), lines = [];
 
-      // 1. 회원 명단 & 누적 포인트
       lines.push(csvRow(['[1. 회원 명단 및 누적 포인트]']));
       lines.push(csvRow(['회원명', '직책', '참여횟수', '베스트타수', '등록핸디', '누적포인트']));
-      const mList = Object.entries(memberStats).map(([name, s]) => ({
-        name, role: s.role, count: s.scores.length, best: s.best, regHandi: s.regHandi, pts: memberTotalPoints[name] || 0
-      })).sort((a, b) => a.regHandi - b.regHandi);
-      mList.forEach(m => lines.push(csvRow([m.name, m.role, m.count, m.best, m.regHandi, m.pts])));
+      Object.entries(memberStats).map(([name, s]) => ({ name, role: s.role, count: s.scores.length, best: s.best, regHandi: s.regHandi, pts: memberTotalPoints[name] || 0 }))
+        .sort((a, b) => a.regHandi - b.regHandi).forEach(m => lines.push(csvRow([m.name, m.role, m.count, m.best, m.regHandi, m.pts])));
       lines.push('');
 
-      // 2. 전체 라운딩 성적 (18홀 상세 포함)
       lines.push(csvRow(['[2. 전체 라운딩 성적]']));
       lines.push(csvRow(['날짜', '골프장', '회원명', '총타수', '적용핸디', '핸디대비', '벌금(동)', ...Array.from({length: 18}, (_, i) => `${i + 1}H`)]));
       allRounds.forEach(r => {
-        const handi = getEffectiveRoundHandi(r);
-        const vs = Number(r.score) - (72 + handi);
-        const { amount: fine } = calcFineAmount(r);
+        const handi = getEffectiveRoundHandi(r), vs = Number(r.score) - (72 + handi), { amount: fine } = calcFineAmount(r);
         const holeCols = Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '');
         lines.push(csvRow([r.date, r.course, r.player, r.score, handi, vs, fine, ...holeCols]));
       });
       lines.push('');
 
-      // 3. 회비 / 년회비 / 벌금 내역
-      let bal = 0;
-      allFinance.forEach(f => { bal += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); });
+      let bal = 0; allFinance.forEach(f => { bal += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); });
       lines.push(csvRow(['[3. 회비 및 벌금 입출금 내역]', `현재 총 잔액: ${bal.toLocaleString()} 동`]));
       lines.push(csvRow(['날짜', '구분', '회원명', '내역', '입출금', '금액(동)']));
-      allFinance.forEach(f => {
-        lines.push(csvRow([f.date, f.category || '', f.player || '', f.desc, f.type === 'in' ? '입금(+)' : '출금(-)', f.amount]));
-      });
+      allFinance.forEach(f => lines.push(csvRow([f.date, f.category || '', f.player || '', f.desc, f.type === 'in' ? '입금(+)' : '출금(-)', f.amount])));
       lines.push('');
 
-      // 4. 개별 포인트 내역
       lines.push(csvRow(['[4. 개별 포인트 지급/차감 내역]']));
       lines.push(csvRow(['날짜', '회원명', '포인트', '사유']));
-      allPoints.forEach(p => {
-        lines.push(csvRow([p.date, p.player, p.amount, p.reason]));
-      });
+      allPoints.forEach(p => lines.push(csvRow([p.date, p.player, p.amount, p.reason])));
       lines.push('');
 
-      // 5. 동호회 소식
       lines.push(csvRow(['[5. 동호회 소식/공지]']));
       lines.push(csvRow(['날짜', '제목', '내용']));
-      allNews.forEach(n => {
-        lines.push(csvRow([n.date || '', n.title, n.body]));
-      });
+      allNews.forEach(n => lines.push(csvRow([n.date || '', n.title, n.body])));
 
-      const csvContent = '\uFEFF' + lines.join('\r\n');
-      downloadFile(csvContent, `한울골프_통합내역_${today}.csv`, 'text/csv;charset=utf-8;');
+      downloadFile('\uFEFF' + lines.join('\r\n'), `한울골프_통합내역_${today}.csv`, 'text/csv;charset=utf-8;');
     };
 
     window.exportFullBackupJson = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const today = new Date().toISOString().slice(0, 10);
-      get(ref(db, '/'))
-        .then((snap) => {
-          const backupObj = {
-            app: 'hanul-golf',
-            version: 1,
-            exportedAt: new Date().toISOString(),
-            data: snap.val() || {}
-          };
-          downloadFile(JSON.stringify(backupObj, null, 2), `hanul-golf-backup-${today}.json`, 'application/json;charset=utf-8;');
-          alert('전체 백업 파일(.json)이 다운로드되었습니다.\n이 파일을 보관해 두시면 언제든 100% 원상태로 복구할 수 있습니다.');
-        })
-        .catch(err => alert('백업 생성 실패: ' + err.message));
+      get(ref(db, '/')).then((snap) => {
+        downloadFile(JSON.stringify({ app: 'hanul-golf', version: 1, exportedAt: new Date().toISOString(), data: snap.val() || {} }, null, 2), `hanul-golf-backup-${today}.json`, 'application/json;charset=utf-8;');
+        alert('전체 백업 파일(.json)이 다운로드되었습니다.\n이 파일을 보관해 두시면 언제든 100% 원상태로 복구할 수 있습니다.');
+      }).catch(err => alert('백업 생성 실패: ' + err.message));
     };
 
     window.restoreFullBackupJson = (inputEl) => {
       if (!window.isAdmin) { inputEl.value = ''; return alert("관리자 권한이 필요합니다."); }
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-
+      const file = inputEl.files && inputEl.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || parsed.app !== 'hanul-golf' || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
-            inputEl.value = '';
-            return alert('올바른 한울골프 백업 파일(.json)이 아닙니다.');
+            inputEl.value = ''; return alert('올바른 한울골프 백업 파일(.json)이 아닙니다.');
           }
           const d = parsed.data;
-          const cntMembers = d.members ? Object.keys(d.members).length : 0;
-          const cntRounds = d.rounds ? Object.keys(d.rounds).length : 0;
-          const cntCourses = d.courses ? Object.keys(d.courses).length : 0;
-          const cntFin = d.finance ? Object.keys(d.finance).length : 0;
-          const cntPts = d.points ? Object.keys(d.points).length : 0;
-          const when = parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : '알 수 없음';
-
-          const msg = `백업 날짜: ${when}\n` +
-            `회원 ${cntMembers}명 · 라운딩 ${cntRounds}건 · 골프장 ${cntCourses}개 · 회비 ${cntFin}건 · 포인트 ${cntPts}건\n\n` +
-            `⚠️ 주의: 현재 DB의 모든 데이터를 이 백업 파일 내용으로 덮어씁니다.\n정말 복구할까요?`;
-
+          const msg = `백업 날짜: ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : '알 수 없음'}\n회원 ${d.members ? Object.keys(d.members).length : 0}명 · 라운딩 ${d.rounds ? Object.keys(d.rounds).length : 0}건 · 골프장 ${d.courses ? Object.keys(d.courses).length : 0}개 · 회비 ${d.finance ? Object.keys(d.finance).length : 0}건 · 포인트 ${d.points ? Object.keys(d.points).length : 0}건\n\n⚠️ 주의: 현재 DB의 모든 데이터를 이 백업 파일 내용으로 덮어씁니다.\n정말 복구할까요?`;
           if (!confirm(msg)) { inputEl.value = ''; return; }
-
-          set(ref(db, '/'), d)
-            .then(() => {
-              inputEl.value = '';
-              alert('✅ 전체 데이터가 백업 시점 상태로 100% 복구되었습니다!');
-            })
-            .catch(err => {
-              inputEl.value = '';
-              alert('복구 실패: ' + err.message);
-            });
-        } catch (err) {
-          inputEl.value = '';
-          alert('파일을 읽을 수 없습니다: ' + err.message);
-        }
+          set(ref(db, '/'), d).then(() => { inputEl.value = ''; alert('✅ 전체 데이터가 백업 시점 상태로 100% 복구되었습니다!'); })
+            .catch(err => { inputEl.value = ''; alert('복구 실패: ' + err.message); });
+        } catch (err) { inputEl.value = ''; alert('파일을 읽을 수 없습니다: ' + err.message); }
       };
       reader.readAsText(file, 'utf-8');
     };
 
     // ==========================================
-    // 공통 유틸 & 기존 로직
+    // 공통 유틸 & 로직
     // ==========================================
     const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const safeKey = (s) => encodeURIComponent(String(s).trim()).replace(/\./g, '%2E');
@@ -1098,17 +1052,9 @@
     const incrementUrlNumber = (url, offset) => {
       const trimmed = (url || '').trim(); if (!trimmed) return '';
       const m = trimmed.match(/^(.*?)(\d+)(\.[a-zA-Z0-9]+(?:[?#].*)?)$/);
-      if (m) {
-        const [, prefix, numStr, suffix] = m, nextNum = Number(numStr) + offset;
-        const padded = numStr.length > 1 && numStr.startsWith('0') ? String(nextNum).padStart(numStr.length, '0') : String(nextNum);
-        return `${prefix}${padded}${suffix}`;
-      }
+      if (m) { const [, p, n, s] = m, next = Number(n) + offset; return `${p}${n.length > 1 && n.startsWith('0') ? String(next).padStart(n.length, '0') : String(next)}${s}`; }
       const m2 = trimmed.match(/^(.*?)(\d+)([^0-9]*)$/);
-      if (m2) {
-        const [, prefix, numStr, suffix] = m2, nextNum = Number(numStr) + offset;
-        const padded = numStr.length > 1 && numStr.startsWith('0') ? String(nextNum).padStart(numStr.length, '0') : String(nextNum);
-        return `${prefix}${padded}${suffix}`;
-      }
+      if (m2) { const [, p, n, s] = m2, next = Number(n) + offset; return `${p}${n.length > 1 && n.startsWith('0') ? String(next).padStart(n.length, '0') : String(next)}${s}`; }
       return trimmed;
     };
 
@@ -1369,23 +1315,53 @@
     window.saveGroupSetup = () => { localStorage.setItem('hanul_live_group', JSON.stringify({ group: document.getElementById('live-group-name').value, players: [1,2,3,4].map(i => document.getElementById('gp-' + i).value) })); renderLiveInputUI(); };
     const loadGroupSetup = () => { try { const raw = localStorage.getItem('hanul_live_group'); if (!raw) return; const s = JSON.parse(raw); if (s.group) document.getElementById('live-group-name').value = s.group; if (Array.isArray(s.players)) s.players.forEach((p, idx) => { const el = document.getElementById('gp-' + (idx + 1)); if (el) el.value = p || ''; }); } catch(e) {} };
 
-    const syncLiveToRoundIfComplete = (pKey, payload) => {
-      const holes = payload.holes || {}, filledCount = Array.from({length: 18}, (_, i) => Number(holes[String(i+1)] || 0)).filter(v => v > 0).length;
-      if (filledCount !== 18) return Promise.resolve();
-      const totalScore = Array.from({length: 18}, (_, i) => Number(holes[String(i+1)])).reduce((a, b) => a + b, 0);
-      const rKey = 'auto_' + payload.date + '_' + pKey, existRound = allRounds.find(r => r.key === rKey);
-      const appliedHandi = existRound && existRound.appliedHandi !== undefined ? Number(existRound.appliedHandi) : getRegisteredHandi(payload.name);
-      const roundObj = { date: payload.date, course: payload.courseName, player: payload.name, score: totalScore, appliedHandi, holes, pars: payload.pars || liveConfig.pars || DEFAULT_PARS, source: 'live' };
-      return set(ref(db, 'rounds/' + rKey), roundObj).then(() => syncRoundFine(rKey, roundObj));
-    };
-
+    // 방식 1: 일반 회원은 live에만 저장 (정식 반영은 아래 finalizeLiveToRounds에서 관리자만 실행)
     window.saveLiveHoleScore = (playerName, groupName, holeNum, strokes) => {
       if (!playerName) return alert("회원을 먼저 선택하세요.");
       const val = Number(strokes); if (isNaN(val) || val < 1 || val > 20) return;
       const pKey = safeKey(playerName), existing = allLive.find(l => l.key === pKey), pars = liveConfig.pars || DEFAULT_PARS, holes = existing && existing.holes ? { ...existing.holes } : {};
       holes[String(holeNum)] = val;
       const payload = { name: playerName, group: groupName || (existing ? existing.group : '1조'), date: liveConfig.date || new Date().toISOString().slice(0, 10), courseName: liveConfig.courseName || '기본 코스', pars, holes };
-      set(ref(db, 'live/' + pKey), payload).then(() => syncLiveToRoundIfComplete(pKey, payload)).catch(err => alert("라이브 저장 실패: " + err.message));
+      set(ref(db, 'live/' + pKey), payload).catch(err => alert("라이브 저장 실패: " + err.message));
+    };
+
+    // 관리자 전용: 라이브 18홀 완료자 정식 라운딩 + 벌금 일괄 반영
+    window.finalizeLiveToRounds = () => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      if (!allLive.length) return alert("현재 라이브 기록이 없습니다.");
+
+      const completed = [], incomplete = [];
+      allLive.forEach(l => {
+        const s = getLiveSummary(l);
+        if (s.played === 18) completed.push({ ...l, ...s });
+        else if (s.played > 0) incomplete.push(l);
+      });
+
+      if (!completed.length) return alert("아직 18홀을 모두 완료한 회원이 없습니다.");
+
+      const names = completed.map(x => `${x.name}(${x.totalStrokes}타)`).join(', ');
+      const warn = incomplete.length ? `\n(※ 미완료 ${incomplete.length}명은 제외됩니다)` : '';
+      if (!confirm(`18홀 완료자 ${completed.length}명을 정식 기록과 벌금(회비 내역)에 반영할까요?\n\n대상: ${names}${warn}`)) return;
+
+      Promise.all(completed.map(l => {
+        const rDate = l.date || liveConfig.date || new Date().toISOString().slice(0, 10);
+        const rKey = 'auto_' + rDate + '_' + l.key;
+        const existRound = allRounds.find(r => r.key === rKey);
+        const appliedHandi = existRound && existRound.appliedHandi !== undefined ? Number(existRound.appliedHandi) : getRegisteredHandi(l.name);
+        const roundObj = {
+          date: rDate,
+          course: l.courseName || liveConfig.courseName || '기본 코스',
+          player: l.name,
+          score: l.totalStrokes,
+          appliedHandi,
+          holes: l.holes,
+          pars: l.pars || liveConfig.pars || DEFAULT_PARS,
+          source: 'live'
+        };
+        return set(ref(db, 'rounds/' + rKey), roundObj).then(() => syncRoundFine(rKey, roundObj));
+      }))
+        .then(() => alert(`✅ ${completed.length}명의 성적 · 포인트 · 벌금이 정식 반영되었습니다!`))
+        .catch(err => alert("정식 반영 실패: " + err.message));
     };
 
     const getCurrentSubCourseLabel = (holeNum) => { const found = allCourses.find(c => c.key === liveConfig.courseKey); if (!found) return holeNum <= 9 ? '전반' : '후반'; const subs = normalizeSubCourses(found); return holeNum <= 9 ? (subs[liveConfig.frontIdx]?.name || '전반') : (subs[liveConfig.backIdx]?.name || '후반'); };
@@ -1422,7 +1398,7 @@
     window.onSingleCustomTap = () => { const n = document.getElementById('live-single-player').value; if (!n) return alert("회원을 먼저 선택하세요."); const v = prompt(`${currentLiveHole}홀 타수를 입력하세요`); if (v !== null && v.trim() !== '') window.saveLiveHoleScore(n, document.getElementById('live-single-group').value, currentLiveHole, Number(v)); };
     window.stepGroupPlayerScore = (pName, groupName, delta, par) => { const rec = allLive.find(l => l.key === safeKey(pName)), cur = rec && rec.holes ? Number(rec.holes[String(currentLiveHole)] || 0) : 0; window.saveLiveHoleScore(pName, groupName, currentLiveHole, cur === 0 ? par : Math.max(1, cur + delta)); };
     window.deleteLive = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const l = allLive.find(x => x.key === key); if (l && confirm(`'${l.name}'님의 라이브 기록을 삭제할까요?`)) remove(ref(db, 'live/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
-    window.clearLive = () => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); if (confirm("라이브 스코어보드를 전체 초기화할까요? (이미 18홀 완료되어 저장된 정식 기록은 유지됩니다)")) remove(ref(db, 'live')).then(() => alert("라이브 보드가 초기화되었습니다.")).catch(err => alert("초기화 실패: " + err.message)); };
+    window.clearLive = () => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); if (confirm("라이브 스코어보드를 전체 초기화할까요? (이미 정식 반영된 성적과 벌금은 유지됩니다)")) remove(ref(db, 'live')).then(() => alert("라이브 보드가 초기화되었습니다.")).catch(err => alert("초기화 실패: " + err.message)); };
 
     window.openScorecardModal = (sourceType, key) => {
       let record, pars, holes, title;
@@ -1526,7 +1502,7 @@
       } else if (type === 'scorecard_live') {
         const rec = allLive.find(x => x.key === key); if (!rec) return;
         const holes = {}; document.querySelectorAll('#edit-modal-body .sc-hole-inp').forEach(inp => { const v = Number(inp.value || 0); if (v > 0) holes[inp.dataset.hole] = v; });
-        update(ref(db, 'live/' + key), { holes }).then(() => syncLiveToRoundIfComplete(key, { ...rec, holes })).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message));
+        update(ref(db, 'live/' + key), { holes }).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message));
       } else if (type === 'scorecard_round') {
         const rec = allRounds.find(x => x.key === key); if (!rec) return;
         const holes = {}; let sum = 0, cnt = 0;
