@@ -24,6 +24,7 @@
       --text-muted: #94a3b8;
       --green-accent: #10b981;
       --red-accent: #ef4444;
+      --blue-accent: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     html { background-color: #060f0c; }
@@ -41,11 +42,12 @@
     .login-hint { font-size: 12px; color: var(--text-muted); margin-top: 18px; line-height: 1.5; }
     #login-err { font-size: 12px; color: #fca5a5; margin-top: 10px; min-height: 18px; }
 
-    header { padding: 18px 16px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); background: #0d1f18; gap: 8px; }
+    header { padding: 16px 14px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); background: #0d1f18; gap: 8px; flex-wrap: wrap; }
     .header-left span { font-size: 11px; color: var(--gold); display: block; letter-spacing: 1px; }
     .header-left h1 { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
-    .btn-admin { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.4); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .header-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .btn-myname { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-admin { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.4); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .btn-logout { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--card-border); padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #0b1914; border-bottom: 1px solid var(--card-border); }
     .nav-btn { background: var(--card-dark); color: var(--text-muted); border: 1px solid var(--card-border); padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: 0.2s; }
@@ -95,6 +97,8 @@
     .form-row label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
     .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: #0b1914; color: #fff; font-size: 14px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .form-row-4 { grid-template-columns: repeat(4, 1fr); } }
     .btn-primary { width: 100%; padding: 12px; background: var(--gold); color: #0b1914; border: none; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
     .btn-secondary { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-outline-gold { width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.12); color: var(--gold-light); border: 1px solid var(--gold); border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
@@ -120,10 +124,22 @@
     .hole-img-row span { font-size: 11px; font-weight: 800; color: var(--gold); min-width: 28px; }
     .hole-img-row input { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--card-border); background: #0b1914; color: #fff; font-size: 12px; }
 
+    /* 코스 안내 탭 & 롱기(파랑)/니어(빨강) 강조 */
     .guide-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .guide-legend { display: flex; gap: 10px; font-size: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .badge-longi { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid #38bdf8; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+    .badge-near { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid #ef4444; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+
     .guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .guide-hole-card { background: #0b1914; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .guide-hole-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: rgba(212, 175, 55, 0.08); border-bottom: 1px solid var(--card-border); font-size: 13px; font-weight: 700; }
+    .guide-hole-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: rgba(212, 175, 55, 0.08); border-bottom: 1px solid var(--card-border); font-size: 13px; font-weight: 700; gap: 6px; }
+    .guide-hole-card.hole-longi { border: 2px solid #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.22); }
+    .guide-hole-card.hole-longi .guide-hole-head { background: rgba(56, 189, 248, 0.22); border-bottom-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+    .guide-hole-card.hole-near { border: 2px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.24); }
+    .guide-hole-card.hole-near .guide-hole-head { background: rgba(239, 68, 68, 0.22); border-bottom-color: rgba(239, 68, 68, 0.45); color: #fee2e2; }
+    .guide-hole-card.hole-both { border: 2px solid #a855f7; }
+    .guide-hole-card.hole-both .guide-hole-head { background: linear-gradient(90deg, rgba(56,189,248,0.25), rgba(239,68,68,0.25)); }
+
     .guide-hole-img { width: 100%; max-height: 230px; object-fit: contain; display: block; cursor: zoom-in; background: #07120e; padding: 4px; }
     .guide-img-fallback { padding: 14px; text-align: center; font-size: 12px; color: var(--text-muted); }
     .guide-img-fallback a { color: var(--gold); font-weight: 700; }
@@ -132,11 +148,16 @@
     .live-photo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .live-photo-img { width: 100%; max-height: 220px; object-fit: contain; margin-top: 8px; border-radius: 8px; cursor: zoom-in; background: #07120e; display: block; }
 
+    /* 라이브 홀 바 & 롱기(파랑)/니어(빨강) 표시 */
     .live-course-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin: 10px 0; }
     .hole-pill { background: #0b1914; border: 1px solid var(--card-border); border-radius: 6px; padding: 5px 2px; text-align: center; cursor: pointer; font-size: 11px; }
     .hole-pill b { display: block; font-size: 11px; color: #fff; }
     .hole-pill small { font-size: 9px; color: var(--text-muted); }
-    .hole-pill.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.2); }
+    .hole-pill.is-longi { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+    .hole-pill.is-longi small { color: #7dd3fc; font-weight: 800; }
+    .hole-pill.is-near { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); }
+    .hole-pill.is-near small { color: #fca5a5; font-weight: 800; }
+    .hole-pill.active { border: 2px solid var(--gold) !important; background: rgba(212, 175, 55, 0.25) !important; }
     .hole-pill.active b { color: var(--gold); }
 
     .quick-score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
@@ -175,6 +196,20 @@
     #achievement-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
     .achieve-card { background: linear-gradient(145deg, #18382c, #0d1f18); border: 2px solid var(--gold); border-radius: 16px; padding: 24px; text-align: center; max-width: 320px; width: 100%; }
 
+    /* 본인 이름 선택 모달 */
+    #identity-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9998; justify-content: center; align-items: center; padding: 18px; }
+    .identity-card { background: var(--card-dark); border: 1.5px solid var(--gold); border-radius: 16px; padding: 22px; max-width: 400px; width: 100%; max-height: 85vh; overflow-y: auto; text-align: center; }
+    .identity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .id-pick-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid var(--card-border); background: #0b1914; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.15s; }
+    .id-pick-btn:hover, .id-pick-btn.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.2); color: var(--gold-light); }
+
+    /* 롱기/니어 홀 진입 자동 알림 팝업 */
+    #event-hole-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 10003; justify-content: center; align-items: center; padding: 20px; }
+    .event-hole-card { background: linear-gradient(145deg, #163329, #0b1914); border: 2.5px solid var(--gold); border-radius: 18px; padding: 26px 22px; text-align: center; max-width: 340px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+    .event-hole-card.type-longi { border-color: #38bdf8; background: linear-gradient(145deg, #113044, #091822); }
+    .event-hole-card.type-near { border-color: #ef4444; background: linear-gradient(145deg, #3f161b, #17090b); }
+    .event-hole-card.type-both { border-color: #a855f7; }
+
     #edit-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 10001; justify-content: center; align-items: center; padding: 16px; }
     .edit-card { background: var(--card-dark); border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
     .edit-card-title { font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
@@ -207,7 +242,7 @@
       header { padding: 22px 28px; }
       .header-left span { font-size: 12px; }
       .header-left h1 { font-size: 26px; }
-      .btn-admin { padding: 9px 16px; font-size: 13px; }
+      .btn-admin, .btn-myname { padding: 8px 14px; font-size: 13px; }
       .nav-grid { padding: 14px 28px; gap: 8px; }
       .nav-btn { padding: 10px 16px; font-size: 14px; }
       .content { padding: 24px 28px; }
@@ -258,6 +293,7 @@
       <h1>LEADERBOARD</h1>
     </div>
     <div class="header-actions">
+      <button class="btn-myname" id="my-name-btn" onclick="openIdentityModal(true)">👤 이름 선택</button>
       <button class="btn-admin" id="admin-btn" onclick="toggleAdmin()">관리자 로그인</button>
       <button class="btn-logout" onclick="logoutAll()">로그아웃</button>
     </div>
@@ -323,11 +359,18 @@
           <div class="form-row" style="margin-bottom:8px;"><label>라운드 날짜</label><input type="date" id="live-date-input" onchange="updateLiveConfig(true)"></div>
           <div class="form-row" style="margin-bottom:8px;"><label>골프장 선택</label><select id="live-course-select" onchange="updateLiveConfig(true)"><option value="">기본 코스 (Par 72)</option></select></div>
         </div>
-        <div id="live-subcourse-wrap" class="form-row-2" style="display:none; margin-bottom:4px;">
+        <div id="live-subcourse-wrap" class="form-row-2" style="display:none; margin-bottom:8px;">
           <div class="form-row" style="margin-bottom:0;"><label>전반 코스 (1~9H)</label><select id="live-front-course" onchange="updateLiveConfig(false)"></select></div>
           <div class="form-row" style="margin-bottom:0;"><label>후반 코스 (10~18H)</label><select id="live-back-course" onchange="updateLiveConfig(false)"></select></div>
         </div>
-        <div id="live-course-par-info" style="font-size:12px; color:var(--gold); margin-top:8px;"></div>
+        <!-- 롱기홀 2개 / 니어홀 2개 설정 -->
+        <div class="form-row-4" style="margin-top:6px;">
+          <div class="form-row" style="margin-bottom:0;"><label style="color:#7dd3fc;">📏 롱기 1</label><select id="live-longi-1" onchange="updateLiveConfig(false)"></select></div>
+          <div class="form-row" style="margin-bottom:0;"><label style="color:#7dd3fc;">📏 롱기 2</label><select id="live-longi-2" onchange="updateLiveConfig(false)"></select></div>
+          <div class="form-row" style="margin-bottom:0;"><label style="color:#fca5a5;">🎯 니어 1</label><select id="live-near-1" onchange="updateLiveConfig(false)"></select></div>
+          <div class="form-row" style="margin-bottom:0;"><label style="color:#fca5a5;">🎯 니어 2</label><select id="live-near-2" onchange="updateLiveConfig(false)"></select></div>
+        </div>
+        <div id="live-course-par-info" style="font-size:12px; color:var(--gold); margin-top:10px;"></div>
         <div class="live-course-strip" id="live-par-strip"></div>
       </div>
 
@@ -357,14 +400,14 @@
         </div>
 
         <div id="live-group-panel" style="display:none;">
-          <div class="form-row"><label>조 선택</label>
-            <select id="live-group-name" onchange="saveGroupSetup()"><option value="1조">1조</option><option value="2조">2조</option><option value="3조">3조</option><option value="4조">4조</option><option value="5조">5조</option><option value="6조">6조</option></select>
+          <div class="form-row"><label>조 선택 (DB 조별 편성 자동 연동)</label>
+            <select id="live-group-name" onchange="onLiveGroupSelectChange()"><option value="1조">1조</option><option value="2조">2조</option><option value="3조">3조</option><option value="4조">4조</option><option value="5조">5조</option><option value="6조">6조</option></select>
           </div>
           <div class="form-row-2" style="margin-bottom:10px;">
-            <select id="gp-1" class="gp-sel" onchange="saveGroupSetup()"><option value="">조원 1 선택</option></select>
-            <select id="gp-2" class="gp-sel" onchange="saveGroupSetup()"><option value="">조원 2 선택</option></select>
-            <select id="gp-3" class="gp-sel" onchange="saveGroupSetup()"><option value="">조원 3 선택</option></select>
-            <select id="gp-4" class="gp-sel" onchange="saveGroupSetup()"><option value="">조원 4 선택</option></select>
+            <select id="gp-1" class="gp-sel" onchange="onGroupPlayerChanged(0)"><option value="">조원 1 선택</option></select>
+            <select id="gp-2" class="gp-sel" onchange="onGroupPlayerChanged(1)"><option value="">조원 2 선택</option></select>
+            <select id="gp-3" class="gp-sel" onchange="onGroupPlayerChanged(2)"><option value="">조원 3 선택</option></select>
+            <select id="gp-4" class="gp-sel" onchange="onGroupPlayerChanged(3)"><option value="">조원 4 선택</option></select>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; background:#0b1914; padding:10px 12px; border-radius:10px; border:1px solid var(--card-border); margin-bottom:10px;">
             <button class="btn-sm" onclick="stepLiveHole(-1)">◀ 이전홀</button>
@@ -404,6 +447,10 @@
       <div class="card">
         <div class="card-title"><span>🗺 골프장 코스 안내 (홀 모양)</span><span style="font-size:11px; color:var(--text-muted);">사진 클릭 시 크게 확대</span></div>
         <div class="form-row"><label>골프장 선택</label><select id="guide-course-select" onchange="renderCourseGuide()"><option value="">-- 골프장을 선택하세요 --</option></select></div>
+        <div class="guide-legend" id="guide-event-legend" style="display:none;">
+          <span class="badge-longi">📏 롱기스트 홀 (파랑)</span>
+          <span class="badge-near">🎯 니어리스트 홀 (빨강)</span>
+        </div>
         <div class="guide-tabs" id="guide-subcourse-tabs"></div>
         <div class="guide-grid" id="guide-holes-container"><div style="font-size:13px; color:var(--text-muted);">등록된 골프장을 선택하면 홀별 파와 사진을 볼 수 있습니다.</div></div>
       </div>
@@ -608,7 +655,7 @@
 
         <div class="card">
           <div class="card-title"><span>⚙ 라이브 데이터 관리</span></div>
-          <div class="settings-desc">현재 진행 중인 실시간 순위표만 비웁니다. (이미 정식 반영된 성적과 벌금은 유지됩니다)</div>
+          <div class="settings-desc">현재 진행 중인 실시간 순위표를 비우고 각 조의 진행 홀을 1홀로 되돌립니다. (이미 정식 반영된 성적과 벌금은 유지됩니다)</div>
           <button class="btn-primary" style="background:var(--red-accent); color:#fff;" onclick="clearLive()">라이브 스코어보드 전체 초기화</button>
         </div>
       </div>
@@ -616,6 +663,30 @@
   </div>
 
   <button id="pwa-install-btn" onclick="triggerPwaInstall()">+ 앱 설치</button>
+
+  <!-- 본인 이름 선택 모달 -->
+  <div id="identity-modal">
+    <div class="identity-card">
+      <div style="font-size:28px; margin-bottom:6px;">👋</div>
+      <h3 style="color:var(--gold-light); font-size:17px; margin-bottom:6px;">본인 이름을 선택하세요</h3>
+      <div style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+        한 번 선택하면 이 폰에서 자동으로<br>내 이름 · 내 조 · 팀원이 라이브에 연결됩니다.
+      </div>
+      <div class="identity-grid" id="identity-members-grid"></div>
+      <button class="btn-secondary" onclick="selectMyIdentity('')">선택 안 함 (둘러보기)</button>
+    </div>
+  </div>
+
+  <!-- 롱기 / 니어 홀 진입 자동 알림 팝업 -->
+  <div id="event-hole-modal" onclick="if(event.target===this) closeEventHoleModal()">
+    <div class="event-hole-card" id="event-hole-card">
+      <div id="event-hole-icon" style="font-size:44px; margin-bottom:8px;">🎯</div>
+      <div id="event-hole-badge" style="font-size:12px; font-weight:900; letter-spacing:1.5px; margin-bottom:8px;">EVENT HOLE</div>
+      <h3 id="event-hole-title" style="font-size:20px; font-weight:900; color:#fff; margin-bottom:8px;">4번 홀은 니어리스트 홀입니다!</h3>
+      <div id="event-hole-sub" style="font-size:13px; color:var(--text-muted); margin-bottom:18px; line-height:1.5;"></div>
+      <button class="btn-primary" onclick="closeEventHoleModal()">확인</button>
+    </div>
+  </div>
 
   <div id="pwa-guide-modal" onclick="if(event.target===this) closePwaGuide()">
     <div class="pwa-guide-box">
@@ -691,6 +762,8 @@
         if (window._clearCurrentEdit) window._clearCurrentEdit();
       } else if (name === 'pwaGuide') document.getElementById('pwa-guide-modal').style.display = 'none';
       else if (name === 'achieve') document.getElementById('achievement-modal').style.display = 'none';
+      else if (name === 'eventHole') document.getElementById('event-hole-modal').style.display = 'none';
+      else if (name === 'identity') document.getElementById('identity-modal').style.display = 'none';
     }
 
     function showBackExitToast() {
@@ -717,6 +790,7 @@
     window.closeLightbox = function() { document.getElementById('img-lightbox').style.display = 'none'; window.popOverlayState('lightbox'); };
     window.closePwaGuide = function() { document.getElementById('pwa-guide-modal').style.display = 'none'; window.popOverlayState('pwaGuide'); };
     window.closeAchieveModal = function() { document.getElementById('achievement-modal').style.display = 'none'; window.popOverlayState('achieve'); };
+    window.closeEventHoleModal = function() { document.getElementById('event-hole-modal').style.display = 'none'; window.popOverlayState('eventHole'); };
 
     (function setupPWA() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -796,16 +870,166 @@
     const DEFAULT_PARS = [...DEFAULT_9_PARS, ...DEFAULT_9_PARS];
     const DEFAULT_9_IMGS = ['', '', '', '', '', '', '', '', ''];
     const DEFAULT_COURSE_LABELS = ['A코스', 'B코스', 'C코스', 'D코스', 'E코스', 'F코스'];
+    const GROUP_NAMES = ['1조', '2조', '3조', '4조', '5조', '6조'];
 
     let allRounds = [], allLive = [], allFinance = [], allNews = [], allPoints = [], allCourses = [];
-    let liveConfig = { date: new Date().toISOString().slice(0, 10), courseKey: '', courseName: '기본 코스', frontIdx: 0, backIdx: 1, pars: [...DEFAULT_PARS] };
+    let liveConfig = {
+      date: new Date().toISOString().slice(0, 10),
+      courseKey: '', courseName: '기본 코스', frontIdx: 0, backIdx: 1, pars: [...DEFAULT_PARS],
+      longiHoles: [0, 0], nearHoles: [0, 0]
+    };
+    let allLiveGroups = {};
     let tourneyConfigs = {}, registeredMembers = {}, memberStats = {}, memberTotalPoints = {};
     let currentEdit = null, liveMode = 'single', currentLiveHole = 1, tourneyMode = 'peoria';
     let livePhotoOpen = true, selectedGuideSubIdx = -1;
     let unsubscribes = [], dbListenersActive = false;
 
+    let myName = localStorage.getItem('hanul_my_name') || '';
+    let identityPromptedOnce = false;
+    let myGroupAutoApplied = false;
+    let lastNotifiedHoleKey = '';
+    let lastTeamHoleSeen = {};
+
     window._clearCurrentEdit = () => { currentEdit = null; };
 
+    // 롱기/니어 홀 선택 드롭다운 4개 초기화
+    const initEventHoleSelects = () => {
+      const opts = '<option value="0">없음</option>' + Array.from({length: 18}, (_, i) => `<option value="${i+1}">${i+1}홀</option>`).join('');
+      ['live-longi-1', 'live-longi-2', 'live-near-1', 'live-near-2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = opts;
+      });
+    };
+    initEventHoleSelects();
+
+    const getHoleEventInfo = (holeNum1to18) => {
+      const h = Number(holeNum1to18);
+      const longis = (liveConfig.longiHoles || [0, 0]).map(Number).filter(v => v > 0);
+      const nears = (liveConfig.nearHoles || [0, 0]).map(Number).filter(v => v > 0);
+      return { isLongi: longis.includes(h), isNear: nears.includes(h) };
+    };
+
+    const showEventHolePopup = (holeNum1to18, groupLabel = '') => {
+      const { isLongi, isNear } = getHoleEventInfo(holeNum1to18);
+      if (!isLongi && !isNear) return;
+
+      const dedupKey = `${liveConfig.date || ''}_${liveConfig.courseKey || ''}_${groupLabel || 'local'}_${holeNum1to18}_${isLongi?'L':''}${isNear?'N':''}`;
+      if (lastNotifiedHoleKey === dedupKey) return;
+      lastNotifiedHoleKey = dedupKey;
+
+      const card = document.getElementById('event-hole-card');
+      const iconEl = document.getElementById('event-hole-icon');
+      const badgeEl = document.getElementById('event-hole-badge');
+      const titleEl = document.getElementById('event-hole-title');
+      const subEl = document.getElementById('event-hole-sub');
+      const pars = liveConfig.pars || DEFAULT_PARS;
+      const par = Number(pars[holeNum1to18 - 1] || 4);
+      const subCourseName = getCurrentSubCourseLabel(holeNum1to18);
+
+      card.classList.remove('type-longi', 'type-near', 'type-both');
+      if (isLongi && isNear) {
+        card.classList.add('type-both');
+        iconEl.innerText = '📏🎯';
+        badgeEl.innerText = 'LONGEST & NEAREST';
+        badgeEl.style.color = '#e9d5ff';
+        titleEl.innerText = `${holeNum1to18}번 홀 · 롱기 & 니어 동시 지정 홀!`;
+      } else if (isLongi) {
+        card.classList.add('type-longi');
+        iconEl.innerText = '📏';
+        badgeEl.innerText = 'LONGEST HOLE';
+        badgeEl.style.color = '#7dd3fc';
+        titleEl.innerText = `${holeNum1to18}번 홀 · 롱기스트 홀입니다!`;
+      } else {
+        card.classList.add('type-near');
+        iconEl.innerText = '🎯';
+        badgeEl.innerText = 'NEAREST HOLE';
+        badgeEl.style.color = '#fca5a5';
+        titleEl.innerText = `${holeNum1to18}번 홀 · 니어리스트 홀입니다!`;
+      }
+
+      const grpTxt = groupLabel ? `[${groupLabel}] ` : '';
+      subEl.innerText = `${grpTxt}${liveConfig.courseName || ''} · ${subCourseName} (${holeNum1to18}H · Par ${par})`;
+
+      document.getElementById('event-hole-modal').style.display = 'flex';
+      window.pushOverlayState('eventHole');
+    };
+
+    // ==========================================
+    // 본인 이름 선택 & 자동 조/회원 연결
+    // ==========================================
+    const findGroupOfPlayer = (playerName) => {
+      if (!playerName) return '';
+      for (const g of GROUP_NAMES) {
+        const players = allLiveGroups[g]?.players;
+        if (Array.isArray(players) && players.includes(playerName)) return g;
+      }
+      return '';
+    };
+
+    const updateMyNameButton = () => {
+      const btn = document.getElementById('my-name-btn');
+      if (btn) btn.innerText = myName ? `👤 ${myName}` : '👤 이름 선택';
+    };
+
+    window.openIdentityModal = (manual = false) => {
+      const membersArr = Object.values(registeredMembers).map(m => m.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+      if (!membersArr.length) {
+        if (manual) alert('등록된 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.');
+        return;
+      }
+      const grid = document.getElementById('identity-members-grid');
+      grid.innerHTML = membersArr.map(n => `
+        <button type="button" class="id-pick-btn ${myName === n ? 'selected' : ''}" onclick="selectMyIdentity('${esc(n)}')">${esc(n)}</button>
+      `).join('');
+      document.getElementById('identity-modal').style.display = 'flex';
+      if (manual) window.pushOverlayState('identity');
+    };
+
+    window.selectMyIdentity = (name) => {
+      myName = name || '';
+      if (myName) localStorage.setItem('hanul_my_name', myName);
+      else localStorage.removeItem('hanul_my_name');
+      updateMyNameButton();
+      myGroupAutoApplied = false;
+      lastNotifiedHoleKey = '';
+      applyMyIdentityDefaults();
+      document.getElementById('identity-modal').style.display = 'none';
+      window.popOverlayState('identity');
+    };
+
+    const applyMyIdentityDefaults = () => {
+      updateMyNameButton();
+      if (!myName) return;
+
+      const pSel = document.getElementById('personal-select');
+      if (pSel && !pSel.value) { pSel.value = myName; window.renderPersonal(); }
+
+      const spSel = document.getElementById('live-single-player');
+      if (spSel && (!spSel.value || spSel.value !== myName)) spSel.value = myName;
+
+      const myGroup = findGroupOfPlayer(myName);
+      if (myGroup) {
+        const sgSel = document.getElementById('live-single-group');
+        if (sgSel) sgSel.value = myGroup;
+
+        if (!myGroupAutoApplied) {
+          const gSel = document.getElementById('live-group-name');
+          if (gSel) gSel.value = myGroup;
+          const teamHole = Number(allLiveGroups[myGroup]?.currentHole || 1);
+          currentLiveHole = teamHole;
+          lastTeamHoleSeen[myGroup] = teamHole;
+          myGroupAutoApplied = true;
+          renderLiveParStrip();
+          showEventHolePopup(teamHole, myGroup);
+        }
+      }
+      renderLiveGroupDropdowns();
+      renderLiveInputUI();
+    };
+
+    // ==========================================
+    // Firebase Authentication
+    // ==========================================
     const authErrorMsg = (err) => {
       const c = err?.code || '';
       if (c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/user-not-found') return '비밀번호가 일치하지 않습니다.';
@@ -848,9 +1072,7 @@
         const rDate = l.date || liveConfig.date;
         const isFinalized = l.played === 18 && allRounds.some(r => r.key === 'auto_' + rDate + '_' + l.key);
         const statusHtml = l.played === 18
-          ? (isFinalized
-              ? '<span class="sub-note" style="color:var(--green-accent);">✅ 정식반영됨</span>'
-              : '<span class="sub-note" style="color:var(--gold);">🏁 18홀 완료</span>')
+          ? (isFinalized ? '<span class="sub-note" style="color:var(--green-accent);">✅ 정식반영됨</span>' : '<span class="sub-note" style="color:var(--gold);">🏁 18홀 완료</span>')
           : '';
         return `
           <tr>
@@ -876,18 +1098,59 @@
 
       unsubscribes.push(onValue(ref(db, 'liveConfig'), (snap) => {
         const val = snap.val();
-        if (val) liveConfig = { date: val.date || new Date().toISOString().slice(0, 10), courseKey: val.courseKey || '', courseName: val.courseName || '기본 코스', frontIdx: Number(val.frontIdx ?? 0), backIdx: Number(val.backIdx ?? 1), pars: val.pars || [...DEFAULT_PARS] };
-        renderLiveCourseSelector(); renderLiveParStrip(); renderLiveInputUI();
+        if (val) {
+          liveConfig = {
+            date: val.date || new Date().toISOString().slice(0, 10),
+            courseKey: val.courseKey || '', courseName: val.courseName || '기본 코스',
+            frontIdx: Number(val.frontIdx ?? 0), backIdx: Number(val.backIdx ?? 1), pars: val.pars || [...DEFAULT_PARS],
+            longiHoles: Array.isArray(val.longiHoles) ? val.longiHoles.map(Number) : [0, 0],
+            nearHoles: Array.isArray(val.nearHoles) ? val.nearHoles.map(Number) : [0, 0]
+          };
+        }
+        renderLiveCourseSelector(); renderLiveParStrip(); renderLiveInputUI(); window.renderCourseGuide();
+      }));
+
+      // 조별 편성 & 팀별 진행 홀 실시간 동기화
+      unsubscribes.push(onValue(ref(db, 'liveGroups'), (snap) => {
+        allLiveGroups = snap.val() || {};
+        renderLiveGroupDropdowns();
+        const myGroup = findGroupOfPlayer(myName);
+        if (myGroup) {
+          if (!myGroupAutoApplied) {
+            applyMyIdentityDefaults();
+          } else {
+            const newHole = Number(allLiveGroups[myGroup]?.currentHole || 1);
+            const prevSeen = lastTeamHoleSeen[myGroup];
+            if (prevSeen !== newHole) {
+              lastTeamHoleSeen[myGroup] = newHole;
+              const curSelectedGrp = document.getElementById('live-group-name')?.value;
+              if (curSelectedGrp === myGroup) {
+                currentLiveHole = newHole;
+                renderLiveParStrip();
+              }
+              showEventHolePopup(newHole, myGroup);
+            }
+          }
+        }
+        renderLiveInputUI();
       }));
 
       unsubscribes.push(onValue(ref(db, 'live'), (snap) => {
         const data = snap.val();
         allLive = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
-        renderLiveBoard();
-        renderLiveInputUI();
+        renderLiveBoard(); renderLiveInputUI();
       }));
 
-      unsubscribes.push(onValue(ref(db, 'members'), (snap) => { registeredMembers = snap.val() || {}; window.renderAll(); }));
+      unsubscribes.push(onValue(ref(db, 'members'), (snap) => {
+        registeredMembers = snap.val() || {};
+        window.renderAll();
+        if (!myName && !identityPromptedOnce && !window.isAdmin && Object.keys(registeredMembers).length > 0) {
+          identityPromptedOnce = true;
+          window.openIdentityModal(false);
+        } else {
+          applyMyIdentityDefaults();
+        }
+      }));
 
       unsubscribes.push(onValue(ref(db, 'points'), (snap) => {
         const data = snap.val();
@@ -906,8 +1169,7 @@
       unsubscribes.push(onValue(ref(db, 'rounds'), (snap) => {
         const data = snap.val();
         allRounds = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-        renderLiveBoard();
-        window.renderAll();
+        renderLiveBoard(); window.renderAll();
       }));
 
       unsubscribes.push(onValue(ref(db, 'finance'), (snap) => {
@@ -937,6 +1199,7 @@
         window.isAdmin = (user.email === ADMIN_EMAIL);
         document.body.classList.toggle('is-admin', window.isAdmin);
         document.getElementById('admin-btn').innerText = window.isAdmin ? '관리자 로그아웃' : '관리자 로그인';
+        updateMyNameButton();
         if (!window.isAdmin) {
           const curActive = document.querySelector('.tab-pane.active');
           if (curActive && (curActive.id === 't-input' || curActive.id === 't-settings')) switchTab('t-handi', document.querySelector('.nav-btn'));
@@ -946,6 +1209,10 @@
       } else {
         stopDbListeners();
         window.isAdmin = false;
+        identityPromptedOnce = false;
+        myGroupAutoApplied = false;
+        lastNotifiedHoleKey = '';
+        lastTeamHoleSeen = {};
         document.body.classList.remove('is-admin');
         document.getElementById('admin-btn').innerText = '관리자 로그인';
         document.getElementById('pw-input').value = '';
@@ -959,49 +1226,39 @@
     // CSV 통합 내보내기 & 100% JSON 백업 / 완전 복구
     // ==========================================
     const downloadFile = (content, filename, mimeType) => {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click();
+      const blob = new Blob([content], { type: mimeType }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click();
       setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
     };
-
     const csvRow = (cells) => cells.map(v => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',');
 
     window.exportAllCsv = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const today = new Date().toISOString().slice(0, 10), lines = [];
-
       lines.push(csvRow(['[1. 회원 명단 및 누적 포인트]']));
       lines.push(csvRow(['회원명', '직책', '참여횟수', '베스트타수', '등록핸디', '누적포인트']));
       Object.entries(memberStats).map(([name, s]) => ({ name, role: s.role, count: s.scores.length, best: s.best, regHandi: s.regHandi, pts: memberTotalPoints[name] || 0 }))
         .sort((a, b) => a.regHandi - b.regHandi).forEach(m => lines.push(csvRow([m.name, m.role, m.count, m.best, m.regHandi, m.pts])));
       lines.push('');
-
       lines.push(csvRow(['[2. 전체 라운딩 성적]']));
       lines.push(csvRow(['날짜', '골프장', '회원명', '총타수', '적용핸디', '핸디대비', '벌금(동)', ...Array.from({length: 18}, (_, i) => `${i + 1}H`)]));
       allRounds.forEach(r => {
         const handi = getEffectiveRoundHandi(r), vs = Number(r.score) - (72 + handi), { amount: fine } = calcFineAmount(r);
-        const holeCols = Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '');
-        lines.push(csvRow([r.date, r.course, r.player, r.score, handi, vs, fine, ...holeCols]));
+        lines.push(csvRow([r.date, r.course, r.player, r.score, handi, vs, fine, ...Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '')]));
       });
       lines.push('');
-
       let bal = 0; allFinance.forEach(f => { bal += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); });
       lines.push(csvRow(['[3. 회비 및 벌금 입출금 내역]', `현재 총 잔액: ${bal.toLocaleString()} 동`]));
       lines.push(csvRow(['날짜', '구분', '회원명', '내역', '입출금', '금액(동)']));
       allFinance.forEach(f => lines.push(csvRow([f.date, f.category || '', f.player || '', f.desc, f.type === 'in' ? '입금(+)' : '출금(-)', f.amount])));
       lines.push('');
-
       lines.push(csvRow(['[4. 개별 포인트 지급/차감 내역]']));
       lines.push(csvRow(['날짜', '회원명', '포인트', '사유']));
       allPoints.forEach(p => lines.push(csvRow([p.date, p.player, p.amount, p.reason])));
       lines.push('');
-
       lines.push(csvRow(['[5. 동호회 소식/공지]']));
       lines.push(csvRow(['날짜', '제목', '내용']));
       allNews.forEach(n => lines.push(csvRow([n.date || '', n.title, n.body])));
-
       downloadFile('\uFEFF' + lines.join('\r\n'), `한울골프_통합내역_${today}.csv`, 'text/csv;charset=utf-8;');
     };
 
@@ -1035,7 +1292,7 @@
     };
 
     // ==========================================
-    // 공통 유틸 & 로직
+    // 공통 유틸 & 기존 로직
     // ==========================================
     const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const safeKey = (s) => encodeURIComponent(String(s).trim()).replace(/\./g, '%2E');
@@ -1227,7 +1484,7 @@
       const inCSel = document.getElementById('in-course-select');
       if (inCSel) { const cur = inCSel.value; inCSel.innerHTML = '<option value="">-- 등록된 골프장 선택 --</option>' + allCourses.map(c => `<option value="${c.key}">${esc(c.name)} (${normalizeSubCourses(c).length * 9}홀)</option>`).join(''); inCSel.value = cur; }
       const gSel = document.getElementById('guide-course-select');
-      if (gSel) { const curG = gSel.value; gSel.innerHTML = '<option value="">-- 골프장을 선택하세요 --</option>' + allCourses.map(c => `<option value="${c.key}">${esc(c.name)} (${normalizeSubCourses(c).length * 9}홀)</option>`).join(''); gSel.value = allCourses.some(c => c.key === curG) ? curG : (allCourses[0]?.key || ''); }
+      if (gSel) { const curG = gSel.value; gSel.innerHTML = '<option value="">-- 골프장을 선택하세요 --</option>' + allCourses.map(c => `<option value="${c.key}">${esc(c.name)} (${normalizeSubCourses(c).length * 9}홀)</option>`).join(''); gSel.value = allCourses.some(c => c.key === curG) ? curG : (liveConfig.courseKey || allCourses[0]?.key || ''); }
     };
 
     window.onInCourseSelectChange = () => {
@@ -1251,22 +1508,52 @@
       return DEFAULT_PARS;
     };
 
+    // ==========================================
+    // 🗺 코스 안내 탭 (롱기=파랑, 니어=빨강 표시)
+    // ==========================================
     window.selectGuideSub = (idx) => { selectedGuideSubIdx = idx; window.renderCourseGuide(); };
     window.renderCourseGuide = () => {
-      const key = document.getElementById('guide-course-select')?.value, tabsEl = document.getElementById('guide-subcourse-tabs'), boxEl = document.getElementById('guide-holes-container');
+      const key = document.getElementById('guide-course-select')?.value, tabsEl = document.getElementById('guide-subcourse-tabs'), boxEl = document.getElementById('guide-holes-container'), legEl = document.getElementById('guide-event-legend');
       if (!tabsEl || !boxEl) return;
       const found = allCourses.find(c => c.key === key);
-      if (!found) { tabsEl.innerHTML = ''; boxEl.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">등록된 골프장을 선택하면 홀별 파와 사진을 볼 수 있습니다.</div>'; return; }
+      if (!found) {
+        tabsEl.innerHTML = ''; if (legEl) legEl.style.display = 'none';
+        boxEl.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">등록된 골프장을 선택하면 홀별 파와 사진을 볼 수 있습니다.</div>';
+        return;
+      }
+
       const subs = normalizeSubCourses(found);
       if (selectedGuideSubIdx >= subs.length) selectedGuideSubIdx = -1;
+      const isLiveCourse = (found.key === liveConfig.courseKey);
+      const hasAnyEvent = isLiveCourse && ([...(liveConfig.longiHoles || []), ...(liveConfig.nearHoles || [])].some(v => Number(v) > 0));
+      if (legEl) legEl.style.display = hasAnyEvent ? 'flex' : 'none';
+
       tabsEl.innerHTML = `<button class="btn-sm ${selectedGuideSubIdx === -1 ? 'active' : ''}" onclick="selectGuideSub(-1)">전체 (${subs.length * 9}홀)</button>` + subs.map((sc, idx) => `<button class="btn-sm ${selectedGuideSubIdx === idx ? 'active' : ''}" onclick="selectGuideSub(${idx})">${esc(sc.name)} (P${sc.pars.reduce((a,b)=>a+Number(b),0)})</button>`).join('');
-      const targetSubs = selectedGuideSubIdx === -1 ? subs : [subs[selectedGuideSubIdx]];
+      const targetSubs = selectedGuideSubIdx === -1 ? subs.map((sc, idx) => ({ ...sc, cIdx: idx })) : [{ ...subs[selectedGuideSubIdx], cIdx: selectedGuideSubIdx }];
+
       boxEl.innerHTML = targetSubs.flatMap(sc => sc.pars.map((p, hIdx) => {
         const holeNum = hIdx + 1, imgUrl = safeImgUrl(sc.images[hIdx]), cap = `${found.name} · ${sc.name} ${holeNum}홀 (Par ${p})`;
-        return `<div class="guide-hole-card"><div class="guide-hole-head"><span>⛳ ${esc(sc.name)} ${holeNum}홀</span><span style="color:var(--gold);">Par ${p}</span></div>${imgUrl ? `<img src="${esc(imgUrl)}" class="guide-hole-img" alt="${esc(cap)}" loading="lazy" onclick="openLightbox('${esc(imgUrl)}','${esc(cap)}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="guide-img-fallback" style="display:none;">이미지를 직접 불러올 수 없습니다.<br><a href="${esc(imgUrl)}" target="_blank" rel="noopener noreferrer">🔗 새 탭에서 사진 열기</a></div>` : `<div class="guide-img-fallback">등록된 홀 사진이 없습니다.</div>`}</div>`;
+        let isLongi = false, isNear = false;
+        if (isLiveCourse) {
+          if (sc.cIdx === (liveConfig.frontIdx ?? 0)) {
+            const ev = getHoleEventInfo(hIdx + 1);
+            if (ev.isLongi) isLongi = true; if (ev.isNear) isNear = true;
+          }
+          if (sc.cIdx === (liveConfig.backIdx ?? 1)) {
+            const ev = getHoleEventInfo(hIdx + 10);
+            if (ev.isLongi) isLongi = true; if (ev.isNear) isNear = true;
+          }
+        }
+        const cardCls = (isLongi && isNear) ? 'hole-both' : (isLongi ? 'hole-longi' : (isNear ? 'hole-near' : ''));
+        const badges = `${isLongi ? '<span class="badge-longi">📏 롱기</span>' : ''}${isNear ? '<span class="badge-near">🎯 니어</span>' : ''}`;
+
+        return `<div class="guide-hole-card ${cardCls}"><div class="guide-hole-head"><span>⛳ ${esc(sc.name)} ${holeNum}홀 ${badges}</span><span style="color:var(--gold);">Par ${p}</span></div>${imgUrl ? `<img src="${esc(imgUrl)}" class="guide-hole-img" alt="${esc(cap)}" loading="lazy" onclick="openLightbox('${esc(imgUrl)}','${esc(cap)}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="guide-img-fallback" style="display:none;">이미지를 직접 불러올 수 없습니다.<br><a href="${esc(imgUrl)}" target="_blank" rel="noopener noreferrer">🔗 새 탭에서 사진 열기</a></div>` : `<div class="guide-img-fallback">등록된 홀 사진이 없습니다.</div>`}</div>`;
       })).join('');
     };
 
+    // ==========================================
+    // 라이브 스코어 & 조별 편성 DB & 팀 홀 동기화
+    // ==========================================
     window.toggleLivePhoto = () => { livePhotoOpen = !livePhotoOpen; document.getElementById('live-photo-toggle-btn').innerText = livePhotoOpen ? '접기' : '펼치기'; renderLiveHolePhoto(); };
     const renderLiveHolePhoto = () => {
       const box = document.getElementById('live-hole-photo-box'), titleEl = document.getElementById('live-photo-title'), contentEl = document.getElementById('live-photo-content');
@@ -1277,7 +1564,9 @@
       const holeIdx = (currentLiveHole - 1) % 9, imgUrl = safeImgUrl(sc.images[holeIdx]);
       if (!imgUrl) { box.style.display = 'none'; return; }
       const par = Number(sc.pars[holeIdx] || 4), cap = `${found.name} · ${sc.name} ${holeIdx + 1}홀 (${currentLiveHole}H · Par ${par})`;
-      titleEl.innerText = `📷 ${sc.name} ${holeIdx + 1}홀 (Par ${par}) 사진`; box.style.display = 'block';
+      const ev = getHoleEventInfo(currentLiveHole);
+      const evTxt = `${ev.isLongi ? ' 📏롱기' : ''}${ev.isNear ? ' 🎯니어' : ''}`;
+      titleEl.innerText = `📷 ${sc.name} ${holeIdx + 1}홀 (Par ${par})${evTxt}`; box.style.display = 'block';
       contentEl.innerHTML = livePhotoOpen ? `<img src="${esc(imgUrl)}" class="live-photo-img" alt="${esc(cap)}" onclick="openLightbox('${esc(imgUrl)}','${esc(cap)}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="guide-img-fallback" style="display:none; padding:8px;"><a href="${esc(imgUrl)}" target="_blank" rel="noopener noreferrer">🔗 새 탭에서 홀 사진 열기</a></div>` : '';
     };
 
@@ -1293,8 +1582,18 @@
         bSel.value = String(Math.min(liveConfig.backIdx ?? (subs.length > 1 ? 1 : 0), subs.length - 1));
         subWrap.style.display = 'grid';
       } else if (subWrap) subWrap.style.display = 'none';
+
+      const lh = liveConfig.longiHoles || [0, 0], nh = liveConfig.nearHoles || [0, 0];
+      if (document.getElementById('live-longi-1')) document.getElementById('live-longi-1').value = String(lh[0] || 0);
+      if (document.getElementById('live-longi-2')) document.getElementById('live-longi-2').value = String(lh[1] || 0);
+      if (document.getElementById('live-near-1')) document.getElementById('live-near-1').value = String(nh[0] || 0);
+      if (document.getElementById('live-near-2')) document.getElementById('live-near-2').value = String(nh[1] || 0);
+
       const pars = liveConfig.pars || DEFAULT_PARS, f = pars.slice(0, 9).reduce((a, b) => a + Number(b), 0), b = pars.slice(9, 18).reduce((a, b) => a + Number(b), 0), infoEl = document.getElementById('live-course-par-info');
-      if (infoEl) infoEl.innerText = `선택 코스: ${liveConfig.courseName} · 총 Par ${f + b} (전반 ${f} / 후반 ${b})`;
+      const lStr = lh.filter(x => x > 0).map(x => `${x}H`).join(', '), nStr = nh.filter(x => x > 0).map(x => `${x}H`).join(', ');
+      if (infoEl) infoEl.innerHTML = `선택 코스: ${esc(liveConfig.courseName)} · 총 Par ${f + b} (전반 ${f} / 후반 ${b})` +
+        (lStr ? ` <span style="color:#7dd3fc;">· 📏롱기(${lStr})</span>` : '') +
+        (nStr ? ` <span style="color:#fca5a5;">· 🎯니어(${nStr})</span>` : '');
     };
 
     window.updateLiveConfig = (resetSubIdx = false) => {
@@ -1305,17 +1604,98 @@
         if (resetSubIdx) { frontIdx = 0; backIdx = subs.length > 1 ? 1 : 0; } else { frontIdx = Math.min(Number(document.getElementById('live-front-course').value || 0), subs.length - 1); backIdx = Math.min(Number(document.getElementById('live-back-course').value || 0), subs.length - 1); }
         courseName = `${found.name} (${subs[frontIdx].name}→${subs[backIdx].name})`; pars = [...subs[frontIdx].pars, ...subs[backIdx].pars];
       }
-      set(ref(db, 'liveConfig'), { date, courseKey, courseName, frontIdx, backIdx, pars }).catch(err => alert("코스 설정 실패: " + err.message));
+      const longiHoles = [Number(document.getElementById('live-longi-1')?.value || 0), Number(document.getElementById('live-longi-2')?.value || 0)];
+      const nearHoles = [Number(document.getElementById('live-near-1')?.value || 0), Number(document.getElementById('live-near-2')?.value || 0)];
+      set(ref(db, 'liveConfig'), { date, courseKey, courseName, frontIdx, backIdx, pars, longiHoles, nearHoles }).catch(err => alert("코스 설정 실패: " + err.message));
     };
 
-    const renderLiveParStrip = () => { const strip = document.getElementById('live-par-strip'); if (!strip) return; strip.innerHTML = (liveConfig.pars || DEFAULT_PARS).map((p, idx) => `<div class="hole-pill ${idx + 1 === currentLiveHole ? 'active' : ''}" onclick="selectLiveHole(${idx + 1})"><b>${idx + 1}H</b><small>P${p}</small></div>`).join(''); };
-    window.selectLiveHole = (h) => { currentLiveHole = Math.max(1, Math.min(18, h)); renderLiveParStrip(); renderLiveInputUI(); renderLiveHolePhoto(); };
-    window.stepLiveHole = (delta) => { let n = currentLiveHole + delta; if (n < 1) n = 18; if (n > 18) n = 1; window.selectLiveHole(n); };
-    window.setLiveMode = (mode) => { liveMode = mode; document.getElementById('btn-mode-single').classList.toggle('active', mode === 'single'); document.getElementById('btn-mode-group').classList.toggle('active', mode === 'group'); document.getElementById('live-single-panel').style.display = mode === 'single' ? 'block' : 'none'; document.getElementById('live-group-panel').style.display = mode === 'group' ? 'block' : 'none'; renderLiveInputUI(); };
-    window.saveGroupSetup = () => { localStorage.setItem('hanul_live_group', JSON.stringify({ group: document.getElementById('live-group-name').value, players: [1,2,3,4].map(i => document.getElementById('gp-' + i).value) })); renderLiveInputUI(); };
-    const loadGroupSetup = () => { try { const raw = localStorage.getItem('hanul_live_group'); if (!raw) return; const s = JSON.parse(raw); if (s.group) document.getElementById('live-group-name').value = s.group; if (Array.isArray(s.players)) s.players.forEach((p, idx) => { const el = document.getElementById('gp-' + (idx + 1)); if (el) el.value = p || ''; }); } catch(e) {} };
+    const renderLiveParStrip = () => {
+      const strip = document.getElementById('live-par-strip'); if (!strip) return;
+      strip.innerHTML = (liveConfig.pars || DEFAULT_PARS).map((p, idx) => {
+        const h = idx + 1, ev = getHoleEventInfo(h);
+        const cls = ev.isLongi ? 'is-longi' : (ev.isNear ? 'is-near' : '');
+        const tag = `${ev.isLongi ? '·L' : ''}${ev.isNear ? '·N' : ''}`;
+        return `<div class="hole-pill ${cls} ${h === currentLiveHole ? 'active' : ''}" onclick="selectLiveHole(${h})"><b>${h}H</b><small>P${p}${tag}</small></div>`;
+      }).join('');
+    };
 
-    // 방식 1: 일반 회원은 live에만 저장 (정식 반영은 아래 finalizeLiveToRounds에서 관리자만 실행)
+    window.selectLiveHole = (h) => {
+      currentLiveHole = Math.max(1, Math.min(18, h));
+      renderLiveParStrip(); renderLiveInputUI(); renderLiveHolePhoto();
+
+      // 어느 조로 진행 중인지 확인하여 DB 팀 홀 번호 업데이트 (해당 조 팀원 전원에게 팝업 전파!)
+      let targetGroup = '';
+      if (liveMode === 'group') {
+        targetGroup = document.getElementById('live-group-name')?.value || '';
+      } else {
+        const sPlayer = document.getElementById('live-single-player')?.value || myName;
+        const grp = findGroupOfPlayer(sPlayer) || document.getElementById('live-single-group')?.value || '';
+        if (grp && Array.isArray(allLiveGroups[grp]?.players) && allLiveGroups[grp].players.includes(sPlayer)) {
+          targetGroup = grp;
+        }
+      }
+
+      if (targetGroup) {
+        const existingGrp = allLiveGroups[targetGroup] || { players: ['', '', '', ''], currentHole: 1 };
+        lastTeamHoleSeen[targetGroup] = currentLiveHole;
+        set(ref(db, 'liveGroups/' + targetGroup), {
+          players: existingGrp.players || ['', '', '', ''],
+          currentHole: currentLiveHole
+        }).catch(() => {});
+        showEventHolePopup(currentLiveHole, targetGroup);
+      } else {
+        showEventHolePopup(currentLiveHole, '');
+      }
+    };
+
+    window.stepLiveHole = (delta) => { let n = currentLiveHole + delta; if (n < 1) n = 18; if (n > 18) n = 1; window.selectLiveHole(n); };
+
+    window.setLiveMode = (mode) => {
+      liveMode = mode;
+      document.getElementById('btn-mode-single').classList.toggle('active', mode === 'single');
+      document.getElementById('btn-mode-group').classList.toggle('active', mode === 'group');
+      document.getElementById('live-single-panel').style.display = mode === 'single' ? 'block' : 'none';
+      document.getElementById('live-group-panel').style.display = mode === 'group' ? 'block' : 'none';
+      renderLiveInputUI();
+    };
+
+    const renderLiveGroupDropdowns = () => {
+      const grp = document.getElementById('live-group-name')?.value || '1조';
+      const players = allLiveGroups[grp]?.players || ['', '', '', ''];
+      [0, 1, 2, 3].forEach(idx => {
+        const el = document.getElementById('gp-' + (idx + 1));
+        if (el) el.value = players[idx] || '';
+      });
+    };
+
+    window.onLiveGroupSelectChange = () => {
+      const grp = document.getElementById('live-group-name').value;
+      renderLiveGroupDropdowns();
+      const teamHole = Number(allLiveGroups[grp]?.currentHole || 1);
+      currentLiveHole = teamHole;
+      renderLiveParStrip();
+      renderLiveInputUI();
+    };
+
+    window.onGroupPlayerChanged = (slotIdx) => {
+      const grp = document.getElementById('live-group-name').value;
+      const prevPlayers = allLiveGroups[grp]?.players || ['', '', '', ''];
+      const newPlayers = [1, 2, 3, 4].map(i => document.getElementById('gp-' + i).value);
+
+      if (!window.isAdmin) {
+        const ok = confirm(`[${grp}] 조원 편성을 변경하면 같은 조 모든 회원의 화면에 반영됩니다.\n정말 변경할까요?`);
+        if (!ok) {
+          document.getElementById('gp-' + (slotIdx + 1)).value = prevPlayers[slotIdx] || '';
+          return;
+        }
+      }
+
+      const curHole = Number(allLiveGroups[grp]?.currentHole || currentLiveHole || 1);
+      set(ref(db, 'liveGroups/' + grp), { players: newPlayers, currentHole: curHole })
+        .then(() => renderLiveInputUI())
+        .catch(err => alert('조 편성 저장 실패: ' + err.message));
+    };
+
     window.saveLiveHoleScore = (playerName, groupName, holeNum, strokes) => {
       if (!playerName) return alert("회원을 먼저 선택하세요.");
       const val = Number(strokes); if (isNaN(val) || val < 1 || val > 20) return;
@@ -1325,20 +1705,12 @@
       set(ref(db, 'live/' + pKey), payload).catch(err => alert("라이브 저장 실패: " + err.message));
     };
 
-    // 관리자 전용: 라이브 18홀 완료자 정식 라운딩 + 벌금 일괄 반영
     window.finalizeLiveToRounds = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       if (!allLive.length) return alert("현재 라이브 기록이 없습니다.");
-
       const completed = [], incomplete = [];
-      allLive.forEach(l => {
-        const s = getLiveSummary(l);
-        if (s.played === 18) completed.push({ ...l, ...s });
-        else if (s.played > 0) incomplete.push(l);
-      });
-
+      allLive.forEach(l => { const s = getLiveSummary(l); if (s.played === 18) completed.push({ ...l, ...s }); else if (s.played > 0) incomplete.push(l); });
       if (!completed.length) return alert("아직 18홀을 모두 완료한 회원이 없습니다.");
-
       const names = completed.map(x => `${x.name}(${x.totalStrokes}타)`).join(', ');
       const warn = incomplete.length ? `\n(※ 미완료 ${incomplete.length}명은 제외됩니다)` : '';
       if (!confirm(`18홀 완료자 ${completed.length}명을 정식 기록과 벌금(회비 내역)에 반영할까요?\n\n대상: ${names}${warn}`)) return;
@@ -1348,19 +1720,9 @@
         const rKey = 'auto_' + rDate + '_' + l.key;
         const existRound = allRounds.find(r => r.key === rKey);
         const appliedHandi = existRound && existRound.appliedHandi !== undefined ? Number(existRound.appliedHandi) : getRegisteredHandi(l.name);
-        const roundObj = {
-          date: rDate,
-          course: l.courseName || liveConfig.courseName || '기본 코스',
-          player: l.name,
-          score: l.totalStrokes,
-          appliedHandi,
-          holes: l.holes,
-          pars: l.pars || liveConfig.pars || DEFAULT_PARS,
-          source: 'live'
-        };
+        const roundObj = { date: rDate, course: l.courseName || liveConfig.courseName || '기본 코스', player: l.name, score: l.totalStrokes, appliedHandi, holes: l.holes, pars: l.pars || liveConfig.pars || DEFAULT_PARS, source: 'live' };
         return set(ref(db, 'rounds/' + rKey), roundObj).then(() => syncRoundFine(rKey, roundObj));
-      }))
-        .then(() => alert(`✅ ${completed.length}명의 성적 · 포인트 · 벌금이 정식 반영되었습니다!`))
+      })).then(() => alert(`✅ ${completed.length}명의 성적 · 포인트 · 벌금이 정식 반영되었습니다!`))
         .catch(err => alert("정식 반영 실패: " + err.message));
     };
 
@@ -1374,15 +1736,18 @@
 
     window.renderLiveInputUI = () => {
       const pars = liveConfig.pars || DEFAULT_PARS, par = Number(pars[currentLiveHole - 1] || 4), subLabel = getCurrentSubCourseLabel(currentLiveHole);
+      const ev = getHoleEventInfo(currentLiveHole);
+      const evBadgeTxt = `${ev.isLongi ? ' 📏롱기' : ''}${ev.isNear ? ' 🎯니어' : ''}`;
+
       const singleName = document.getElementById('live-single-player')?.value || '', singleRec = allLive.find(l => l.key === safeKey(singleName)), curSingleScore = singleRec && singleRec.holes ? Number(singleRec.holes[String(currentLiveHole)] || 0) : 0;
-      const sLabel = document.getElementById('live-single-hole-label'); if (sLabel) sLabel.innerText = `${subLabel} ${currentLiveHole}홀 · Par ${par}`;
+      const sLabel = document.getElementById('live-single-hole-label'); if (sLabel) sLabel.innerText = `${subLabel} ${currentLiveHole}홀 · Par ${par}${evBadgeTxt}`;
       const sCur = document.getElementById('live-single-cur-score'); if (sCur) { if (curSingleScore > 0) { const t = getGolfTerm(curSingleScore, par); sCur.innerHTML = `현재 입력: <b class="${t.cls}">${curSingleScore}타 (${t.text})</b>`; } else sCur.innerText = singleName ? '아직 미입력' : '회원을 선택하세요'; }
       const qBox = document.getElementById('live-single-quick-btns');
       if (qBox) {
         const candidates = []; for (let s = Math.max(1, par - 2); s <= par + 4; s++) candidates.push(s);
         qBox.innerHTML = candidates.map(s => { const t = getGolfTerm(s, par); return `<button class="q-btn" style="${curSingleScore === s ? 'border-color:var(--gold);background:rgba(212,175,55,0.22);' : ''}" onclick="onSingleQuickTap(${s})"><span>${s}타</span><small class="${t.cls}">${t.text}</small></button>`; }).join('') + `<button class="q-btn" onclick="onSingleCustomTap()"><span>직접입력</span><small style="color:var(--text-muted);">기타 타수</small></button>`;
       }
-      const gLabel = document.getElementById('live-group-hole-label'); if (gLabel) gLabel.innerText = `${subLabel} ${currentLiveHole}홀 · Par ${par}`;
+      const gLabel = document.getElementById('live-group-hole-label'); if (gLabel) gLabel.innerText = `${subLabel} ${currentLiveHole}홀 · Par ${par}${evBadgeTxt}`;
       const gList = document.getElementById('live-group-players-list');
       if (gList) {
         const groupName = document.getElementById('live-group-name')?.value || '1조', players = [1,2,3,4].map(i => document.getElementById('gp-' + i)?.value).filter(Boolean);
@@ -1398,7 +1763,16 @@
     window.onSingleCustomTap = () => { const n = document.getElementById('live-single-player').value; if (!n) return alert("회원을 먼저 선택하세요."); const v = prompt(`${currentLiveHole}홀 타수를 입력하세요`); if (v !== null && v.trim() !== '') window.saveLiveHoleScore(n, document.getElementById('live-single-group').value, currentLiveHole, Number(v)); };
     window.stepGroupPlayerScore = (pName, groupName, delta, par) => { const rec = allLive.find(l => l.key === safeKey(pName)), cur = rec && rec.holes ? Number(rec.holes[String(currentLiveHole)] || 0) : 0; window.saveLiveHoleScore(pName, groupName, currentLiveHole, cur === 0 ? par : Math.max(1, cur + delta)); };
     window.deleteLive = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const l = allLive.find(x => x.key === key); if (l && confirm(`'${l.name}'님의 라이브 기록을 삭제할까요?`)) remove(ref(db, 'live/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
-    window.clearLive = () => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); if (confirm("라이브 스코어보드를 전체 초기화할까요? (이미 정식 반영된 성적과 벌금은 유지됩니다)")) remove(ref(db, 'live')).then(() => alert("라이브 보드가 초기화되었습니다.")).catch(err => alert("초기화 실패: " + err.message)); };
+    window.clearLive = () => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      if (confirm("라이브 스코어보드를 전체 초기화하고 각 조 진행 홀을 1홀로 되돌릴까요?\n(이미 정식 반영된 성적과 벌금은 유지됩니다)")) {
+        const resets = [remove(ref(db, 'live'))];
+        GROUP_NAMES.forEach(g => {
+          if (allLiveGroups[g]) resets.push(update(ref(db, 'liveGroups/' + g), { currentHole: 1 }));
+        });
+        Promise.all(resets).then(() => { currentLiveHole = 1; lastNotifiedHoleKey = ''; lastTeamHoleSeen = {}; renderLiveParStrip(); renderLiveInputUI(); alert("라이브 보드가 초기화되었습니다."); }).catch(err => alert("초기화 실패: " + err.message));
+      }
+    };
 
     window.openScorecardModal = (sourceType, key) => {
       let record, pars, holes, title;
@@ -1439,6 +1813,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (document.getElementById('img-lightbox').style.display === 'flex') window.closeLightbox();
+        else if (document.getElementById('event-hole-modal').style.display === 'flex') window.closeEventHoleModal();
         else if (currentEdit) window.closeEditModal();
       }
     });
@@ -1585,7 +1960,7 @@
       const updateSelect = (id, ph) => { const el = document.getElementById(id); if (!el) return; const cur = el.value; el.innerHTML = `<option value="">${ph}</option>` + optionsHtml; el.value = cur; };
       updateSelect('personal-select', '회원을 선택하세요'); updateSelect('in-player-select', '-- 등록된 회원 중 선택 --'); updateSelect('pt-player', '-- 회원 선택 --'); updateSelect('f-player', '-- 회원 선택 --'); updateSelect('live-single-player', '-- 회원 선택 --');
       [1,2,3,4].forEach(i => updateSelect('gp-' + i, `조원 ${i} 선택`));
-      loadGroupSetup();
+      renderLiveGroupDropdowns();
 
       const selMonth = document.getElementById('month-filter').value, { enriched, playerAutoPoints, playerManualPoints } = computeMonthResults(selMonth);
       document.getElementById('monthly-tbody').innerHTML = enriched.length ? enriched.map((r, i) => {
