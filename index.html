@@ -80,9 +80,37 @@
     .action-btns { display: inline-flex; gap: 4px; align-items: center; justify-content: center; }
     .btn-edit { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid var(--gold); padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
     .btn-del { background: rgba(239, 68, 68, 0.2); color: var(--red-accent); border: 1px solid var(--red-accent); padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .btn-card { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.6); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-sm { background: #0b1914; color: var(--gold-light); border: 1px solid var(--card-border); padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
     .btn-sm.active { background: var(--gold); color: #0b1914; border-color: var(--gold); font-weight: 800; }
     .btn-sm-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 6px 10px; border-radius: 7px; font-size: 12px; cursor: pointer; font-weight: 800; }
+
+    /* 다음홀 큰 버튼 (입력창 하단) */
+    .btn-next-hole {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      color: #0b1914;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease;
+    }
+    .btn-next-hole:active { transform: scale(0.98); }
+
+    .hole-banner-bar {
+      background: #0b1914;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 10px;
+      text-align: center;
+    }
 
     .form-row { margin-bottom: 12px; }
     .form-row label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
@@ -99,7 +127,6 @@
     .seg-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--card-border); background: #0b1914; color: var(--text-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
     .seg-btn.active { background: var(--gold); color: #0b1914; border-color: var(--gold); }
 
-    /* 관리자 라운드/조편성 입력 카드 */
     .rs-group-box { background: #0b1914; border: 1px solid var(--card-border); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
     .rs-group-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
     .rs-group-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -141,11 +168,11 @@
     .guide-img-fallback { padding: 14px; text-align: center; font-size: 12px; color: var(--text-muted); }
     .guide-img-fallback a { color: var(--gold); font-weight: 700; }
 
-    #live-hole-photo-box { margin-top: 12px; background: #0b1914; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; padding: 10px 12px; display: none; }
+    #live-hole-photo-box { margin-top: 10px; background: #0b1914; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; padding: 10px 12px; display: none; }
     .live-photo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .live-photo-img { width: 100%; max-height: 220px; object-fit: contain; margin-top: 8px; border-radius: 8px; cursor: zoom-in; background: #07120e; display: block; }
 
-    .live-course-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin: 10px 0; }
+    .live-course-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin: 10px 0 0; }
     .hole-pill { background: #0b1914; border: 1px solid var(--card-border); border-radius: 6px; padding: 5px 2px; text-align: center; cursor: pointer; font-size: 11px; }
     .hole-pill b { display: block; font-size: 11px; color: #fff; }
     .hole-pill small { font-size: 9px; color: var(--text-muted); }
@@ -221,8 +248,10 @@
     #pwa-install-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65); }
 
     #pwa-guide-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 10002; justify-content: center; align-items: center; padding: 18px; }
-    .pwa-guide-box { background: var(--card-dark); border: 1.5px solid var(--gold); border-radius: 16px; padding: 22px; max-width: 380px; width: 100%; }
-    .pwa-guide-step { background: #0b1914; border: 1px solid var(--card-border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.55; }
+    .pwa-guide-box { background: var(--card-dark); border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .pwa-kakao-alert { background: rgba(250, 204, 21, 0.14); border: 1.5px solid #facc15; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.55; color: #fef08a; }
+    .pwa-kakao-btns { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 9px; }
+    .pwa-guide-step { background: #0b1914; border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; font-size: 12.5px; line-height: 1.55; }
     .pwa-guide-step b { color: var(--gold); display: block; margin-bottom: 3px; }
     .settings-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
 
@@ -241,14 +270,14 @@
       th { padding: 11px 6px; font-size: 13px; }
       td { padding: 12px 6px; }
       .rank-badge { width: 26px; height: 26px; line-height: 26px; font-size: 13px; }
-      .btn-edit, .btn-del { padding: 4px 9px; font-size: 12px; }
+      .btn-edit, .btn-del, .btn-card { padding: 4px 9px; font-size: 12px; }
       .stat-grid { gap: 16px; }
       .stat-box { padding: 20px 12px; }
       .stat-box .lbl { font-size: 13px; }
       .stat-box .val { font-size: 24px; margin-top: 8px; }
-      #rounds-container, #news-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      #rounds-container .card, #news-container .card { margin-bottom: 0; }
-      #rounds-container .card:only-child, #news-container .card:only-child { grid-column: 1 / -1; }
+      #news-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      #news-container .card { margin-bottom: 0; }
+      #news-container .card:only-child { grid-column: 1 / -1; }
       .guide-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .admin-sub-nav { grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 10px; }
       .admin-sub-btn { font-size: 13px; padding: 11px 6px; }
@@ -288,17 +317,17 @@
     </div>
   </header>
 
+  <!-- 일반 메뉴 제일 오른쪽에 '🗺 코스 안내' 배치, '📋 라운딩' 탭 제거 -->
   <nav class="nav-grid">
     <button class="nav-btn active" onclick="switchTab('t-handi', this)">🏆 핸디 순위</button>
     <button class="nav-btn" onclick="switchTab('t-monthly', this)">📅 월별 성적</button>
     <button class="nav-btn" onclick="switchTab('t-live', this)">⛳ 라이브</button>
-    <button class="nav-btn" onclick="switchTab('t-guide', this)">🗺 코스 안내</button>
-    <button class="nav-btn" onclick="switchTab('t-rounds', this)">📋 라운딩</button>
     <button class="nav-btn" onclick="switchTab('t-personal', this)">🎒 개인</button>
     <button class="nav-btn" onclick="switchTab('t-members', this)">👥 회원</button>
     <button class="nav-btn" onclick="switchTab('t-finance', this)">💰 회비 내역</button>
     <button class="nav-btn" onclick="switchTab('t-tourney', this)">🏆 대회 모드</button>
     <button class="nav-btn" onclick="switchTab('t-news', this)">📣 소식</button>
+    <button class="nav-btn" onclick="switchTab('t-guide', this)">🗺 코스 안내</button>
     <button class="nav-btn admin-only" onclick="switchTab('t-input', this)">✏ 관리/입력</button>
     <button class="nav-btn admin-only" onclick="switchTab('t-settings', this)">⚙ 설정</button>
   </nav>
@@ -314,6 +343,7 @@
       </div>
     </div>
 
+    <!-- 월별 성적: 스코어카드 보기 버튼 추가 -->
     <div id="t-monthly" class="tab-pane">
       <div class="card">
         <div class="card-title">
@@ -321,12 +351,18 @@
           <button class="btn-sm admin-only" onclick="syncMonthHandi()">🔄 등록핸디로 재계산</button>
         </div>
         <div class="form-row"><input type="month" id="month-filter" onchange="renderAll()"></div>
-        <div class="table-wrap"><table><thead><tr><th>순위</th><th>회원명</th><th>스코어</th><th>핸디대비</th><th>지급 포인트</th><th class="admin-only">관리</th></tr></thead><tbody id="monthly-tbody"><tr><td colspan="6">월을 선택하거나 기록을 등록하세요.</td></tr></tbody></table></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>순위</th><th>회원명</th><th>스코어</th><th>핸디대비</th><th>지급 포인트</th><th>카드</th><th class="admin-only">관리</th></tr></thead>
+            <tbody id="monthly-tbody"><tr><td colspan="7">월을 선택하거나 기록을 등록하세요.</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- 라이브 탭: 날짜 선택만으로 코스/롱기/니어/조편성 자동 로드 -->
+    <!-- 라이브 탭 -->
     <div id="t-live" class="tab-pane">
+      <!-- 1. 오늘의 라운드 (홀 사진이 맨 아래로 이동) -->
       <div class="card">
         <div class="card-title"><span>⛳ 오늘의 라운드</span><span class="live-badge">LIVE</span></div>
         <div class="form-row" style="margin-bottom:8px;">
@@ -335,34 +371,24 @@
         </div>
         <div class="live-summary-box" id="live-schedule-summary">관리자 로그인 후 [관리/입력 → 🚩 라운드]에서 라운드 일정을 등록해 주세요.</div>
         <div class="live-course-strip" id="live-par-strip"></div>
+
+        <!-- 홀 사진: 오늘의 라운드 카드 맨 아래 배치 -->
+        <div id="live-hole-photo-box">
+          <div class="live-photo-head"><span id="live-photo-title" style="font-size:13px; font-weight:800; color:var(--gold-light);">📷 홀 모양</span><button class="btn-sm" id="live-photo-toggle-btn" onclick="toggleLivePhoto()">접기</button></div>
+          <div id="live-photo-content"></div>
+        </div>
       </div>
 
+      <!-- 2. 실시간 스코어 입력 (조별 입력이 왼쪽 기본 선택 + 다음홀 버튼 입력창 하단 배치) -->
       <div class="card">
         <div class="card-title"><span>📝 실시간 스코어 입력</span><span style="font-size:11px; color:var(--text-muted);">실시간 공유 전용 · 경기 후 관리자가 정식 저장</span></div>
         <div class="seg-tabs">
-          <button class="seg-btn active" id="btn-mode-single" onclick="setLiveMode('single')">개별 입력</button>
-          <button class="seg-btn" id="btn-mode-group" onclick="setLiveMode('group')">조별 입력 (최대 4명)</button>
+          <button class="seg-btn active" id="btn-mode-group" onclick="setLiveMode('group')">조별 입력 (최대 4명)</button>
+          <button class="seg-btn" id="btn-mode-single" onclick="setLiveMode('single')">개별 입력</button>
         </div>
 
-        <div id="live-single-panel">
-          <div class="form-row-2">
-            <div class="form-row"><label>회원 선택</label><select id="live-single-player" onchange="renderLiveInputUI()"><option value="">-- 회원 선택 --</option></select></div>
-            <div class="form-row"><label>조 (선택)</label>
-              <select id="live-single-group"><option value="1조">1조</option><option value="2조">2조</option><option value="3조">3조</option><option value="4조">4조</option><option value="5조">5조</option><option value="6조">6조</option></select>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#0b1914; padding:10px 12px; border-radius:10px; border:1px solid var(--card-border); margin-bottom:8px;">
-            <button class="btn-sm" onclick="stepLiveHole(-1)">◀ 이전홀</button>
-            <div style="text-align:center;">
-              <div id="live-single-hole-label" style="font-weight:800; font-size:15px; color:var(--gold);">1홀 · Par 4</div>
-              <div id="live-single-cur-score" style="font-size:12px; color:var(--text-muted);">미입력</div>
-            </div>
-            <button class="btn-sm" onclick="stepLiveHole(1)">다음홀 ▶</button>
-          </div>
-          <div class="quick-score-grid" id="live-single-quick-btns"></div>
-        </div>
-
-        <div id="live-group-panel" style="display:none;">
+        <!-- 조별 입력 (기본 선택) -->
+        <div id="live-group-panel">
           <div class="form-row"><label>조 선택 (등록된 조편성 자동 연동)</label>
             <select id="live-group-name" onchange="onLiveGroupSelectChange()"><option value="1조">1조</option><option value="2조">2조</option><option value="3조">3조</option><option value="4조">4조</option><option value="5조">5조</option><option value="6조">6조</option></select>
           </div>
@@ -372,40 +398,39 @@
             <select id="gp-3" class="gp-sel" onchange="onGroupPlayerChanged(2)"><option value="">조원 3 선택</option></select>
             <select id="gp-4" class="gp-sel" onchange="onGroupPlayerChanged(3)"><option value="">조원 4 선택</option></select>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#0b1914; padding:10px 12px; border-radius:10px; border:1px solid var(--card-border); margin-bottom:10px;">
-            <button class="btn-sm" onclick="stepLiveHole(-1)">◀ 이전홀</button>
-            <div id="live-group-hole-label" style="font-weight:800; font-size:15px; color:var(--gold);">1홀 · Par 4</div>
-            <button class="btn-sm" onclick="stepLiveHole(1)">다음홀 ▶</button>
+          <div class="hole-banner-bar">
+            <div id="live-group-hole-label" style="font-weight:900; font-size:16px; color:var(--gold);">1홀 · Par 4</div>
           </div>
           <div id="live-group-players-list"></div>
+          <button type="button" class="btn-next-hole" onclick="stepLiveHole(1)">다음홀 ▶</button>
         </div>
 
-        <div id="live-hole-photo-box">
-          <div class="live-photo-head"><span id="live-photo-title" style="font-size:13px; font-weight:800; color:var(--gold-light);">📷 홀 모양</span><button class="btn-sm" id="live-photo-toggle-btn" onclick="toggleLivePhoto()">접기</button></div>
-          <div id="live-photo-content"></div>
+        <!-- 개별 입력 -->
+        <div id="live-single-panel" style="display:none;">
+          <div class="form-row-2">
+            <div class="form-row"><label>회원 선택</label><select id="live-single-player" onchange="renderLiveInputUI()"><option value="">-- 회원 선택 --</option></select></div>
+            <div class="form-row"><label>조 (선택)</label>
+              <select id="live-single-group"><option value="1조">1조</option><option value="2조">2조</option><option value="3조">3조</option><option value="4조">4조</option><option value="5조">5조</option><option value="6조">6조</option></select>
+            </div>
+          </div>
+          <div class="hole-banner-bar">
+            <div id="live-single-hole-label" style="font-weight:900; font-size:16px; color:var(--gold);">1홀 · Par 4</div>
+            <div id="live-single-cur-score" style="font-size:12px; color:var(--text-muted); margin-top:2px;">미입력</div>
+          </div>
+          <div class="quick-score-grid" id="live-single-quick-btns"></div>
+          <button type="button" class="btn-next-hole" onclick="stepLiveHole(1)">다음홀 ▶</button>
         </div>
       </div>
 
+      <!-- 3. 실시간 순위표 (스코어카드 보기 버튼 포함) -->
       <div class="card">
         <div class="card-title">
-          <div><span>🏆 실시간 순위표</span><span style="font-size:11px; color:var(--text-muted); margin-left:6px;">이름 클릭 시 1~18홀 상세확인</span></div>
+          <div><span>🏆 실시간 순위표</span><span style="font-size:11px; color:var(--text-muted); margin-left:6px;">보기 버튼으로 스코어카드 확인</span></div>
           <button class="btn-sm-green admin-only" onclick="finalizeLiveToRounds()">✅ 18홀 완료자 정식 반영</button>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>순위</th><th>조</th><th>플레이어</th><th>진행</th><th>현재 스코어</th><th class="admin-only">관리</th></tr></thead><tbody id="live-tbody"><tr><td colspan="6">진행 중인 라이브 기록이 없습니다.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>순위</th><th>조</th><th>플레이어</th><th>진행</th><th>현재 스코어</th><th>카드</th><th class="admin-only">관리</th></tr></thead><tbody id="live-tbody"><tr><td colspan="7">진행 중인 라이브 기록이 없습니다.</td></tr></tbody></table></div>
       </div>
     </div>
-
-    <div id="t-guide" class="tab-pane">
-      <div class="card">
-        <div class="card-title"><span>🗺 골프장 코스 안내 (홀 모양)</span><span style="font-size:11px; color:var(--text-muted);">사진 클릭 시 크게 확대</span></div>
-        <div class="form-row"><label>골프장 선택</label><select id="guide-course-select" onchange="renderCourseGuide()"><option value="">-- 골프장을 선택하세요 --</option></select></div>
-        <div class="guide-legend" id="guide-event-legend" style="display:none;"><span class="badge-longi">📏 롱기스트 홀 (파랑)</span><span class="badge-near">🎯 니어리스트 홀 (빨강)</span></div>
-        <div class="guide-tabs" id="guide-subcourse-tabs"></div>
-        <div class="guide-grid" id="guide-holes-container"><div style="font-size:13px; color:var(--text-muted);">등록된 골프장을 선택하면 홀별 파와 사진을 볼 수 있습니다.</div></div>
-      </div>
-    </div>
-
-    <div id="t-rounds" class="tab-pane"><div id="rounds-container"><div class="card">기록을 불러오는 중…</div></div></div>
 
     <div id="t-personal" class="tab-pane">
       <div class="card">
@@ -465,7 +490,17 @@
 
     <div id="t-news" class="tab-pane"><div id="news-container"><div class="card">등록된 동호회 소식이 없습니다.</div></div></div>
 
-    <!-- 관리자 전용: 7개 세분화 서브 메뉴 -->
+    <!-- 코스 안내 (일반 메뉴 맨 오른쪽) -->
+    <div id="t-guide" class="tab-pane">
+      <div class="card">
+        <div class="card-title"><span>🗺 골프장 코스 안내 (홀 모양)</span><span style="font-size:11px; color:var(--text-muted);">사진 클릭 시 크게 확대</span></div>
+        <div class="form-row"><label>골프장 선택</label><select id="guide-course-select" onchange="renderCourseGuide()"><option value="">-- 골프장을 선택하세요 --</option></select></div>
+        <div class="guide-legend" id="guide-event-legend" style="display:none;"><span class="badge-longi">📏 롱기스트 홀 (파랑)</span><span class="badge-near">🎯 니어리스트 홀 (빨강)</span></div>
+        <div class="guide-tabs" id="guide-subcourse-tabs"></div>
+        <div class="guide-grid" id="guide-holes-container"><div style="font-size:13px; color:var(--text-muted);">등록된 골프장을 선택하면 홀별 파와 사진을 볼 수 있습니다.</div></div>
+      </div>
+    </div>
+
     <div id="t-input" class="tab-pane">
       <div class="admin-sub-nav">
         <button class="admin-sub-btn active" onclick="switchAdminSub('sub-schedule', this)">🚩 라운드</button>
@@ -477,7 +512,6 @@
         <button class="admin-sub-btn" onclick="switchAdminSub('sub-news', this)">📣 공지</button>
       </div>
 
-      <!-- (0) 라운드 날짜 / 코스 / 롱기 / 니어 / 조별 인원 통합 설정 -->
       <div id="sub-schedule" class="admin-sub-pane active">
         <div class="admin-split-2">
           <div class="card" style="border-color: var(--gold);">
@@ -500,11 +534,7 @@
             <div id="rs-groups-container"></div>
             <button class="btn-primary" style="margin-top:6px;" onclick="saveRoundSchedule()">💾 이 날짜 라운드 설정 저장</button>
           </div>
-
-          <div class="card">
-            <div class="card-title"><span>📋 등록된 라운드 일정 목록</span></div>
-            <div id="rs-schedules-list"></div>
-          </div>
+          <div class="card"><div class="card-title"><span>📋 등록된 라운드 일정 목록</span></div><div id="rs-schedules-list"></div></div>
         </div>
       </div>
 
@@ -652,13 +682,22 @@
     </div>
   </div>
 
+  <!-- 앱 설치 안내 모달 (카카오톡 외부 브라우저 열기 + 주소 복사 포함) -->
   <div id="pwa-guide-modal" onclick="if(event.target===this) closePwaGuide()">
     <div class="pwa-guide-box">
       <div class="edit-card-title"><span>📱 앱으로 설치하기</span><button onclick="closePwaGuide()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button></div>
-      <div class="pwa-guide-step"><b>🍎 아이폰 / 아이패드 (Safari)</b>화면 하단(또는 상단)의 <b>공유(□↑)</b> 버튼을 누른 뒤, <b>'홈 화면에 추가'</b>를 선택하세요.</div>
-      <div class="pwa-guide-step"><b>🤖 안드로이드 (Chrome / 삼성인터넷)</b>브라우저 우측 상단 <b>⋮ 메뉴</b> → <b>'앱 설치'</b> 또는 <b>'홈 화면에 추가'</b>를 누르세요.</div>
-      <div class="pwa-guide-step"><b>💻 PC (Chrome / Edge)</b>주소창 오른쪽 끝의 <b>설치(⊕)</b> 아이콘 또는 우측 상단 <b>⋮ → 전송, 저장 및 공유 → 페이지 앱으로 설치</b>를 누르세요.</div>
-      <button class="btn-primary" onclick="closePwaGuide()">확인</button>
+      <div class="pwa-kakao-alert" id="pwa-kakao-alert">
+        <b id="pwa-kakao-title" style="display:block; margin-bottom:4px; font-size:13px;">💬 카카오톡 링크로 여셨나요?</b>
+        카톡 화면 안에서는 앱 설치가 되지 않습니다. 반드시 아래 버튼으로 <b>외부 인터넷 브라우저(Safari / Chrome)로 먼저 연 다음</b> 아래 안내대로 따라해 주세요!
+        <div class="pwa-kakao-btns">
+          <button type="button" class="btn-primary" onclick="openExternalBrowser()">🌐 외부 브라우저(Safari/Chrome)로 열기</button>
+          <button type="button" class="btn-outline-gold" onclick="copySiteUrl()">📋 사이트 주소 복사하기</button>
+        </div>
+      </div>
+      <div class="pwa-guide-step"><b>🍎 아이폰 / 아이패드 (Safari)</b>Safari로 연 뒤 화면 하단(또는 상단)의 <b>공유(□↑)</b> 버튼을 누르고 <b>'홈 화면에 추가'</b>를 선택하세요.</div>
+      <div class="pwa-guide-step"><b>🤖 안드로이드 (Chrome / 삼성인터넷)</b>브라우저로 연 뒤 오른쪽 아래 <b>+ 앱 설치</b> 버튼 또는 우측 상단 <b>⋮ 메뉴 → 앱 설치</b>를 누르세요.</div>
+      <div class="pwa-guide-step"><b>💻 PC (Chrome / Edge)</b>주소창 오른쪽 끝의 <b>설치(⊕)</b> 아이콘 또는 <b>⋮ → 전송, 저장 및 공유 → 페이지 앱으로 설치</b>를 누르세요.</div>
+      <button class="btn-secondary" onclick="closePwaGuide()">닫기</button>
     </div>
   </div>
 
@@ -756,6 +795,43 @@
     window.closeAchieveModal = function() { document.getElementById('achievement-modal').style.display = 'none'; window.popOverlayState('achieve'); };
     window.closeEventHoleModal = function() { document.getElementById('event-hole-modal').style.display = 'none'; window.popOverlayState('eventHole'); };
 
+    function openExternalBrowser() {
+      const url = location.href;
+      const ua = navigator.userAgent || '';
+      if (!/^https?:\/\//i.test(url)) {
+        return alert('웹 호스팅 주소(https://)로 접속 중일 때 외부 브라우저 열기가 작동합니다.');
+      }
+      if (/KAKAOTALK/i.test(ua)) {
+        location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+        return;
+      }
+      if (/Android/i.test(ua)) {
+        const stripped = url.replace(/^https?:\/\//i, '');
+        const scheme = url.startsWith('https') ? 'https' : 'http';
+        location.href = `intent://${stripped}#Intent;scheme=${scheme};package=com.android.chrome;end`;
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copySiteUrl() {
+      const url = location.href;
+      const done = () => alert('사이트 주소가 복사되었습니다!\nSafari 또는 Chrome 주소창에 붙여넣어 여세요.');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      } else {
+        fallbackCopy(url, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); cb(); } catch(e) { prompt('아래 주소를 복사하세요:', text); }
+      document.body.removeChild(ta);
+    }
+
     (function setupPWA() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const btn = document.getElementById('pwa-install-btn'); if (isStandalone && btn) btn.style.display = 'none';
@@ -780,6 +856,9 @@
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then((c) => { if (c.outcome === 'accepted') { const b = document.getElementById('pwa-install-btn'); if (b) b.style.display = 'none'; } deferredPrompt = null; });
       } else {
+        const isKakao = /KAKAOTALK/i.test(navigator.userAgent || '');
+        const t = document.getElementById('pwa-kakao-title');
+        if (t) t.innerText = isKakao ? '💬 현재 카카오톡 안에서 열렸습니다!' : '💬 카카오톡 등 앱 내 브라우저로 여셨나요?';
         document.getElementById('pwa-guide-modal').style.display = 'flex';
         window.pushOverlayState('pwaGuide');
       }
@@ -838,7 +917,7 @@
     let allRounds = [], allLiveRoot = {}, allFinance = [], allNews = [], allPoints = [], allCourses = [], allSchedules = {};
     let selectedLiveDate = '';
     let tourneyConfigs = {}, registeredMembers = {}, memberStats = {}, memberTotalPoints = {};
-    let currentEdit = null, liveMode = 'single', currentLiveHole = 1, tourneyMode = 'peoria';
+    let currentEdit = null, liveMode = 'group', currentLiveHole = 1, tourneyMode = 'peoria';
     let livePhotoOpen = true, selectedGuideSubIdx = -1;
     let unsubscribes = [], dbListenersActive = false;
 
@@ -847,58 +926,33 @@
 
     window._clearCurrentEdit = () => { currentEdit = null; };
 
-    // 현재 선택된 라이브 날짜의 스케줄 및 라이브 스코어 배열 반환
     const getActiveSchedule = () => (selectedLiveDate && allSchedules[selectedLiveDate]) ? allSchedules[selectedLiveDate] : null;
-    const getActiveLiveList = () => {
-      if (!selectedLiveDate || !allLiveRoot[selectedLiveDate]) return [];
-      return Object.entries(allLiveRoot[selectedLiveDate]).map(([key, val]) => ({ key, ...val }));
-    };
+    const getActiveLiveList = () => (!selectedLiveDate || !allLiveRoot[selectedLiveDate]) ? [] : Object.entries(allLiveRoot[selectedLiveDate]).map(([key, val]) => ({ key, ...val }));
 
-    // 관리자 라운드 설정 롱기/니어 드롭다운 초기화
     const initScheduleEventSelects = () => {
       const opts = '<option value="0">없음</option>' + Array.from({length: 18}, (_, i) => `<option value="${i+1}">${i+1}홀</option>`).join('');
       ['rs-longi-1', 'rs-longi-2', 'rs-near-1', 'rs-near-2'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
     };
     initScheduleEventSelects();
 
-    // 관리자 라운드 설정 1조~6조 조원 입력 UI 생성
     const renderAdminGroupInputs = (groupsData = {}) => {
-      const box = document.getElementById('rs-groups-container');
-      if (!box) return;
+      const box = document.getElementById('rs-groups-container'); if (!box) return;
       const membersArr = Object.values(registeredMembers).map(m => m.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
       const optsHtml = '<option value="">-- 미지정 --</option>' + membersArr.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
-
-      box.innerHTML = GROUP_NAMES.map(g => {
-        const players = groupsData[g]?.players || ['', '', '', ''];
-        return `
-          <div class="rs-group-box">
-            <div class="rs-group-title">${g}</div>
-            <div class="rs-group-grid">
-              ${[0, 1, 2, 3].map(idx => `<select class="rs-gp-sel" data-group="${g}" data-slot="${idx}">${optsHtml}</select>`).join('')}
-            </div>
-          </div>`;
-      }).join('');
-
-      box.querySelectorAll('.rs-gp-sel').forEach(sel => {
-        const g = sel.dataset.group, slot = Number(sel.dataset.slot);
-        sel.value = (groupsData[g]?.players && groupsData[g].players[slot]) ? groupsData[g].players[slot] : '';
-      });
+      box.innerHTML = GROUP_NAMES.map(g => `<div class="rs-group-box"><div class="rs-group-title">${g}</div><div class="rs-group-grid">${[0, 1, 2, 3].map(idx => `<select class="rs-gp-sel" data-group="${g}" data-slot="${idx}">${optsHtml}</select>`).join('')}</div></div>`).join('');
+      box.querySelectorAll('.rs-gp-sel').forEach(sel => { const g = sel.dataset.group, slot = Number(sel.dataset.slot); sel.value = (groupsData[g]?.players && groupsData[g].players[slot]) ? groupsData[g].players[slot] : ''; });
     };
 
     const getHoleEventInfo = (holeNum1to18, sched = getActiveSchedule()) => {
       if (!sched) return { isLongi: false, isNear: false };
-      const h = Number(holeNum1to18);
-      const longis = (sched.longiHoles || [0, 0]).map(Number).filter(v => v > 0);
-      const nears = (sched.nearHoles || [0, 0]).map(Number).filter(v => v > 0);
+      const h = Number(holeNum1to18), longis = (sched.longiHoles || [0, 0]).map(Number).filter(v => v > 0), nears = (sched.nearHoles || [0, 0]).map(Number).filter(v => v > 0);
       return { isLongi: longis.includes(h), isNear: nears.includes(h) };
     };
 
     const showEventHolePopup = (holeNum1to18, groupLabel = '') => {
-      const sched = getActiveSchedule();
-      if (!sched) return;
+      const sched = getActiveSchedule(); if (!sched) return;
       const { isLongi, isNear } = getHoleEventInfo(holeNum1to18, sched);
       if (!isLongi && !isNear) return;
-
       const dedupKey = `${selectedLiveDate}_${sched.courseKey || ''}_${groupLabel || 'local'}_${holeNum1to18}_${isLongi?'L':''}${isNear?'N':''}`;
       if (lastNotifiedHoleKey === dedupKey) return;
       lastNotifiedHoleKey = dedupKey;
@@ -907,27 +961,16 @@
       const pars = sched.pars || DEFAULT_PARS, par = Number(pars[holeNum1to18 - 1] || 4), subCourseName = getCurrentSubCourseLabel(holeNum1to18);
 
       card.classList.remove('type-longi', 'type-near', 'type-both');
-      if (isLongi && isNear) {
-        card.classList.add('type-both'); iconEl.innerText = '📏🎯'; badgeEl.innerText = 'LONGEST & NEAREST'; badgeEl.style.color = '#e9d5ff';
-        titleEl.innerText = `${holeNum1to18}번 홀 · 롱기 & 니어 동시 지정 홀!`;
-      } else if (isLongi) {
-        card.classList.add('type-longi'); iconEl.innerText = '📏'; badgeEl.innerText = 'LONGEST HOLE'; badgeEl.style.color = '#7dd3fc';
-        titleEl.innerText = `${holeNum1to18}번 홀 · 롱기스트 홀입니다!`;
-      } else {
-        card.classList.add('type-near'); iconEl.innerText = '🎯'; badgeEl.innerText = 'NEAREST HOLE'; badgeEl.style.color = '#fca5a5';
-        titleEl.innerText = `${holeNum1to18}번 홀 · 니어리스트 홀입니다!`;
-      }
+      if (isLongi && isNear) { card.classList.add('type-both'); iconEl.innerText = '📏🎯'; badgeEl.innerText = 'LONGEST & NEAREST'; badgeEl.style.color = '#e9d5ff'; titleEl.innerText = `${holeNum1to18}번 홀 · 롱기 & 니어 동시 지정 홀!`; }
+      else if (isLongi) { card.classList.add('type-longi'); iconEl.innerText = '📏'; badgeEl.innerText = 'LONGEST HOLE'; badgeEl.style.color = '#7dd3fc'; titleEl.innerText = `${holeNum1to18}번 홀 · 롱기스트 홀입니다!`; }
+      else { card.classList.add('type-near'); iconEl.innerText = '🎯'; badgeEl.innerText = 'NEAREST HOLE'; badgeEl.style.color = '#fca5a5'; titleEl.innerText = `${holeNum1to18}번 홀 · 니어리스트 홀입니다!`; }
       subEl.innerText = `${groupLabel ? `[${groupLabel}] ` : ''}${sched.courseName || ''} · ${subCourseName} (${holeNum1to18}H · Par ${par})`;
       document.getElementById('event-hole-modal').style.display = 'flex';
       window.pushOverlayState('eventHole');
     };
 
-    // ==========================================
-    // 관리자 라운드 일정(날짜/코스/롱기/니어/조편성) 관리
-    // ==========================================
     const renderAdminScheduleFormCourses = () => {
-      const cSel = document.getElementById('rs-course');
-      if (!cSel) return;
+      const cSel = document.getElementById('rs-course'); if (!cSel) return;
       const cur = cSel.value;
       cSel.innerHTML = '<option value="">기본 코스 (Par 72)</option>' + allCourses.map(c => `<option value="${c.key}">${esc(c.name)} (${normalizeSubCourses(c).length * 9}홀)</option>`).join('');
       if (allCourses.some(c => c.key === cur)) cSel.value = cur;
@@ -935,11 +978,9 @@
     };
 
     window.onAdminScheduleCourseChange = (resetSub = true) => {
-      const key = document.getElementById('rs-course').value, wrap = document.getElementById('rs-subcourse-wrap'), fSel = document.getElementById('rs-front'), bSel = document.getElementById('rs-back');
-      const found = allCourses.find(c => c.key === key);
+      const key = document.getElementById('rs-course').value, wrap = document.getElementById('rs-subcourse-wrap'), fSel = document.getElementById('rs-front'), bSel = document.getElementById('rs-back'), found = allCourses.find(c => c.key === key);
       if (!found) { wrap.style.display = 'none'; return; }
-      const subs = normalizeSubCourses(found), curF = fSel.value, curB = bSel.value;
-      const opts = subs.map((sc, idx) => `<option value="${idx}">${esc(sc.name)} (Par ${sc.pars.reduce((a,b)=>a+Number(b),0)})</option>`).join('');
+      const subs = normalizeSubCourses(found), curF = fSel.value, curB = bSel.value, opts = subs.map((sc, idx) => `<option value="${idx}">${esc(sc.name)} (Par ${sc.pars.reduce((a,b)=>a+Number(b),0)})</option>`).join('');
       fSel.innerHTML = opts; bSel.innerHTML = opts;
       fSel.value = (!resetSub && curF !== '' && Number(curF) < subs.length) ? curF : '0';
       bSel.value = (!resetSub && curB !== '' && Number(curB) < subs.length) ? curB : (subs.length > 1 ? '1' : '0');
@@ -950,169 +991,94 @@
       const sched = allSchedules[dateStr];
       document.getElementById('rs-date').value = dateStr;
       if (!sched) {
-        document.getElementById('rs-course').value = '';
-        window.onAdminScheduleCourseChange(true);
+        document.getElementById('rs-course').value = ''; window.onAdminScheduleCourseChange(true);
         ['rs-longi-1', 'rs-longi-2', 'rs-near-1', 'rs-near-2'].forEach(id => document.getElementById(id).value = '0');
-        renderAdminGroupInputs({});
-        return;
+        renderAdminGroupInputs({}); return;
       }
-      document.getElementById('rs-course').value = sched.courseKey || '';
-      window.onAdminScheduleCourseChange(true);
-      if (sched.courseKey) {
-        document.getElementById('rs-front').value = String(sched.frontIdx ?? 0);
-        document.getElementById('rs-back').value = String(sched.backIdx ?? 1);
-      }
+      document.getElementById('rs-course').value = sched.courseKey || ''; window.onAdminScheduleCourseChange(true);
+      if (sched.courseKey) { document.getElementById('rs-front').value = String(sched.frontIdx ?? 0); document.getElementById('rs-back').value = String(sched.backIdx ?? 1); }
       const lh = sched.longiHoles || [0, 0], nh = sched.nearHoles || [0, 0];
-      document.getElementById('rs-longi-1').value = String(lh[0] || 0);
-      document.getElementById('rs-longi-2').value = String(lh[1] || 0);
-      document.getElementById('rs-near-1').value = String(nh[0] || 0);
-      document.getElementById('rs-near-2').value = String(nh[1] || 0);
+      document.getElementById('rs-longi-1').value = String(lh[0] || 0); document.getElementById('rs-longi-2').value = String(lh[1] || 0);
+      document.getElementById('rs-near-1').value = String(nh[0] || 0); document.getElementById('rs-near-2').value = String(nh[1] || 0);
       renderAdminGroupInputs(sched.groups || {});
     };
 
-    window.onAdminScheduleDateInput = () => {
-      const d = document.getElementById('rs-date').value;
-      if (d && allSchedules[d]) window.loadRoundScheduleIntoForm(d);
-    };
+    window.onAdminScheduleDateInput = () => { const d = document.getElementById('rs-date').value; if (d && allSchedules[d]) window.loadRoundScheduleIntoForm(d); };
 
     window.saveRoundSchedule = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
-      const date = document.getElementById('rs-date').value;
-      if (!date) return alert("라운드 날짜를 선택하세요.");
-
-      const courseKey = document.getElementById('rs-course').value;
-      const found = allCourses.find(c => c.key === courseKey);
+      const date = document.getElementById('rs-date').value; if (!date) return alert("라운드 날짜를 선택하세요.");
+      const courseKey = document.getElementById('rs-course').value, found = allCourses.find(c => c.key === courseKey);
       let courseName = '기본 코스', frontIdx = 0, backIdx = 1, pars = [...DEFAULT_PARS];
       if (found) {
         const subs = normalizeSubCourses(found);
         frontIdx = Math.min(Number(document.getElementById('rs-front').value || 0), subs.length - 1);
         backIdx = Math.min(Number(document.getElementById('rs-back').value || 0), subs.length - 1);
-        courseName = `${found.name} (${subs[frontIdx].name}→${subs[backIdx].name})`;
-        pars = [...subs[frontIdx].pars, ...subs[backIdx].pars];
+        courseName = `${found.name} (${subs[frontIdx].name}→${subs[backIdx].name})`; pars = [...subs[frontIdx].pars, ...subs[backIdx].pars];
       }
-
       const longiHoles = [Number(document.getElementById('rs-longi-1').value || 0), Number(document.getElementById('rs-longi-2').value || 0)];
       const nearHoles = [Number(document.getElementById('rs-near-1').value || 0), Number(document.getElementById('rs-near-2').value || 0)];
-
-      const existingGroups = allSchedules[date]?.groups || {};
-      const groups = {};
+      const existingGroups = allSchedules[date]?.groups || {}, groups = {};
       GROUP_NAMES.forEach(g => {
-        const players = [0, 1, 2, 3].map(slot => {
-          const sel = document.querySelector(`.rs-gp-sel[data-group="${g}"][data-slot="${slot}"]`);
-          return sel ? sel.value : '';
-        });
-        groups[g] = {
-          players,
-          currentHole: Number(existingGroups[g]?.currentHole || 1)
-        };
+        const players = [0, 1, 2, 3].map(slot => { const sel = document.querySelector(`.rs-gp-sel[data-group="${g}"][data-slot="${slot}"]`); return sel ? sel.value : ''; });
+        groups[g] = { players, currentHole: Number(existingGroups[g]?.currentHole || 1) };
       });
-
       set(ref(db, 'liveSchedules/' + date), { date, courseKey, courseName, frontIdx, backIdx, pars, longiHoles, nearHoles, groups })
-        .then(() => {
-          selectedLiveDate = date;
-          alert(`✅ ${date} 라운드 설정 및 조 편성이 저장되었습니다!`);
-        })
+        .then(() => { selectedLiveDate = date; alert(`✅ ${date} 라운드 설정 및 조 편성이 저장되었습니다!`); })
         .catch(err => alert("저장 실패: " + err.message));
     };
 
-    window.deleteRoundSchedule = (dateStr) => {
-      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
-      if (confirm(`${dateStr} 라운드 일정과 조 편성을 삭제할까요?`)) {
-        remove(ref(db, 'liveSchedules/' + dateStr)).catch(err => alert("삭제 실패: " + err.message));
-      }
-    };
+    window.deleteRoundSchedule = (dateStr) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); if (confirm(`${dateStr} 라운드 일정과 조 편성을 삭제할까요?`)) remove(ref(db, 'liveSchedules/' + dateStr)).catch(err => alert("삭제 실패: " + err.message)); };
 
     const renderAdminSchedulesList = () => {
-      const box = document.getElementById('rs-schedules-list');
-      if (!box) return;
+      const box = document.getElementById('rs-schedules-list'); if (!box) return;
       const dates = Object.keys(allSchedules).sort((a, b) => b.localeCompare(a));
       box.innerHTML = dates.length ? dates.map(d => {
-        const sc = allSchedules[d];
-        const activeGrps = GROUP_NAMES.filter(g => (sc.groups?.[g]?.players || []).some(Boolean)).length;
-        const lh = (sc.longiHoles || []).filter(v => v > 0).map(v => v + 'H').join(',');
-        const nh = (sc.nearHoles || []).filter(v => v > 0).map(v => v + 'H').join(',');
-        return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(30,63,51,0.5);gap:8px;">
-            <div>
-              <b>📅 ${esc(d)}</b> · <span style="color:var(--gold-light);">${esc(sc.courseName || '')}</span>
-              <span class="sub-note">${activeGrps}개조 편성${lh?` · 📏롱기(${lh})`:''}${nh?` · 🎯니어(${nh})`:''}</span>
-            </div>
-            <div class="action-btns">
-              <button class="btn-edit" onclick="loadRoundScheduleIntoForm('${d}')">불러오기</button>
-              <button class="btn-del" onclick="deleteRoundSchedule('${d}')">삭제</button>
-            </div>
-          </div>`;
+        const sc = allSchedules[d], activeGrps = GROUP_NAMES.filter(g => (sc.groups?.[g]?.players || []).some(Boolean)).length;
+        const lh = (sc.longiHoles || []).filter(v => v > 0).map(v => v + 'H').join(','), nh = (sc.nearHoles || []).filter(v => v > 0).map(v => v + 'H').join(',');
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(30,63,51,0.5);gap:8px;"><div><b>📅 ${esc(d)}</b> · <span style="color:var(--gold-light);">${esc(sc.courseName || '')}</span><span class="sub-note">${activeGrps}개조 편성${lh?` · 📏롱기(${lh})`:''}${nh?` · 🎯니어(${nh})`:''}</span></div><div class="action-btns"><button class="btn-edit" onclick="loadRoundScheduleIntoForm('${d}')">불러오기</button><button class="btn-del" onclick="deleteRoundSchedule('${d}')">삭제</button></div></div>`;
       }).join('') : '<div style="font-size:12px;color:var(--text-muted);">등록된 라운드 일정이 없습니다.</div>';
     };
 
-    // ==========================================
-    // 본인 이름 선택 & 자동 조/회원 연결
-    // ==========================================
     const findGroupOfPlayer = (playerName, sched = getActiveSchedule()) => {
       if (!playerName || !sched || !sched.groups) return '';
-      for (const g of GROUP_NAMES) {
-        const players = sched.groups[g]?.players;
-        if (Array.isArray(players) && players.includes(playerName)) return g;
-      }
+      for (const g of GROUP_NAMES) { const p = sched.groups[g]?.players; if (Array.isArray(p) && p.includes(playerName)) return g; }
       return '';
     };
 
-    const updateMyNameButton = () => {
-      const btn = document.getElementById('my-name-btn');
-      if (btn) btn.innerText = myName ? `👤 ${myName}` : '👤 이름 선택';
-    };
+    const updateMyNameButton = () => { const btn = document.getElementById('my-name-btn'); if (btn) btn.innerText = myName ? `👤 ${myName}` : '👤 이름 선택'; };
 
     window.openIdentityModal = (manual = false) => {
       const membersArr = Object.values(registeredMembers).map(m => m.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
-      if (!membersArr.length) {
-        if (manual) alert('등록된 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.');
-        return;
-      }
+      if (!membersArr.length) { if (manual) alert('등록된 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.'); return; }
       document.getElementById('identity-members-grid').innerHTML = membersArr.map(n => `<button type="button" class="id-pick-btn ${myName === n ? 'selected' : ''}" onclick="selectMyIdentity('${esc(n)}')">${esc(n)}</button>`).join('');
       document.getElementById('identity-modal').style.display = 'flex';
       if (manual) window.pushOverlayState('identity');
     };
 
     window.selectMyIdentity = (name) => {
-      myName = name || '';
-      if (myName) localStorage.setItem('hanul_my_name', myName); else localStorage.removeItem('hanul_my_name');
-      updateMyNameButton();
-      myGroupAutoApplied = false;
-      lastNotifiedHoleKey = '';
-      applyMyIdentityDefaults();
-      document.getElementById('identity-modal').style.display = 'none';
-      window.popOverlayState('identity');
+      myName = name || ''; if (myName) localStorage.setItem('hanul_my_name', myName); else localStorage.removeItem('hanul_my_name');
+      updateMyNameButton(); myGroupAutoApplied = false; lastNotifiedHoleKey = ''; applyMyIdentityDefaults();
+      document.getElementById('identity-modal').style.display = 'none'; window.popOverlayState('identity');
     };
 
     const applyMyIdentityDefaults = () => {
-      updateMyNameButton();
-      if (!myName) return;
-      const pSel = document.getElementById('personal-select');
-      if (pSel && !pSel.value) { pSel.value = myName; window.renderPersonal(); }
-      const spSel = document.getElementById('live-single-player');
-      if (spSel && (!spSel.value || spSel.value !== myName)) spSel.value = myName;
-
-      const sched = getActiveSchedule();
-      const myGroup = findGroupOfPlayer(myName, sched);
+      updateMyNameButton(); if (!myName) return;
+      const pSel = document.getElementById('personal-select'); if (pSel && !pSel.value) { pSel.value = myName; window.renderPersonal(); }
+      const spSel = document.getElementById('live-single-player'); if (spSel && (!spSel.value || spSel.value !== myName)) spSel.value = myName;
+      const sched = getActiveSchedule(), myGroup = findGroupOfPlayer(myName, sched);
       if (myGroup) {
         const sgSel = document.getElementById('live-single-group'); if (sgSel) sgSel.value = myGroup;
         if (!myGroupAutoApplied) {
           const gSel = document.getElementById('live-group-name'); if (gSel) gSel.value = myGroup;
           const teamHole = Number(sched.groups[myGroup]?.currentHole || 1);
-          currentLiveHole = teamHole;
-          lastTeamHoleSeen[`${selectedLiveDate}_${myGroup}`] = teamHole;
-          myGroupAutoApplied = true;
-          renderLiveParStrip();
-          showEventHolePopup(teamHole, myGroup);
+          currentLiveHole = teamHole; lastTeamHoleSeen[`${selectedLiveDate}_${myGroup}`] = teamHole; myGroupAutoApplied = true;
+          renderLiveParStrip(); showEventHolePopup(teamHole, myGroup);
         }
       }
-      renderLiveGroupDropdowns();
-      renderLiveInputUI();
+      renderLiveGroupDropdowns(); renderLiveInputUI();
     };
 
-    // ==========================================
-    // Firebase Authentication
-    // ==========================================
     const authErrorMsg = (err) => {
       const c = err?.code || '';
       if (c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/user-not-found') return '비밀번호가 일치하지 않습니다.';
@@ -1129,14 +1095,21 @@
     const stopDbListeners = () => { unsubscribes.forEach(fn => { try { fn(); } catch(e) {} }); unsubscribes = []; dbListenersActive = false; };
 
     const renderLiveBoard = () => {
-      const list = getActiveLiveList();
-      const sorted = list.map(l => ({ ...l, ...getLiveSummary(l) })).sort((a, b) => (a.played === 0 ? 999 : a.diff) - (b.played === 0 ? 999 : b.diff));
+      const list = getActiveLiveList(), sorted = list.map(l => ({ ...l, ...getLiveSummary(l) })).sort((a, b) => (a.played === 0 ? 999 : a.diff) - (b.played === 0 ? 999 : b.diff));
       document.getElementById('live-tbody').innerHTML = sorted.length ? sorted.map((l, i) => {
-        const rDate = l.date || selectedLiveDate;
-        const isFinalized = l.played === 18 && allRounds.some(r => r.key === 'auto_' + rDate + '_' + l.key);
+        const rDate = l.date || selectedLiveDate, isFinalized = l.played === 18 && allRounds.some(r => r.key === 'auto_' + rDate + '_' + l.key);
         const statusHtml = l.played === 18 ? (isFinalized ? '<span class="sub-note" style="color:var(--green-accent);">✅ 정식반영됨</span>' : '<span class="sub-note" style="color:var(--gold);">🏁 18홀 완료</span>') : '';
-        return `<tr><td>${i + 1}</td><td style="font-size:11px;color:var(--text-muted);">${esc(l.group || '-')}</td><td><button onclick="openScorecardModal('live','${l.key}')" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;text-decoration:underline dotted rgba(212,175,55,0.6);">${esc(l.name)}</button>${statusHtml}</td><td>${l.played}/18H</td><td style="color:var(--gold);font-weight:700;">${l.diffStr} ${l.played > 0 ? `<span class="sub-note">(${l.totalStrokes}타)</span>` : ''}</td><td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openScorecardModal('live','${l.key}')">수정</button><button class="btn-del" onclick="deleteLive('${l.key}')">삭제</button></div></td></tr>`;
-      }).join('') : '<tr><td colspan="6">선택된 날짜의 라이브 기록이 없습니다.</td></tr>';
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="font-size:11px;color:var(--text-muted);">${esc(l.group || '-')}</td>
+            <td><b>${esc(l.name)}</b>${statusHtml}</td>
+            <td>${l.played}/18H</td>
+            <td style="color:var(--gold);font-weight:700;">${l.diffStr} ${l.played > 0 ? `<span class="sub-note">(${l.totalStrokes}타)</span>` : ''}</td>
+            <td><button class="btn-card" onclick="openScorecardModal('live','${l.key}')">📋 보기</button></td>
+            <td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openScorecardModal('live','${l.key}')">수정</button><button class="btn-del" onclick="deleteLive('${l.key}')">삭제</button></div></td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="7">선택된 날짜의 라이브 기록이 없습니다.</td></tr>';
     };
 
     const startDbListeners = () => {
@@ -1144,32 +1117,21 @@
       dbListenersActive = true;
 
       unsubscribes.push(onValue(ref(db, 'courses'), (snap) => {
-        const data = snap.val();
-        allCourses = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
+        const data = snap.val(); allCourses = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })) : [];
         renderCoursesList(); renderAdminScheduleFormCourses(); renderLiveScheduleView(); renderLiveHolePhoto(); window.renderCourseGuide();
       }));
 
       unsubscribes.push(onValue(ref(db, 'liveSchedules'), (snap) => {
-        allSchedules = snap.val() || {};
-        renderAdminSchedulesList();
-        const dates = Object.keys(allSchedules).sort((a, b) => b.localeCompare(a));
-        const today = new Date().toISOString().slice(0, 10);
-        if (!selectedLiveDate || !allSchedules[selectedLiveDate]) {
-          selectedLiveDate = allSchedules[today] ? today : (dates[0] || '');
-          myGroupAutoApplied = false;
-        }
-        renderLiveDateSelect();
-        renderLiveScheduleView();
-        renderLiveGroupDropdowns();
+        allSchedules = snap.val() || {}; renderAdminSchedulesList();
+        const dates = Object.keys(allSchedules).sort((a, b) => b.localeCompare(a)), today = new Date().toISOString().slice(0, 10);
+        if (!selectedLiveDate || !allSchedules[selectedLiveDate]) { selectedLiveDate = allSchedules[today] ? today : (dates[0] || ''); myGroupAutoApplied = false; }
+        renderLiveDateSelect(); renderLiveScheduleView(); renderLiveGroupDropdowns();
 
-        const sched = getActiveSchedule();
-        const myGroup = findGroupOfPlayer(myName, sched);
+        const sched = getActiveSchedule(), myGroup = findGroupOfPlayer(myName, sched);
         if (myGroup && sched) {
-          if (!myGroupAutoApplied) {
-            applyMyIdentityDefaults();
-          } else {
-            const newHole = Number(sched.groups?.[myGroup]?.currentHole || 1);
-            const seenKey = `${selectedLiveDate}_${myGroup}`;
+          if (!myGroupAutoApplied) applyMyIdentityDefaults();
+          else {
+            const newHole = Number(sched.groups?.[myGroup]?.currentHole || 1), seenKey = `${selectedLiveDate}_${myGroup}`;
             if (lastTeamHoleSeen[seenKey] !== newHole) {
               lastTeamHoleSeen[seenKey] = newHole;
               if (document.getElementById('live-group-name')?.value === myGroup) { currentLiveHole = newHole; renderLiveParStrip(); }
@@ -1177,53 +1139,31 @@
             }
           }
         }
-        renderLiveBoard();
-        renderLiveInputUI();
-        window.renderCourseGuide();
+        renderLiveBoard(); renderLiveInputUI(); window.renderCourseGuide();
       }));
 
-      unsubscribes.push(onValue(ref(db, 'live'), (snap) => {
-        allLiveRoot = snap.val() || {};
-        renderLiveBoard(); renderLiveInputUI();
-      }));
+      unsubscribes.push(onValue(ref(db, 'live'), (snap) => { allLiveRoot = snap.val() || {}; renderLiveBoard(); renderLiveInputUI(); }));
 
       unsubscribes.push(onValue(ref(db, 'members'), (snap) => {
-        registeredMembers = snap.val() || {};
-        window.renderAll();
+        registeredMembers = snap.val() || {}; window.renderAll();
         const curRsDate = document.getElementById('rs-date')?.value;
         renderAdminGroupInputs((curRsDate && allSchedules[curRsDate]?.groups) ? allSchedules[curRsDate].groups : {});
-        if (!myName && !identityPromptedOnce && !window.isAdmin && Object.keys(registeredMembers).length > 0) {
-          identityPromptedOnce = true; window.openIdentityModal(false);
-        } else applyMyIdentityDefaults();
+        if (!myName && !identityPromptedOnce && !window.isAdmin && Object.keys(registeredMembers).length > 0) { identityPromptedOnce = true; window.openIdentityModal(false); }
+        else applyMyIdentityDefaults();
       }));
 
       unsubscribes.push(onValue(ref(db, 'points'), (snap) => {
-        const data = snap.val();
-        allPoints = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
+        const data = snap.val(); allPoints = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
         const listEl = document.getElementById('admin-points-list');
-        if (listEl) {
-          listEl.innerHTML = allPoints.length ? allPoints.slice(0, 30).map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(30,63,51,0.4);gap:6px;"><div><b>${esc(p.player)}</b> <span style="color:${p.amount>=0?'var(--green-accent)':'var(--red-accent)'};font-weight:700;">${p.amount>=0?'+':''}${p.amount}P</span><span class="sub-note">${esc(p.date)} · ${esc(p.reason)}</span></div><div class="action-btns"><button class="btn-edit" onclick="openEdit('point','${p.key}')">수정</button><button class="btn-del" onclick="deleteManualPoint('${p.key}')">삭제</button></div></div>`).join('') : '<div style="color:var(--text-muted);">등록된 개별 포인트가 없습니다.</div>';
-        }
+        if (listEl) listEl.innerHTML = allPoints.length ? allPoints.slice(0, 30).map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(30,63,51,0.4);gap:6px;"><div><b>${esc(p.player)}</b> <span style="color:${p.amount>=0?'var(--green-accent)':'var(--red-accent)'};font-weight:700;">${p.amount>=0?'+':''}${p.amount}P</span><span class="sub-note">${esc(p.date)} · ${esc(p.reason)}</span></div><div class="action-btns"><button class="btn-edit" onclick="openEdit('point','${p.key}')">수정</button><button class="btn-del" onclick="deleteManualPoint('${p.key}')">삭제</button></div></div>`).join('') : '<div style="color:var(--text-muted);">등록된 개별 포인트가 없습니다.</div>';
         window.renderAll();
       }));
 
-      unsubscribes.push(onValue(ref(db, 'rounds'), (snap) => {
-        const data = snap.val();
-        allRounds = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-        renderLiveBoard(); window.renderAll();
-      }));
-
-      unsubscribes.push(onValue(ref(db, 'finance'), (snap) => {
-        const data = snap.val();
-        allFinance = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-        window.renderFinance();
-      }));
-
+      unsubscribes.push(onValue(ref(db, 'rounds'), (snap) => { const data = snap.val(); allRounds = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : []; renderLiveBoard(); window.renderAll(); }));
+      unsubscribes.push(onValue(ref(db, 'finance'), (snap) => { const data = snap.val(); allFinance = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : []; window.renderFinance(); }));
       unsubscribes.push(onValue(ref(db, 'tourneyConfig'), (snap) => { tourneyConfigs = snap.val() || {}; window.renderTourney(); }));
-
       unsubscribes.push(onValue(ref(db, 'news'), (snap) => {
-        const data = snap.val();
-        allNews = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).reverse() : [];
+        const data = snap.val(); allNews = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).reverse() : [];
         document.getElementById('news-container').innerHTML = allNews.length ? allNews.map(n => `<div class="card"><div class="card-title"><span>📣 ${esc(n.title)}</span><span style="font-size:11px;color:var(--text-muted);">${esc(n.date || '')}</span></div><div style="font-size:13px;line-height:1.6;white-space:pre-wrap;">${esc(n.body)}</div><div class="action-btns admin-only" style="margin-top:12px;"><button class="btn-edit" onclick="openEdit('news','${n.key}')">수정</button><button class="btn-del" onclick="deleteNews('${n.key}')">삭제</button></div></div>`).join('') : '<div class="card">등록된 동호회 소식이 없습니다.</div>';
       }));
     };
@@ -1236,26 +1176,17 @@
         document.body.classList.toggle('is-admin', window.isAdmin);
         document.getElementById('admin-btn').innerText = window.isAdmin ? '관리자 로그아웃' : '관리자 로그인';
         updateMyNameButton();
-        if (!window.isAdmin) {
-          const curActive = document.querySelector('.tab-pane.active');
-          if (curActive && (curActive.id === 't-input' || curActive.id === 't-settings')) switchTab('t-handi', document.querySelector('.nav-btn'));
-        }
+        if (!window.isAdmin) { const curActive = document.querySelector('.tab-pane.active'); if (curActive && (curActive.id === 't-input' || curActive.id === 't-settings')) switchTab('t-handi', document.querySelector('.nav-btn')); }
         loginScreen.style.display = 'none';
         if (!dbListenersActive) startDbListeners(); else window.renderAll();
       } else {
-        stopDbListeners();
-        window.isAdmin = false; identityPromptedOnce = false; myGroupAutoApplied = false; lastNotifiedHoleKey = ''; lastTeamHoleSeen = {};
-        document.body.classList.remove('is-admin');
-        document.getElementById('admin-btn').innerText = '관리자 로그인';
+        stopDbListeners(); window.isAdmin = false; identityPromptedOnce = false; myGroupAutoApplied = false; lastNotifiedHoleKey = ''; lastTeamHoleSeen = {};
+        document.body.classList.remove('is-admin'); document.getElementById('admin-btn').innerText = '관리자 로그인';
         document.getElementById('pw-input').value = ''; document.getElementById('login-err').innerText = '';
-        if (loginWrap) loginWrap.style.display = 'block';
-        loginScreen.style.display = 'flex';
+        if (loginWrap) loginWrap.style.display = 'block'; loginScreen.style.display = 'flex';
       }
     });
 
-    // ==========================================
-    // CSV 통합 내보내기 & JSON 백업 / 복구
-    // ==========================================
     const downloadFile = (content, filename, mimeType) => { const blob = new Blob([content], { type: mimeType }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200); };
     const csvRow = (cells) => cells.map(v => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',');
 
@@ -1269,10 +1200,7 @@
       lines.push('');
       lines.push(csvRow(['[2. 전체 라운딩 성적]']));
       lines.push(csvRow(['날짜', '골프장', '회원명', '총타수', '적용핸디', '핸디대비', '벌금(동)', ...Array.from({length: 18}, (_, i) => `${i + 1}H`)]));
-      allRounds.forEach(r => {
-        const handi = getEffectiveRoundHandi(r), vs = Number(r.score) - (72 + handi), { amount: fine } = calcFineAmount(r);
-        lines.push(csvRow([r.date, r.course, r.player, r.score, handi, vs, fine, ...Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '')]));
-      });
+      allRounds.forEach(r => { const h = getEffectiveRoundHandi(r), vs = Number(r.score) - (72 + h), { amount: fine } = calcFineAmount(r); lines.push(csvRow([r.date, r.course, r.player, r.score, h, vs, fine, ...Array.from({length: 18}, (_, i) => (r.holes && r.holes[String(i + 1)]) ? r.holes[String(i + 1)] : '')])); });
       lines.push('');
       let bal = 0; allFinance.forEach(f => { bal += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); });
       lines.push(csvRow(['[3. 회비 및 벌금 입출금 내역]', `현재 총 잔액: ${bal.toLocaleString()} 동`]));
@@ -1305,32 +1233,23 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || parsed.app !== 'hanul-golf' || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
-            inputEl.value = ''; return alert('올바른 한울골프 백업 파일(.json)이 아닙니다.');
-          }
-          const d = parsed.data;
-          const msg = `백업 날짜: ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : '알 수 없음'}\n회원 ${d.members ? Object.keys(d.members).length : 0}명 · 라운딩 ${d.rounds ? Object.keys(d.rounds).length : 0}건 · 골프장 ${d.courses ? Object.keys(d.courses).length : 0}개 · 회비 ${d.finance ? Object.keys(d.finance).length : 0}건\n\n⚠️ 주의: 현재 DB의 모든 데이터를 이 백업 파일 내용으로 덮어씁니다.\n정말 복구할까요?`;
+          if (!parsed || parsed.app !== 'hanul-golf' || !parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) { inputEl.value = ''; return alert('올바른 한울골프 백업 파일(.json)이 아닙니다.'); }
+          const d = parsed.data, msg = `백업 날짜: ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : '알 수 없음'}\n회원 ${d.members ? Object.keys(d.members).length : 0}명 · 라운딩 ${d.rounds ? Object.keys(d.rounds).length : 0}건 · 골프장 ${d.courses ? Object.keys(d.courses).length : 0}개 · 회비 ${d.finance ? Object.keys(d.finance).length : 0}건\n\n⚠️ 주의: 현재 DB의 모든 데이터를 이 백업 파일 내용으로 덮어씁니다.\n정말 복구할까요?`;
           if (!confirm(msg)) { inputEl.value = ''; return; }
-          set(ref(db, '/'), d).then(() => { inputEl.value = ''; alert('✅ 전체 데이터가 백업 시점 상태로 100% 복구되었습니다!'); })
-            .catch(err => { inputEl.value = ''; alert('복구 실패: ' + err.message); });
+          set(ref(db, '/'), d).then(() => { inputEl.value = ''; alert('✅ 전체 데이터가 백업 시점 상태로 100% 복구되었습니다!'); }).catch(err => { inputEl.value = ''; alert('복구 실패: ' + err.message); });
         } catch (err) { inputEl.value = ''; alert('파일을 읽을 수 없습니다: ' + err.message); }
       };
       reader.readAsText(file, 'utf-8');
     };
 
-    // ==========================================
-    // 공통 유틸 & 로직
-    // ==========================================
     const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const safeKey = (s) => encodeURIComponent(String(s).trim()).replace(/\./g, '%2E');
     const safeImgUrl = (url) => (/^https?:\/\//i.test((url || '').trim()) ? (url || '').trim() : '');
 
     window.openLightbox = (url, caption) => {
       const safe = safeImgUrl(url); if (!safe) return;
-      document.getElementById('img-lightbox-pic').src = safe;
-      document.getElementById('img-lightbox-caption').innerText = caption || '';
-      document.getElementById('img-lightbox').style.display = 'flex';
-      window.pushOverlayState('lightbox');
+      document.getElementById('img-lightbox-pic').src = safe; document.getElementById('img-lightbox-caption').innerText = caption || '';
+      document.getElementById('img-lightbox').style.display = 'flex'; window.pushOverlayState('lightbox');
     };
 
     const incrementUrlNumber = (url, offset) => {
@@ -1345,11 +1264,7 @@
     const normalizeSubCourses = (c) => {
       if (!c) return [{ name: '전반 (OUT)', pars: [...DEFAULT_9_PARS], images: [...DEFAULT_9_IMGS] }, { name: '후반 (IN)', pars: [...DEFAULT_9_PARS], images: [...DEFAULT_9_IMGS] }];
       if (Array.isArray(c.subCourses) && c.subCourses.length >= 2) {
-        return c.subCourses.map((sc, idx) => ({
-          name: sc.name || DEFAULT_COURSE_LABELS[idx] || `${idx + 1}코스`,
-          pars: Array.isArray(sc.pars) && sc.pars.length === 9 ? sc.pars.map(Number) : [...DEFAULT_9_PARS],
-          images: Array.isArray(sc.images) && sc.images.length === 9 ? sc.images.map(u => String(u || '')) : [...DEFAULT_9_IMGS]
-        }));
+        return c.subCourses.map((sc, idx) => ({ name: sc.name || DEFAULT_COURSE_LABELS[idx] || `${idx + 1}코스`, pars: Array.isArray(sc.pars) && sc.pars.length === 9 ? sc.pars.map(Number) : [...DEFAULT_9_PARS], images: Array.isArray(sc.images) && sc.images.length === 9 ? sc.images.map(u => String(u || '')) : [...DEFAULT_9_IMGS] }));
       }
       const p = Array.isArray(c.pars) && c.pars.length >= 18 ? c.pars.map(Number) : [...DEFAULT_PARS];
       return [{ name: '전반 (OUT)', pars: p.slice(0, 9), images: [...DEFAULT_9_IMGS] }, { name: '후반 (IN)', pars: p.slice(9, 18), images: [...DEFAULT_9_IMGS] }];
@@ -1497,9 +1412,6 @@
       return DEFAULT_PARS;
     };
 
-    // ==========================================
-    // 🗺 코스 안내 탭
-    // ==========================================
     window.selectGuideSub = (idx) => { selectedGuideSubIdx = idx; window.renderCourseGuide(); };
     window.renderCourseGuide = () => {
       const key = document.getElementById('guide-course-select')?.value, tabsEl = document.getElementById('guide-subcourse-tabs'), boxEl = document.getElementById('guide-holes-container'), legEl = document.getElementById('guide-event-legend');
@@ -1529,48 +1441,26 @@
       })).join('');
     };
 
-    // ==========================================
-    // 라이브 탭 (날짜 선택 → 전체 자동 로드)
-    // ==========================================
     const renderLiveDateSelect = () => {
-      const sel = document.getElementById('live-date-select');
-      if (!sel) return;
+      const sel = document.getElementById('live-date-select'); if (!sel) return;
       const dates = Object.keys(allSchedules).sort((a, b) => b.localeCompare(a));
-      sel.innerHTML = dates.length
-        ? dates.map(d => `<option value="${d}">${d} · ${esc(allSchedules[d].courseName || '기본 코스')}</option>`).join('')
-        : '<option value="">등록된 라운드 일정이 없습니다</option>';
+      sel.innerHTML = dates.length ? dates.map(d => `<option value="${d}">${d} · ${esc(allSchedules[d].courseName || '기본 코스')}</option>`).join('') : '<option value="">등록된 라운드 일정이 없습니다</option>';
       if (selectedLiveDate && allSchedules[selectedLiveDate]) sel.value = selectedLiveDate;
     };
 
     window.onLiveDateChanged = () => {
       selectedLiveDate = document.getElementById('live-date-select').value;
-      myGroupAutoApplied = false;
-      lastNotifiedHoleKey = '';
-      currentLiveHole = 1;
-      renderLiveScheduleView();
-      applyMyIdentityDefaults();
-      renderLiveBoard();
-      window.renderCourseGuide();
+      myGroupAutoApplied = false; lastNotifiedHoleKey = ''; currentLiveHole = 1;
+      renderLiveScheduleView(); applyMyIdentityDefaults(); renderLiveBoard(); window.renderCourseGuide();
     };
 
     const renderLiveScheduleView = () => {
-      const box = document.getElementById('live-schedule-summary');
-      const sched = getActiveSchedule();
+      const box = document.getElementById('live-schedule-summary'), sched = getActiveSchedule();
       if (!box) return;
-      if (!sched) {
-        box.innerHTML = '등록된 라운드 일정이 없습니다. 관리자 로그인 후 <b>[✏ 관리/입력 → 🚩 라운드]</b>에서 날짜·코스·롱기/니어·조편성을 등록해 주세요.';
-        renderLiveParStrip();
-        return;
-      }
+      if (!sched) { box.innerHTML = '등록된 라운드 일정이 없습니다. 관리자 로그인 후 <b>[✏ 관리/입력 → 🚩 라운드]</b>에서 날짜·코스·롱기/니어·조편성을 등록해 주세요.'; renderLiveParStrip(); return; }
       const pars = sched.pars || DEFAULT_PARS, f = pars.slice(0, 9).reduce((a, b) => a + Number(b), 0), b = pars.slice(9, 18).reduce((a, b) => a + Number(b), 0);
-      const lStr = (sched.longiHoles || []).filter(v => v > 0).map(v => `${v}H`).join(', ');
-      const nStr = (sched.nearHoles || []).filter(v => v > 0).map(v => `${v}H`).join(', ');
-      box.innerHTML = `
-        <div>⛳ <b>${esc(sched.courseName || '기본 코스')}</b> · <span style="color:var(--gold);font-weight:700;">총 Par ${f + b} (전반 ${f} / 후반 ${b})</span></div>
-        <div style="margin-top:4px;">
-          ${lStr ? `<span class="badge-longi" style="margin-right:6px;">📏 롱기: ${lStr}</span>` : '<span style="color:var(--text-muted);margin-right:8px;">롱기 미지정</span>'}
-          ${nStr ? `<span class="badge-near">🎯 니어: ${nStr}</span>` : '<span style="color:var(--text-muted);">니어 미지정</span>'}
-        </div>`;
+      const lStr = (sched.longiHoles || []).filter(v => v > 0).map(v => `${v}H`).join(', '), nStr = (sched.nearHoles || []).filter(v => v > 0).map(v => `${v}H`).join(', ');
+      box.innerHTML = `<div>⛳ <b>${esc(sched.courseName || '기본 코스')}</b> · <span style="color:var(--gold);font-weight:700;">총 Par ${f + b} (전반 ${f} / 후반 ${b})</span></div><div style="margin-top:4px;">${lStr ? `<span class="badge-longi" style="margin-right:6px;">📏 롱기: ${lStr}</span>` : '<span style="color:var(--text-muted);margin-right:8px;">롱기 미지정</span>'}${nStr ? `<span class="badge-near">🎯 니어: ${nStr}</span>` : '<span style="color:var(--text-muted);">니어 미지정</span>'}</div>`;
       renderLiveParStrip();
     };
 
@@ -1593,11 +1483,7 @@
     const renderLiveParStrip = () => {
       const strip = document.getElementById('live-par-strip'); if (!strip) return;
       const sched = getActiveSchedule(), pars = sched?.pars || DEFAULT_PARS;
-      strip.innerHTML = pars.map((p, idx) => {
-        const h = idx + 1, ev = getHoleEventInfo(h, sched);
-        const cls = ev.isLongi ? 'is-longi' : (ev.isNear ? 'is-near' : ''), tag = `${ev.isLongi ? '·L' : ''}${ev.isNear ? '·N' : ''}`;
-        return `<div class="hole-pill ${cls} ${h === currentLiveHole ? 'active' : ''}" onclick="selectLiveHole(${h})"><b>${h}H</b><small>P${p}${tag}</small></div>`;
-      }).join('');
+      strip.innerHTML = pars.map((p, idx) => { const h = idx + 1, ev = getHoleEventInfo(h, sched), cls = ev.isLongi ? 'is-longi' : (ev.isNear ? 'is-near' : ''), tag = `${ev.isLongi ? '·L' : ''}${ev.isNear ? '·N' : ''}`; return `<div class="hole-pill ${cls} ${h === currentLiveHole ? 'active' : ''}" onclick="selectLiveHole(${h})"><b>${h}H</b><small>P${p}${tag}</small></div>`; }).join('');
     };
 
     window.selectLiveHole = (h) => {
@@ -1605,75 +1491,56 @@
       renderLiveParStrip(); renderLiveInputUI(); renderLiveHolePhoto();
       const sched = getActiveSchedule();
       if (!sched || !selectedLiveDate) { showEventHolePopup(currentLiveHole, ''); return; }
-
       let targetGroup = '';
       if (liveMode === 'group') targetGroup = document.getElementById('live-group-name')?.value || '';
       else {
-        const sPlayer = document.getElementById('live-single-player')?.value || myName;
-        const grp = findGroupOfPlayer(sPlayer, sched) || document.getElementById('live-single-group')?.value || '';
+        const sPlayer = document.getElementById('live-single-player')?.value || myName, grp = findGroupOfPlayer(sPlayer, sched) || document.getElementById('live-single-group')?.value || '';
         if (grp && Array.isArray(sched.groups?.[grp]?.players) && sched.groups[grp].players.includes(sPlayer)) targetGroup = grp;
       }
-
       if (targetGroup) {
         const existingGrp = sched.groups?.[targetGroup] || { players: ['', '', '', ''], currentHole: 1 };
         lastTeamHoleSeen[`${selectedLiveDate}_${targetGroup}`] = currentLiveHole;
-        set(ref(db, `liveSchedules/${selectedLiveDate}/groups/${targetGroup}`), {
-          players: existingGrp.players || ['', '', '', ''],
-          currentHole: currentLiveHole
-        }).catch(() => {});
+        set(ref(db, `liveSchedules/${selectedLiveDate}/groups/${targetGroup}`), { players: existingGrp.players || ['', '', '', ''], currentHole: currentLiveHole }).catch(() => {});
         showEventHolePopup(currentLiveHole, targetGroup);
-      } else {
-        showEventHolePopup(currentLiveHole, '');
-      }
+      } else showEventHolePopup(currentLiveHole, '');
     };
 
     window.stepLiveHole = (delta) => { let n = currentLiveHole + delta; if (n < 1) n = 18; if (n > 18) n = 1; window.selectLiveHole(n); };
-
     window.setLiveMode = (mode) => {
       liveMode = mode;
-      document.getElementById('btn-mode-single').classList.toggle('active', mode === 'single');
       document.getElementById('btn-mode-group').classList.toggle('active', mode === 'group');
-      document.getElementById('live-single-panel').style.display = mode === 'single' ? 'block' : 'none';
+      document.getElementById('btn-mode-single').classList.toggle('active', mode === 'single');
       document.getElementById('live-group-panel').style.display = mode === 'group' ? 'block' : 'none';
+      document.getElementById('live-single-panel').style.display = mode === 'single' ? 'block' : 'none';
       renderLiveInputUI();
     };
 
     const renderLiveGroupDropdowns = () => {
-      const grp = document.getElementById('live-group-name')?.value || '1조', sched = getActiveSchedule();
-      const players = sched?.groups?.[grp]?.players || ['', '', '', ''];
+      const grp = document.getElementById('live-group-name')?.value || '1조', sched = getActiveSchedule(), players = sched?.groups?.[grp]?.players || ['', '', '', ''];
       [0, 1, 2, 3].forEach(idx => { const el = document.getElementById('gp-' + (idx + 1)); if (el) el.value = players[idx] || ''; });
     };
 
     window.onLiveGroupSelectChange = () => {
       const grp = document.getElementById('live-group-name').value, sched = getActiveSchedule();
-      renderLiveGroupDropdowns();
-      currentLiveHole = Number(sched?.groups?.[grp]?.currentHole || 1);
+      renderLiveGroupDropdowns(); currentLiveHole = Number(sched?.groups?.[grp]?.currentHole || 1);
       renderLiveParStrip(); renderLiveInputUI();
     };
 
     window.onGroupPlayerChanged = (slotIdx) => {
       if (!selectedLiveDate || !getActiveSchedule()) return alert("관리자가 라운드 일정을 먼저 등록해야 합니다.");
-      const grp = document.getElementById('live-group-name').value, sched = getActiveSchedule();
-      const prevPlayers = sched.groups?.[grp]?.players || ['', '', '', ''], newPlayers = [1, 2, 3, 4].map(i => document.getElementById('gp-' + i).value);
-      if (!window.isAdmin) {
-        if (!confirm(`[${grp}] 조원 편성을 변경하면 같은 조 모든 회원의 화면에 반영됩니다.\n정말 변경할까요?`)) {
-          document.getElementById('gp-' + (slotIdx + 1)).value = prevPlayers[slotIdx] || ''; return;
-        }
-      }
+      const grp = document.getElementById('live-group-name').value, sched = getActiveSchedule(), prevPlayers = sched.groups?.[grp]?.players || ['', '', '', ''], newPlayers = [1, 2, 3, 4].map(i => document.getElementById('gp-' + i).value);
+      if (!window.isAdmin && !confirm(`[${grp}] 조원 편성을 변경하면 같은 조 모든 회원의 화면에 반영됩니다.\n정말 변경할까요?`)) { document.getElementById('gp-' + (slotIdx + 1)).value = prevPlayers[slotIdx] || ''; return; }
       const curHole = Number(sched.groups?.[grp]?.currentHole || currentLiveHole || 1);
-      set(ref(db, `liveSchedules/${selectedLiveDate}/groups/${grp}`), { players: newPlayers, currentHole: curHole })
-        .then(() => renderLiveInputUI()).catch(err => alert('조 편성 저장 실패: ' + err.message));
+      set(ref(db, `liveSchedules/${selectedLiveDate}/groups/${grp}`), { players: newPlayers, currentHole: curHole }).then(() => renderLiveInputUI()).catch(err => alert('조 편성 저장 실패: ' + err.message));
     };
 
     window.saveLiveHoleScore = (playerName, groupName, holeNum, strokes) => {
       if (!selectedLiveDate || !getActiveSchedule()) return alert("관리자가 라운드 일정을 먼저 등록해야 입력할 수 있습니다.");
       if (!playerName) return alert("회원을 먼저 선택하세요.");
       const val = Number(strokes); if (isNaN(val) || val < 1 || val > 20) return;
-      const pKey = safeKey(playerName), sched = getActiveSchedule(), existing = allLiveRoot[selectedLiveDate]?.[pKey];
-      const pars = sched.pars || DEFAULT_PARS, holes = existing && existing.holes ? { ...existing.holes } : {};
+      const pKey = safeKey(playerName), sched = getActiveSchedule(), existing = allLiveRoot[selectedLiveDate]?.[pKey], pars = sched.pars || DEFAULT_PARS, holes = existing && existing.holes ? { ...existing.holes } : {};
       holes[String(holeNum)] = val;
-      const payload = { name: playerName, group: groupName || (existing ? existing.group : '1조'), date: selectedLiveDate, courseName: sched.courseName || '기본 코스', pars, holes };
-      set(ref(db, `live/${selectedLiveDate}/${pKey}`), payload).catch(err => alert("라이브 저장 실패: " + err.message));
+      set(ref(db, `live/${selectedLiveDate}/${pKey}`), { name: playerName, group: groupName || (existing ? existing.group : '1조'), date: selectedLiveDate, courseName: sched.courseName || '기본 코스', pars, holes }).catch(err => alert("라이브 저장 실패: " + err.message));
     };
 
     window.finalizeLiveToRounds = () => {
@@ -1691,15 +1558,13 @@
         const appliedHandi = existRound && existRound.appliedHandi !== undefined ? Number(existRound.appliedHandi) : getRegisteredHandi(l.name);
         const roundObj = { date: selectedLiveDate, course: l.courseName || sched?.courseName || '기본 코스', player: l.name, score: l.totalStrokes, appliedHandi, holes: l.holes, pars: l.pars || sched?.pars || DEFAULT_PARS, source: 'live' };
         return set(ref(db, 'rounds/' + rKey), roundObj).then(() => syncRoundFine(rKey, roundObj));
-      })).then(() => alert(`✅ ${completed.length}명의 성적 · 포인트 · 벌금이 정식 반영되었습니다!`))
-        .catch(err => alert("정식 반영 실패: " + err.message));
+      })).then(() => alert(`✅ ${completed.length}명의 성적 · 포인트 · 벌금이 정식 반영되었습니다!`)).catch(err => alert("정식 반영 실패: " + err.message));
     };
 
     const getCurrentSubCourseLabel = (holeNum) => {
       const sched = getActiveSchedule(), found = sched ? allCourses.find(c => c.key === sched.courseKey) : null;
       if (!found || !sched) return holeNum <= 9 ? '전반' : '후반';
-      const subs = normalizeSubCourses(found);
-      return holeNum <= 9 ? (subs[sched.frontIdx]?.name || '전반') : (subs[sched.backIdx]?.name || '후반');
+      const subs = normalizeSubCourses(found); return holeNum <= 9 ? (subs[sched.frontIdx]?.name || '전반') : (subs[sched.backIdx]?.name || '후반');
     };
 
     const getLiveSummary = (l) => {
@@ -1749,13 +1614,11 @@
       }
     };
 
-    // ==========================================
-    // 스코어카드 & 공용 수정 모달
-    // ==========================================
+    // 스코어카드 모달 (뒤로가기로 팝업만 닫기 자동 지원)
     window.openScorecardModal = (sourceType, key) => {
       let record, pars, holes, title;
-      if (sourceType === 'live') { record = allLiveRoot[selectedLiveDate]?.[key]; if (!record) return; pars = record.pars || getActiveSchedule()?.pars || DEFAULT_PARS; holes = record.holes || {}; title = `⛳ ${record.name} 실시간 스코어카드`; }
-      else { record = allRounds.find(x => x.key === key); if (!record) return; pars = record.pars || findCourseParsByName(record.course); holes = record.holes || {}; title = `🏆 ${record.player} · 18홀 스코어 입력/수정`; }
+      if (sourceType === 'live') { record = allLiveRoot[selectedLiveDate]?.[key]; if (!record) return; pars = record.pars || getActiveSchedule()?.pars || DEFAULT_PARS; holes = record.holes || {}; title = `⛳ ${record.name} 스코어카드`; }
+      else { record = allRounds.find(x => x.key === key); if (!record) return; pars = record.pars || findCourseParsByName(record.course); holes = record.holes || {}; title = `🏆 ${record.player} · 18홀 스코어카드`; }
       const readOnly = !window.isAdmin;
       currentEdit = { type: 'scorecard_' + sourceType, key, pars };
       document.getElementById('edit-modal-title').innerText = title;
@@ -1771,7 +1634,7 @@
         let sum = 0, cnt = 0;
         if (readOnly) { for (let h = 1; h <= 18; h++) { const v = Number(holes[String(h)] || 0); if (v > 0) { sum += v; cnt++; } } }
         else { bodyEl.querySelectorAll('.sc-hole-inp').forEach(inp => { const v = Number(inp.value || 0); if (v > 0) { sum += v; cnt++; } }); }
-        document.getElementById('sc-live-total').innerText = `입력 홀: ${cnt}/18H · 합계: ${sum}타`;
+        document.getElementById('sc-live-total').innerText = (cnt === 0 && record.score) ? `18홀 상세 미입력 · 총 타수: ${record.score}타` : `입력 홀: ${cnt}/18H · 합계: ${sum}타`;
       };
       bodyEl.querySelectorAll('.sc-hole-inp').forEach(inp => inp.addEventListener('input', updateTotalPreview));
       updateTotalPreview();
@@ -1879,15 +1742,14 @@
       [1,2,3,4].forEach(i => updateSelect('gp-' + i, `조원 ${i} 선택`));
       renderLiveGroupDropdowns();
 
+      // 월별 성적 (스코어카드 보기 버튼 포함)
       const selMonth = document.getElementById('month-filter').value, { enriched, playerAutoPoints, playerManualPoints } = computeMonthResults(selMonth);
       document.getElementById('monthly-tbody').innerHTML = enriched.length ? enriched.map((r, i) => {
         const autoP = playerAutoPoints[r.player], manP = playerManualPoints[r.player] || 0, totalMonthPts = (autoP ? (autoP.base + autoP.bonus) : 0) + manP, vsStr = r.vsHandi === 0 ? 'E' : (r.vsHandi > 0 ? `+${r.vsHandi}` : `${r.vsHandi}`), ptDetail = [];
         if (autoP) { ptDetail.push(`참가${autoP.base}`); if (autoP.bonus > 0) ptDetail.push(`${autoP.rank}위+${autoP.bonus}`); }
         if (manP !== 0) ptDetail.push(`개별${manP > 0 ? '+'+manP : manP}`);
-        return `<tr><td><span class="rank-badge ${i<3?'rank-'+(i+1):''}">${i+1}</span></td><td><b>${esc(r.player)}</b><span class="sub-note">${esc(r.course)}</span></td><td><b>${r.actualScore}타</b></td><td style="color:${r.vsHandi <= 0 ? 'var(--green-accent)' : 'var(--red-accent)'};font-weight:700;">${vsStr}<span class="sub-note">(H${r.handi})</span></td><td style="color:var(--gold);font-weight:800;">${totalMonthPts.toLocaleString()} P<span class="sub-note">${ptDetail.join(' / ')}</span></td><td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openEdit('round','${r.key}')">수정</button><button class="btn-del" onclick="deleteRound('${r.key}')">삭제</button></div></td></tr>`;
-      }).join('') : '<tr><td colspan="6">해당 월의 기록이 없습니다.</td></tr>';
-
-      document.getElementById('rounds-container').innerHTML = allRounds.length ? allRounds.map(r => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;"><span>⛳ ${esc(r.course)}</span><span style="color:var(--gold);">${r.score}타 ${r.holes ? '<small style="color:var(--green-accent);">(18H)</small>' : ''}</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;"><span style="font-size:12px;color:var(--text-muted);">${esc(r.date)} · 플레이어: <b style="color:#fff;">${esc(r.player)}</b></span><div class="action-btns admin-only"><button class="btn-edit" onclick="openScorecardModal('round','${r.key}')">18홀</button><button class="btn-edit" onclick="openEdit('round','${r.key}')">수정</button><button class="btn-del" onclick="deleteRound('${r.key}')">삭제</button></div></div></div>`).join('') : '<div class="card">등록된 라운딩이 없습니다.</div>';
+        return `<tr><td><span class="rank-badge ${i<3?'rank-'+(i+1):''}">${i+1}</span></td><td><b>${esc(r.player)}</b><span class="sub-note">${esc(r.course)}</span></td><td><b>${r.actualScore}타</b></td><td style="color:${r.vsHandi <= 0 ? 'var(--green-accent)' : 'var(--red-accent)'};font-weight:700;">${vsStr}<span class="sub-note">(H${r.handi})</span></td><td style="color:var(--gold);font-weight:800;">${totalMonthPts.toLocaleString()} P<span class="sub-note">${ptDetail.join(' / ')}</span></td><td><button class="btn-card" onclick="openScorecardModal('round','${r.key}')">📋 보기</button></td><td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openEdit('round','${r.key}')">수정</button><button class="btn-del" onclick="deleteRound('${r.key}')">삭제</button></div></td></tr>`;
+      }).join('') : '<tr><td colspan="7">해당 월의 기록이 없습니다.</td></tr>';
 
       const pyEl = document.getElementById('personal-year'); if (pyEl) { const curY = pyEl.value || 'all'; pyEl.innerHTML = '<option value="all">전체 연도</option>' + sortedYears.map(y => `<option value="${y}">${y}년</option>`).join(''); pyEl.value = (curY === 'all' || sortedYears.includes(curY)) ? curY : 'all'; }
       const tDates = Array.from(new Set(allRounds.map(r => r.date).filter(Boolean))).sort((a, b) => b.localeCompare(a)), tSel = document.getElementById('tourney-date-select');
