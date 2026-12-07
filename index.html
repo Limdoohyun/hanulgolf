@@ -419,14 +419,19 @@
       <div class="card"><div class="card-title"><span>⭐ 개별 포인트 지급/차감 내역</span></div><div class="table-wrap"><table><thead><tr><th>날짜</th><th>사유</th><th>포인트</th></tr></thead><tbody id="personal-points-tbody"><tr><td colspan="3">회원을 선택하세요.</td></tr></tbody></table></div></div>
     </div>
 
+    <!-- 회원 탭: 연도 선택 추가 (올해 기본 / 전체 누적) -->
     <div id="t-members" class="tab-pane">
       <div class="card">
-        <div class="card-title"><span>👥 등록 회원 명단</span><span style="font-size:11px; color:var(--text-muted);" id="member-count">총 0명</span></div>
-        <div class="table-wrap"><table><thead><tr><th>이름</th><th>라운드</th><th>베스트</th><th>등록 핸디</th><th>누적 포인트</th><th class="admin-only">관리</th></tr></thead><tbody id="members-tbody"><tr><td colspan="6">등록된 회원이 없습니다.</td></tr></tbody></table></div>
+        <div class="card-title">
+          <div><span>👥 등록 회원 명단</span><span style="font-size:11px; color:var(--text-muted); margin-left:6px;" id="member-count">총 0명</span></div>
+          <select id="members-year-filter" onchange="renderMembersTab()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:6px;padding:5px 8px;font-size:12px;">
+            <option value="all">전체 누적</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>이름</th><th>라운드</th><th>베스트</th><th>등록 핸디</th><th id="members-pts-th">포인트</th><th class="admin-only">관리</th></tr></thead><tbody id="members-tbody"><tr><td colspan="6">등록된 회원이 없습니다.</td></tr></tbody></table></div>
       </div>
     </div>
 
-    <!-- 회비 내역: 기본 년회비 설정 + 연도/월 필터 + 전체/미납/납부완료 탭 + 납부완료 시 잔액 반영 -->
     <div id="t-finance" class="tab-pane">
       <div class="card" style="background: linear-gradient(135deg, #163329, #0e221b);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -452,10 +457,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>💰 입출금 & 벌금 내역</span>
-          <span style="font-size:11px; color:var(--text-muted);">벌금은 [납부완료] 시 잔액 반영</span>
-        </div>
+        <div class="card-title"><span>💰 입출금 & 벌금 내역</span><span style="font-size:11px; color:var(--text-muted);">벌금은 [납부완료] 시 잔액 반영</span></div>
         <div class="form-row-2" style="margin-bottom:10px;">
           <select id="fin-year-filter" onchange="renderFinance()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:8px;padding:8px 10px;font-size:13px;"><option value="all">전체 연도</option></select>
           <select id="fin-month-filter" onchange="renderFinance()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:8px;padding:8px 10px;font-size:13px;"><option value="all">전체 월</option></select>
@@ -466,12 +468,7 @@
           <button class="seg-btn" id="fin-tab-paid" onclick="setFinFilter('paid')">납부완료</button>
         </div>
         <div class="fin-summary-bar" id="fin-period-summary"></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>날짜 (년-월)</th><th>구분</th><th>내역</th><th>금액</th><th>상태</th><th class="admin-only">관리</th></tr></thead>
-            <tbody id="fin-tbody"><tr><td colspan="6">회비 내역이 없습니다.</td></tr></tbody>
-          </table>
-        </div>
+        <div class="table-wrap"><table><thead><tr><th>날짜 (년-월)</th><th>구분</th><th>내역</th><th>금액</th><th>상태</th><th class="admin-only">관리</th></tr></thead><tbody id="fin-tbody"><tr><td colspan="6">회비 내역이 없습니다.</td></tr></tbody></table></div>
       </div>
     </div>
 
@@ -1160,7 +1157,6 @@
       }));
     };
 
-    // 관리자 로그인 전환 시 DB 실시간 리스너 자동 재연결 보완
     onAuthStateChanged(auth, (user) => {
       const loginScreen = document.getElementById('login-screen'), authLoading = document.getElementById('auth-loading'), loginWrap = document.getElementById('login-form-wrap');
       if (authLoading) authLoading.style.display = 'none';
@@ -1283,7 +1279,6 @@
     const getEffectiveRoundHandi = (r) => (r.appliedHandi !== undefined && r.appliedHandi !== null && r.appliedHandi !== '') ? Number(r.appliedHandi) : getRegisteredHandi(r.player);
     const calcFineAmount = (r) => { const actualScore = Number(r.score), handi = getEffectiveRoundHandi(r), over = actualScore - (72 + handi); return over <= 0 ? { over: 0, amount: 0, handi } : { over, amount: Math.min(over * 100000, 500000), handi }; };
 
-    // 자동 벌금 저장 시 최초에는 paid: false(미납)로 생성, 이미 납부완료된 건 재계산 시 paid: true 유지
     const syncRoundFine = (roundKey, roundObj) => {
       const { over, amount } = calcFineAmount({ ...roundObj, key: roundKey }), fineKey = 'fine_' + roundKey, fineRef = ref(db, 'finance/' + fineKey);
       const existingFine = allFinance.find(f => f.key === fineKey);
@@ -1314,10 +1309,11 @@
       return { enriched, playerAutoPoints, playerManualPoints };
     };
 
-    const computeAllMemberPoints = () => {
-      const totals = {}, months = new Set(); allRounds.forEach(r => { if (r.date) months.add(r.date.slice(0, 7)); });
+    const computeAllMemberPoints = (yearFilter = 'all') => {
+      const totals = {}, months = new Set();
+      allRounds.forEach(r => { if (r.date && (yearFilter === 'all' || r.date.startsWith(yearFilter))) months.add(r.date.slice(0, 7)); });
       months.forEach(m => { const { playerAutoPoints } = computeMonthResults(m); Object.entries(playerAutoPoints).forEach(([p, info]) => { totals[p] = (totals[p] || 0) + info.base + info.bonus; }); });
-      allPoints.forEach(p => { totals[p.player] = (totals[p.player] || 0) + Number(p.amount); });
+      allPoints.forEach(p => { if (yearFilter === 'all' || (p.date && p.date.startsWith(yearFilter))) totals[p.player] = (totals[p.player] || 0) + Number(p.amount); });
       return totals;
     };
 
@@ -1706,20 +1702,52 @@
       document.getElementById('handi-tbody').innerHTML = list.length ? list.map(m => { if (m.count > 0) rankNum++; return `<tr><td>${m.count > 0 ? `<span class="rank-badge ${rankNum<=3?'rank-'+rankNum:''}">${rankNum}</span>` : '-'}</td><td style="font-weight:700;">${esc(m.name)}</td><td>${m.avg !== null ? m.avg + '타' : '-'}</td><td style="color:var(--gold);font-weight:700;">${m.handi !== null ? m.handi : `<span style="color:var(--text-muted);font-size:11px;">-</span>`}</td><td>${m.count}회</td></tr>`; }).join('') : '<tr><td colspan="5">등록된 회원이 없습니다.</td></tr>';
     };
 
+    // 회원 탭: 선택된 연도(기본값: 올해) 기준 포인트 표시
+    window.renderMembersTab = () => {
+      const curYearStr = new Date().toISOString().slice(0, 4);
+      const selYear = document.getElementById('members-year-filter')?.value || curYearStr;
+      const ptsTh = document.getElementById('members-pts-th');
+      if (ptsTh) ptsTh.innerText = selYear === 'all' ? '누적 포인트' : `${selYear}년 포인트`;
+
+      const ptsMap = computeAllMemberPoints(selYear);
+      const list = Object.entries(memberStats).map(([name, s]) => ({
+        name, key: s.key, role: s.role, regHandi: s.regHandi, count: s.scores.length, best: s.best, points: ptsMap[name] || 0
+      })).sort((a, b) => a.regHandi - b.regHandi);
+
+      document.getElementById('member-count').innerText = `총 ${list.length}명`;
+      document.getElementById('members-tbody').innerHTML = list.length ? list.map(m => `
+        <tr>
+          <td><b>${esc(m.name)}</b>${m.role !== '회원' ? `<span class="role-badge">${esc(m.role)}</span>` : ''}</td>
+          <td>${m.count}회</td>
+          <td>${m.best !== '-' ? m.best+'타' : '-'}</td>
+          <td style="color:var(--gold);font-weight:700;">${m.regHandi}</td>
+          <td style="color:var(--green-accent);font-weight:800;">${m.points.toLocaleString()} P</td>
+          <td class="admin-only">${m.key ? `<div class="action-btns"><button class="btn-edit" onclick="openEdit('member','${m.key}')">수정</button><button class="btn-del" onclick="deleteMember('${m.key}')">삭제</button></div>` : '-'}</td>
+        </tr>`).join('') : '<tr><td colspan="6">등록된 회원이 없습니다.</td></tr>';
+    };
+
     window.renderAll = () => {
       memberStats = {}; Object.entries(registeredMembers).forEach(([key, m]) => { memberStats[m.name] = { key, role: m.role || '회원', regHandi: Number(m.initHandi ?? 18), scores: [], total: 0, best: '-' }; });
       allRounds.forEach(r => { if (!memberStats[r.player]) memberStats[r.player] = { key: null, role: '회원', regHandi: 18, scores: [], total: 0, best: 999 }; if (memberStats[r.player].best === '-') memberStats[r.player].best = 999; memberStats[r.player].scores.push(r); memberStats[r.player].total += Number(r.score); if (Number(r.score) < memberStats[r.player].best) memberStats[r.player].best = Number(r.score); });
-      memberTotalPoints = computeAllMemberPoints();
-      const years = new Set([new Date().toISOString().slice(0, 4)]); allRounds.forEach(r => { if (r.date) years.add(r.date.slice(0, 4)); }); allPoints.forEach(p => { if (p.date) years.add(p.date.slice(0, 4)); });
+      memberTotalPoints = computeAllMemberPoints('all');
+
+      const curYearStr = new Date().toISOString().slice(0, 4);
+      const years = new Set([curYearStr]); allRounds.forEach(r => { if (r.date) years.add(r.date.slice(0, 4)); }); allPoints.forEach(p => { if (p.date) years.add(p.date.slice(0, 4)); });
       const sortedYears = Array.from(years).sort((a, b) => b.localeCompare(a));
 
       const hyEl = document.getElementById('handi-year-filter'); if (hyEl) { const cur = hyEl.value || 'all'; hyEl.innerHTML = '<option value="all">전체 시즌</option>' + sortedYears.map(y => `<option value="${y}">${y}년</option>`).join(''); hyEl.value = (cur === 'all' || sortedYears.includes(cur)) ? cur : 'all'; }
       window.renderHandiRank();
 
-      const allMembersList = Object.entries(memberStats).map(([name, s]) => ({ name, key: s.key, role: s.role, regHandi: s.regHandi, count: s.scores.length, best: s.best, points: memberTotalPoints[name] || 0 })).sort((a, b) => a.regHandi - b.regHandi);
-      document.getElementById('member-count').innerText = `총 ${allMembersList.length}명`;
-      document.getElementById('members-tbody').innerHTML = allMembersList.length ? allMembersList.map(m => `<tr><td><b>${esc(m.name)}</b>${m.role !== '회원' ? `<span class="role-badge">${esc(m.role)}</span>` : ''}</td><td>${m.count}회</td><td>${m.best !== '-' ? m.best+'타' : '-'}</td><td style="color:var(--gold);font-weight:700;">${m.regHandi}</td><td style="color:var(--green-accent);font-weight:800;">${m.points.toLocaleString()} P</td><td class="admin-only">${m.key ? `<div class="action-btns"><button class="btn-edit" onclick="openEdit('member','${m.key}')">수정</button><button class="btn-del" onclick="deleteMember('${m.key}')">삭제</button></div>` : '-'}</td></tr>`).join('') : '<tr><td colspan="6">등록된 회원이 없습니다.</td></tr>';
+      const myEl = document.getElementById('members-year-filter');
+      if (myEl) {
+        const prev = myEl.dataset.inited ? myEl.value : curYearStr;
+        myEl.innerHTML = sortedYears.map(y => `<option value="${y}">${y}년 포인트</option>`).join('') + '<option value="all">전체 누적</option>';
+        myEl.value = (prev === 'all' || sortedYears.includes(prev)) ? prev : curYearStr;
+        myEl.dataset.inited = '1';
+      }
+      window.renderMembersTab();
 
+      const allMembersList = Object.entries(memberStats).map(([name, s]) => ({ name, regHandi: s.regHandi })).sort((a, b) => a.regHandi - b.regHandi);
       const optionsHtml = allMembersList.map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('');
       const updateSelect = (id, ph) => { const el = document.getElementById(id); if (!el) return; const cur = el.value; el.innerHTML = `<option value="">${ph}</option>` + optionsHtml; el.value = cur; };
       updateSelect('personal-select', '회원을 선택하세요'); updateSelect('in-player-select', '-- 등록된 회원 중 선택 --'); updateSelect('pt-player', '-- 회원 선택 --'); updateSelect('f-player', '-- 회원 선택 --'); updateSelect('live-single-player', '-- 회원 선택 --');
@@ -1765,70 +1793,39 @@
       document.getElementById('personal-points-tbody').innerHTML = manualPtsList.length ? manualPtsList.map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.reason)}</td><td style="color:${p.amount>=0?'var(--green-accent)':'var(--red-accent)'};font-weight:700;">${p.amount>=0?'+':''}${p.amount}P</td></tr>`).join('') : '<tr><td colspan="3">개별 지급/차감 내역이 없습니다.</td></tr>';
     };
 
-    // ==========================================
-    // 회비 내역 / 기본 년회비 / 미납 & 납부완료 관리
-    // ==========================================
     window.saveDefaultAnnualFee = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const val = Number(document.getElementById('default-annual-fee-input').value);
       if (!val || val <= 0) return alert("올바른 기본 년회비 금액(동)을 입력하세요.");
-      set(ref(db, 'financeConfig/defaultAnnualFee'), val)
-        .then(() => alert(`기본 년회비가 ${val.toLocaleString()}동으로 저장되었습니다.`))
-        .catch(err => alert("저장 실패: " + err.message));
+      set(ref(db, 'financeConfig/defaultAnnualFee'), val).then(() => alert(`기본 년회비가 ${val.toLocaleString()}동으로 저장되었습니다.`)).catch(err => alert("저장 실패: " + err.message));
     };
 
-    window.setFinFilter = (status) => {
-      finStatusFilter = status;
-      ['all', 'unpaid', 'paid'].forEach(s => { const b = document.getElementById('fin-tab-' + s); if (b) b.classList.toggle('active', s === status); });
-      window.renderFinance();
-    };
-
-    window.toggleFinPaid = (key, markPaid) => {
-      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
-      update(ref(db, 'finance/' + key), { paid: markPaid })
-        .catch(err => alert("상태 변경 실패: " + err.message));
-    };
-
+    window.setFinFilter = (status) => { finStatusFilter = status; ['all', 'unpaid', 'paid'].forEach(s => { const b = document.getElementById('fin-tab-' + s); if (b) b.classList.toggle('active', s === status); }); window.renderFinance(); };
+    window.toggleFinPaid = (key, markPaid) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); update(ref(db, 'finance/' + key), { paid: markPaid }).catch(err => alert("상태 변경 실패: " + err.message)); };
     window.toggleFinFields = () => { const cat = document.getElementById('f-category').value, pWrap = document.getElementById('f-player-wrap'); if (pWrap) pWrap.style.opacity = (cat === '년회비' || cat === '벌금' || cat === '월회비') ? '1' : '0.4'; };
-    window.saveFin = () => {
-      const date = document.getElementById('f-date').value, cat = document.getElementById('f-category').value, p = document.getElementById('f-player').value, descInput = document.getElementById('f-desc').value.trim(), amt = Number(document.getElementById('f-amount').value);
-      if (!date || !amt) return alert("날짜와 금액을 입력하세요."); if (cat === '년회비' && !p) return alert("년회비는 회원을 선택해야 합니다.");
-      push(ref(db, 'finance'), { date, desc: descInput || (p ? `${p} ${cat}` : cat), type: cat === '출금' ? 'out' : 'in', amount: amt, category: cat, player: p, year: date.slice(0, 4), paid: true })
-        .then(() => { alert("회비 내역이 저장되었습니다!"); document.getElementById('f-desc').value = ""; document.getElementById('f-amount').value = ""; }).catch(err => alert("회비 저장 실패: " + err.message));
-    };
+    window.saveFin = () => { const date = document.getElementById('f-date').value, cat = document.getElementById('f-category').value, p = document.getElementById('f-player').value, descInput = document.getElementById('f-desc').value.trim(), amt = Number(document.getElementById('f-amount').value); if (!date || !amt) return alert("날짜와 금액을 입력하세요."); if (cat === '년회비' && !p) return alert("년회비는 회원을 선택해야 합니다."); push(ref(db, 'finance'), { date, desc: descInput || (p ? `${p} ${cat}` : cat), type: cat === '출금' ? 'out' : 'in', amount: amt, category: cat, player: p, year: date.slice(0, 4), paid: true }).then(() => { alert("회비 내역이 저장되었습니다!"); document.getElementById('f-desc').value = ""; document.getElementById('f-amount').value = ""; }).catch(err => alert("회비 저장 실패: " + err.message)); };
 
     window.quickMarkAnnualFee = (playerName) => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const y = document.getElementById('fee-year-select').value || new Date().toISOString().slice(0, 4);
       const defFee = Number(document.getElementById('default-annual-fee-input')?.value) || defaultAnnualFee || 2000000;
       const val = prompt(`${playerName}님의 ${y}년 년회비 납부 금액(동)을 입력하세요`, String(defFee));
-      if (val === null) return;
-      const a = Number(val); if (!a || a <= 0) return alert("올바른 금액을 입력하세요.");
+      if (val === null) return; const a = Number(val); if (!a || a <= 0) return alert("올바른 금액을 입력하세요.");
       set(ref(db, 'finance/' + `annual_${y}_${safeKey(playerName)}`), { date: `${y}-${new Date().toISOString().slice(5, 10)}`, desc: `[년회비] ${playerName} (${y}년)`, type: 'in', amount: a, category: '년회비', player: playerName, year: y, paid: true }).catch(err => alert("저장 실패: " + err.message));
     };
 
     window.deleteFin = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const f = allFinance.find(x => x.key === key); if (f && confirm(`'${f.desc}' (${Number(f.amount).toLocaleString()}동) 내역을 삭제할까요?`)) remove(ref(db, 'finance/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
 
     window.renderFinance = () => {
-      // 실제 잔액은 납부완료(paid !== false) 항목만 합산!
       let balance = 0, totalUnpaidAmt = 0, totalUnpaidCnt = 0;
-      allFinance.forEach(f => {
-        if (isFinPaid(f)) balance += (f.type === 'in' ? Number(f.amount) : -Number(f.amount));
-        else { totalUnpaidAmt += Number(f.amount); totalUnpaidCnt++; }
-      });
+      allFinance.forEach(f => { if (isFinPaid(f)) balance += (f.type === 'in' ? Number(f.amount) : -Number(f.amount)); else { totalUnpaidAmt += Number(f.amount); totalUnpaidCnt++; } });
       document.getElementById('fin-balance').innerText = balance.toLocaleString();
       const unpaidTopEl = document.getElementById('fin-unpaid-total');
-      if (unpaidTopEl) {
-        unpaidTopEl.innerHTML = totalUnpaidCnt > 0 ? `⏳ 전체 미납(미수금): <b>${totalUnpaidAmt.toLocaleString()} 동</b> (${totalUnpaidCnt}건)` : '✅ 미납된 벌금/회비가 없습니다.';
-        unpaidTopEl.style.color = totalUnpaidCnt > 0 ? '#fca5a5' : '#6ee7b7';
-      }
+      if (unpaidTopEl) { unpaidTopEl.innerHTML = totalUnpaidCnt > 0 ? `⏳ 전체 미납(미수금): <b>${totalUnpaidAmt.toLocaleString()} 동</b> (${totalUnpaidCnt}건)` : '✅ 미납된 벌금/회비가 없습니다.'; unpaidTopEl.style.color = totalUnpaidCnt > 0 ? '#fca5a5' : '#6ee7b7'; }
 
-      const feeYearEl = document.getElementById('fee-year-select');
-      const finYearEl = document.getElementById('fin-year-filter');
-      const ySet = new Set([new Date().toISOString().slice(0, 4)]);
+      const feeYearEl = document.getElementById('fee-year-select'), finYearEl = document.getElementById('fin-year-filter'), ySet = new Set([new Date().toISOString().slice(0, 4)]);
       allFinance.forEach(f => { if (f.year) ySet.add(String(f.year)); else if (f.date) ySet.add(f.date.slice(0, 4)); });
       const sortedFinYears = Array.from(ySet).sort((a, b) => b.localeCompare(a));
-
       if (feeYearEl) { const curY = feeYearEl.value || new Date().toISOString().slice(0, 4); feeYearEl.innerHTML = sortedFinYears.map(y => `<option value="${y}">${y}년</option>`).join(''); feeYearEl.value = sortedFinYears.includes(curY) ? curY : sortedFinYears[0]; }
       if (finYearEl) { const curFY = finYearEl.value || 'all'; finYearEl.innerHTML = '<option value="all">전체 연도</option>' + sortedFinYears.map(y => `<option value="${y}">${y}년</option>`).join(''); finYearEl.value = (curFY === 'all' || sortedFinYears.includes(curFY)) ? curFY : 'all'; }
 
@@ -1840,51 +1837,20 @@
         }).join('') : '<tr><td colspan="4">등록된 회원이 없습니다.</td></tr>';
       }
 
-      // 입출금 & 벌금 내역 필터링 (연도 + 월 + 상태탭)
-      const fYear = finYearEl ? finYearEl.value : 'all';
-      const fMonth = document.getElementById('fin-month-filter')?.value || 'all';
-
-      const dateFiltered = allFinance.filter(f => {
-        const d = f.date || '';
-        if (fYear !== 'all' && !d.startsWith(fYear)) return false;
-        if (fMonth !== 'all' && d.slice(5, 7) !== fMonth) return false;
-        return true;
-      });
-
-      const periodUnpaid = dateFiltered.filter(f => !isFinPaid(f));
-      const periodUnpaidSum = periodUnpaid.reduce((a, b) => a + Number(b.amount), 0);
+      const fYear = finYearEl ? finYearEl.value : 'all', fMonth = document.getElementById('fin-month-filter')?.value || 'all';
+      const dateFiltered = allFinance.filter(f => { const d = f.date || ''; if (fYear !== 'all' && !d.startsWith(fYear)) return false; if (fMonth !== 'all' && d.slice(5, 7) !== fMonth) return false; return true; });
+      const periodUnpaid = dateFiltered.filter(f => !isFinPaid(f)), periodUnpaidSum = periodUnpaid.reduce((a, b) => a + Number(b.amount), 0);
       const periodPaidNet = dateFiltered.filter(f => isFinPaid(f)).reduce((a, b) => a + (b.type === 'in' ? Number(b.amount) : -Number(b.amount)), 0);
+      const unpaidTabBtn = document.getElementById('fin-tab-unpaid'); if (unpaidTabBtn) unpaidTabBtn.innerText = `미납 (${periodUnpaid.length}건)`;
+      const sumBar = document.getElementById('fin-period-summary'); if (sumBar) sumBar.innerHTML = `<span>선택기간 완료 합계: <b style="color:var(--gold);">${periodPaidNet >= 0 ? '+' : ''}${periodPaidNet.toLocaleString()}동</b></span><span>선택기간 미납: <b style="color:${periodUnpaidSum > 0 ? 'var(--red-accent)' : 'var(--green-accent)'};">${periodUnpaidSum.toLocaleString()}동 (${periodUnpaid.length}건)</b></span>`;
 
-      const unpaidTabBtn = document.getElementById('fin-tab-unpaid');
-      if (unpaidTabBtn) unpaidTabBtn.innerText = `미납 (${periodUnpaid.length}건)`;
-
-      const sumBar = document.getElementById('fin-period-summary');
-      if (sumBar) {
-        sumBar.innerHTML = `
-          <span>선택기간 완료 합계: <b style="color:var(--gold);">${periodPaidNet >= 0 ? '+' : ''}${periodPaidNet.toLocaleString()}동</b></span>
-          <span>선택기간 미납: <b style="color:${periodUnpaidSum > 0 ? 'var(--red-accent)' : 'var(--green-accent)'};">${periodUnpaidSum.toLocaleString()}동 (${periodUnpaid.length}건)</b></span>`;
-      }
-
-      const finalRows = dateFiltered.filter(f => {
-        if (finStatusFilter === 'unpaid') return !isFinPaid(f);
-        if (finStatusFilter === 'paid') return isFinPaid(f);
-        return true;
-      });
-
+      const finalRows = dateFiltered.filter(f => finStatusFilter === 'unpaid' ? !isFinPaid(f) : (finStatusFilter === 'paid' ? isFinPaid(f) : true));
       document.getElementById('fin-tbody').innerHTML = finalRows.length ? finalRows.map(f => {
         const paid = isFinPaid(f), ym = f.date ? f.date.slice(0, 7) : '';
         const statusCell = paid
           ? `<span class="badge-paid">납부완료</span>${(f.category === '벌금' && window.isAdmin) ? ` <button class="btn-unpay" onclick="toggleFinPaid('${f.key}',false)">↩미납</button>` : ''}`
           : `<span class="badge-unpaid">미납</span>${window.isAdmin ? ` <button class="btn-pay" onclick="toggleFinPaid('${f.key}',true)">✅ 납부완료</button>` : ''}`;
-        return `
-          <tr>
-            <td>${esc(f.date)}<span class="sub-note">[${esc(ym)}]</span></td>
-            <td><span class="role-badge">${esc(f.category || (f.type === 'out' ? '출금' : '입금'))}</span></td>
-            <td>${esc(f.desc)}</td>
-            <td style="color:${!paid ? 'var(--text-muted)' : (f.type==='in'?'var(--green-accent)':'var(--red-accent)')};font-weight:700;">${f.type==='in'?'+':'-'}${Number(f.amount).toLocaleString()}동</td>
-            <td>${statusCell}</td>
-            <td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openEdit('finance','${f.key}')">수정</button><button class="btn-del" onclick="deleteFin('${f.key}')">삭제</button></div></td>
-          </tr>`;
+        return `<tr><td>${esc(f.date)}<span class="sub-note">[${esc(ym)}]</span></td><td><span class="role-badge">${esc(f.category || (f.type === 'out' ? '출금' : '입금'))}</span></td><td>${esc(f.desc)}</td><td style="color:${!paid ? 'var(--text-muted)' : (f.type==='in'?'var(--green-accent)':'var(--red-accent)')};font-weight:700;">${f.type==='in'?'+':'-'}${Number(f.amount).toLocaleString()}동</td><td>${statusCell}</td><td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openEdit('finance','${f.key}')">수정</button><button class="btn-del" onclick="deleteFin('${f.key}')">삭제</button></div></td></tr>`;
       }).join('') : '<tr><td colspan="6">해당 조건의 내역이 없습니다.</td></tr>';
     };
 
