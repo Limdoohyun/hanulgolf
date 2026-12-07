@@ -86,6 +86,7 @@
     .btn-sm { background: #0b1914; color: var(--gold-light); border: 1px solid var(--card-border); padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
     .btn-sm.active { background: var(--gold); color: #0b1914; border-color: var(--gold); font-weight: 800; }
     .btn-sm-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 6px 10px; border-radius: 7px; font-size: 12px; cursor: pointer; font-weight: 800; }
+    .btn-sm-warn { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 700; }
 
     .btn-next-hole { width: 100%; margin-top: 12px; padding: 15px 16px; background: linear-gradient(135deg, #f3e5ab, #d4af37); color: #0b1914; border: none; border-radius: 10px; font-size: 16px; font-weight: 900; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); transition: transform 0.12s ease; }
     .btn-next-hole:active { transform: scale(0.98); }
@@ -419,14 +420,17 @@
       <div class="card"><div class="card-title"><span>⭐ 개별 포인트 지급/차감 내역</span></div><div class="table-wrap"><table><thead><tr><th>날짜</th><th>사유</th><th>포인트</th></tr></thead><tbody id="personal-points-tbody"><tr><td colspan="3">회원을 선택하세요.</td></tr></tbody></table></div></div>
     </div>
 
-    <!-- 회원 탭: 연도 선택 추가 (올해 기본 / 전체 누적) -->
+    <!-- 회원 탭: 연도 선택 (올해 기본) + 중복 회원 정리 버튼 -->
     <div id="t-members" class="tab-pane">
       <div class="card">
         <div class="card-title">
           <div><span>👥 등록 회원 명단</span><span style="font-size:11px; color:var(--text-muted); margin-left:6px;" id="member-count">총 0명</span></div>
-          <select id="members-year-filter" onchange="renderMembersTab()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:6px;padding:5px 8px;font-size:12px;">
-            <option value="all">전체 누적</option>
-          </select>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-sm-warn admin-only" id="dedup-members-btn" onclick="cleanupDuplicateMembers()">🧹 중복 회원 정리</button>
+            <select id="members-year-filter" onchange="renderMembersTab()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:6px;padding:5px 8px;font-size:12px;">
+              <option value="all">전체 누적</option>
+            </select>
+          </div>
         </div>
         <div class="table-wrap"><table><thead><tr><th>이름</th><th>라운드</th><th>베스트</th><th>등록 핸디</th><th id="members-pts-th">포인트</th><th class="admin-only">관리</th></tr></thead><tbody id="members-tbody"><tr><td colspan="6">등록된 회원이 없습니다.</td></tr></tbody></table></div>
       </div>
@@ -918,6 +922,18 @@
     const getActiveSchedule = () => (selectedLiveDate && allSchedules[selectedLiveDate]) ? allSchedules[selectedLiveDate] : null;
     const getActiveLiveList = () => (!selectedLiveDate || !allLiveRoot[selectedLiveDate]) ? [] : Object.entries(allLiveRoot[selectedLiveDate]).map(([key, val]) => ({ key, ...val }));
 
+    // 모든 연도 셀렉트를 기본 '올해'로 초기화하고 사용자 변경 시 유지
+    const syncYearSelect = (selectId, sortedYears, allLabel, yearSuffix = '년') => {
+      const el = document.getElementById(selectId);
+      if (!el) return;
+      const curYearStr = new Date().toISOString().slice(0, 4);
+      const prev = el.dataset.inited ? el.value : curYearStr;
+      el.innerHTML = (allLabel ? `<option value="all">${allLabel}</option>` : '') +
+        sortedYears.map(y => `<option value="${y}">${y}${yearSuffix}</option>`).join('');
+      el.value = ((prev === 'all' && allLabel) || sortedYears.includes(prev)) ? prev : curYearStr;
+      el.dataset.inited = '1';
+    };
+
     const initScheduleEventSelects = () => {
       const opts = '<option value="0">없음</option>' + Array.from({length: 18}, (_, i) => `<option value="${i+1}">${i+1}홀</option>`).join('');
       ['rs-longi-1', 'rs-longi-2', 'rs-near-1', 'rs-near-2'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
@@ -926,16 +942,15 @@
 
     const initFinMonthSelect = () => {
       const mEl = document.getElementById('fin-month-filter'); if (!mEl) return;
-      mEl.innerHTML = '<option value="all">전체 월</option>' + Array.from({length: 12}, (_, i) => {
-        const m = String(i + 1).padStart(2, '0');
-        return `<option value="${m}">${i + 1}월</option>`;
-      }).join('');
+      mEl.innerHTML = '<option value="all">전체 월</option>' + Array.from({length: 12}, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}월</option>`).join('');
     };
     initFinMonthSelect();
 
+    const getUniqueSortedMemberNames = () => Array.from(new Set(Object.values(registeredMembers).map(m => (m.name || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+
     const renderAdminGroupInputs = (groupsData = {}) => {
       const box = document.getElementById('rs-groups-container'); if (!box) return;
-      const membersArr = Object.values(registeredMembers).map(m => m.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+      const membersArr = getUniqueSortedMemberNames();
       const optsHtml = '<option value="">-- 미지정 --</option>' + membersArr.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
       box.innerHTML = GROUP_NAMES.map(g => `<div class="rs-group-box"><div class="rs-group-title">${g}</div><div class="rs-group-grid">${[0, 1, 2, 3].map(idx => `<select class="rs-gp-sel" data-group="${g}" data-slot="${idx}">${optsHtml}</select>`).join('')}</div></div>`).join('');
       box.querySelectorAll('.rs-gp-sel').forEach(sel => { const g = sel.dataset.group, slot = Number(sel.dataset.slot); sel.value = (groupsData[g]?.players && groupsData[g].players[slot]) ? groupsData[g].players[slot] : ''; });
@@ -1040,8 +1055,9 @@
 
     const updateMyNameButton = () => { const btn = document.getElementById('my-name-btn'); if (btn) btn.innerText = myName ? `👤 ${myName}` : '👤 이름 선택'; };
 
+    // 중복 이름 제거된 본인 선택 팝업
     window.openIdentityModal = (manual = false) => {
-      const membersArr = Object.values(registeredMembers).map(m => m.name).filter(Boolean).sort((a, b) => a.localeCompare(b));
+      const membersArr = getUniqueSortedMemberNames();
       if (!membersArr.length) { if (manual) alert('등록된 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.'); return; }
       document.getElementById('identity-members-grid').innerHTML = membersArr.map(n => `<button type="button" class="id-pick-btn ${myName === n ? 'selected' : ''}" onclick="selectMyIdentity('${esc(n)}')">${esc(n)}</button>`).join('');
       document.getElementById('identity-modal').style.display = 'flex';
@@ -1144,12 +1160,7 @@
 
       unsubscribes.push(onValue(ref(db, 'rounds'), (snap) => { const data = snap.val(); allRounds = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : []; renderLiveBoard(); window.renderAll(); }));
       unsubscribes.push(onValue(ref(db, 'finance'), (snap) => { const data = snap.val(); allFinance = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.date || '').localeCompare(a.date || '')) : []; window.renderFinance(); }));
-      unsubscribes.push(onValue(ref(db, 'financeConfig'), (snap) => {
-        const val = snap.val() || {};
-        defaultAnnualFee = Number(val.defaultAnnualFee) || 2000000;
-        const inp = document.getElementById('default-annual-fee-input');
-        if (inp) inp.value = defaultAnnualFee;
-      }));
+      unsubscribes.push(onValue(ref(db, 'financeConfig'), (snap) => { const val = snap.val() || {}; defaultAnnualFee = Number(val.defaultAnnualFee) || 2000000; const inp = document.getElementById('default-annual-fee-input'); if (inp) inp.value = defaultAnnualFee; }));
       unsubscribes.push(onValue(ref(db, 'tourneyConfig'), (snap) => { tourneyConfigs = snap.val() || {}; window.renderTourney(); }));
       unsubscribes.push(onValue(ref(db, 'news'), (snap) => {
         const data = snap.val(); allNews = data ? Object.entries(data).map(([key, val]) => ({ key, ...val })).reverse() : [];
@@ -1275,7 +1286,12 @@
       return { text: `+${diff}`, cls: 'term-double' };
     };
 
-    const getRegisteredHandi = (playerName) => { const m = Object.values(registeredMembers).find(x => x.name === playerName); return m ? Number(m.initHandi ?? 18) : 18; };
+    // 회원 탭에 표시되는 최신 값(마지막 항목)과 100% 동일하게 등록 핸디를 조회
+    const getRegisteredHandi = (playerName) => {
+      const clean = (playerName || '').trim();
+      const matches = Object.values(registeredMembers).filter(x => (x.name || '').trim() === clean);
+      return matches.length ? Number(matches[matches.length - 1].initHandi ?? 18) : 18;
+    };
     const getEffectiveRoundHandi = (r) => (r.appliedHandi !== undefined && r.appliedHandi !== null && r.appliedHandi !== '') ? Number(r.appliedHandi) : getRegisteredHandi(r.player);
     const calcFineAmount = (r) => { const actualScore = Number(r.score), handi = getEffectiveRoundHandi(r), over = actualScore - (72 + handi); return over <= 0 ? { over: 0, amount: 0, handi } : { over, amount: Math.min(over * 100000, 500000), handi }; };
 
@@ -1664,7 +1680,13 @@
     window.submitEdit = () => {
       if (!currentEdit || !window.isAdmin) return;
       const { type, key } = currentEdit;
-      if (type === 'member') { const n = document.getElementById('ed-m-name').value.trim(), r = document.getElementById('ed-m-role').value, h = Number(document.getElementById('ed-m-handi').value) || 0; if (!n) return alert("회원 이름을 입력하세요."); update(ref(db, 'members/' + key), { name: n, role: r, initHandi: h }).then(() => window.closeEditModal()).catch(err => alert("수정 실패: " + err.message)); }
+      if (type === 'member') {
+        const n = document.getElementById('ed-m-name').value.trim(), r = document.getElementById('ed-m-role').value, h = Number(document.getElementById('ed-m-handi').value) || 0;
+        if (!n) return alert("회원 이름을 입력하세요.");
+        const otherDup = Object.entries(registeredMembers).some(([k, m]) => k !== key && (m.name || '').trim() === n);
+        if (otherDup) return alert(`'${n}' 이름이 이미 다른 회원으로 등록되어 있습니다.`);
+        update(ref(db, 'members/' + key), { name: n, role: r, initHandi: h }).then(() => window.closeEditModal()).catch(err => alert("수정 실패: " + err.message));
+      }
       else if (type === 'round') { const d = document.getElementById('ed-r-date').value, c = document.getElementById('ed-r-course').value.trim(), p = document.getElementById('ed-r-player').value.trim(), s = Number(document.getElementById('ed-r-score').value), h = Number(document.getElementById('ed-r-handi').value); if (!d || !c || !p || !s) return alert("모든 항목을 입력하세요."); const u = { date: d, course: c, player: p, score: s, appliedHandi: isNaN(h) ? 0 : h }; update(ref(db, 'rounds/' + key), u).then(() => syncRoundFine(key, u)).then(() => window.closeEditModal()).catch(err => alert("수정 실패: " + err.message)); }
       else if (type === 'scorecard_live') { const rec = allLiveRoot[selectedLiveDate]?.[key]; if (!rec) return; const holes = {}; document.querySelectorAll('#edit-modal-body .sc-hole-inp').forEach(inp => { const v = Number(inp.value || 0); if (v > 0) holes[inp.dataset.hole] = v; }); update(ref(db, `live/${selectedLiveDate}/${key}`), { holes }).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message)); }
       else if (type === 'scorecard_round') { const rec = allRounds.find(x => x.key === key); if (!rec) return; const holes = {}; let sum = 0, cnt = 0; document.querySelectorAll('#edit-modal-body .sc-hole-inp').forEach(inp => { const v = Number(inp.value || 0); if (v > 0) { holes[inp.dataset.hole] = v; sum += v; cnt++; } }); if (cnt > 0 && cnt < 18) return alert(`현재 ${cnt}개 홀만 입력되었습니다. 18홀을 모두 입력하세요.`); const pars = rec.pars || findCourseParsByName(rec.course), ns = cnt === 18 ? sum : rec.score, u = { ...rec, holes, pars, score: ns }; delete u.key; update(ref(db, 'rounds/' + key), { holes, pars, score: ns }).then(() => syncRoundFine(key, u)).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message)); }
@@ -1675,8 +1697,52 @@
       else if (type === 'hidden_holes') { const sel = Array.from(document.querySelectorAll('.hh-btn.selected')).map(b => Number(b.dataset.hole)); if (sel.length !== 12) return alert(`정확히 12개 홀을 선택해야 합니다. (현재 ${sel.length}개)`); set(ref(db, 'tourneyConfig/' + key), { hiddenHoles: sel.sort((a, b) => a - b) }).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message)); }
     };
 
-    window.saveMember = () => { const n = document.getElementById('m-name').value.trim(), r = document.getElementById('m-role').value, h = Number(document.getElementById('m-handi').value) || 0; if (!n) return alert("회원 이름을 입력하세요."); push(ref(db, 'members'), { name: n, role: r, initHandi: h }).then(() => { alert(`${n} 회원이 등록되었습니다!`); document.getElementById('m-name').value = ""; }).catch(err => alert("회원 저장 실패: " + err.message)); };
+    // 회원 등록 시 같은 이름 중복 차단
+    window.saveMember = () => {
+      const n = document.getElementById('m-name').value.trim(), r = document.getElementById('m-role').value, h = Number(document.getElementById('m-handi').value) || 0;
+      if (!n) return alert("회원 이름을 입력하세요.");
+      const dup = Object.values(registeredMembers).some(m => (m.name || '').trim() === n);
+      if (dup) return alert(`'${n}' 회원은 이미 등록되어 있습니다.\n정보를 바꾸시려면 [👥 회원] 탭에서 해당 회원의 '수정' 버튼을 눌러주세요.`);
+      push(ref(db, 'members'), { name: n, role: r, initHandi: h }).then(() => { alert(`${n} 회원이 등록되었습니다!`); document.getElementById('m-name').value = ""; }).catch(err => alert("회원 저장 실패: " + err.message));
+    };
+
     window.deleteMember = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const m = registeredMembers[key]; if (m && confirm(`'${m.name}' 회원을 명단에서 삭제할까요?`)) remove(ref(db, 'members/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
+
+    // 중복 회원 1클릭 안전 정리 (화면에 보이는 최신 1건만 남기고 옛날 중복 데이터 삭제)
+    window.cleanupDuplicateMembers = () => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const grouped = {};
+      Object.entries(registeredMembers).forEach(([key, m]) => {
+        const clean = (m.name || '').trim();
+        if (!clean) return;
+        if (!grouped[clean]) grouped[clean] = [];
+        grouped[clean].push({ key, ...m, name: clean });
+      });
+
+      const dupNames = Object.keys(grouped).filter(name => grouped[name].length > 1);
+      if (!dupNames.length) return alert("중복 등록된 회원이 없습니다. 깔끔한 상태입니다!");
+
+      const summary = dupNames.map(name => {
+        const arr = grouped[name];
+        const keep = arr[arr.length - 1];
+        return `• ${name}: ${arr.length}건 → 최신 1건(핸디 ${keep.initHandi ?? 18})만 남김`;
+      }).join('\n');
+
+      if (!confirm(`아래 중복 회원의 옛날 데이터를 삭제해 정리할까요?\n\n${summary}`)) return;
+
+      const removals = [];
+      dupNames.forEach(name => {
+        const arr = grouped[name];
+        for (let i = 0; i < arr.length - 1; i++) {
+          removals.push(remove(ref(db, 'members/' + arr[i].key)));
+        }
+      });
+
+      Promise.all(removals)
+        .then(() => alert(`✅ ${dupNames.length}명의 중복 회원 데이터가 깔끔하게 정리되었습니다!`))
+        .catch(err => alert("정리 실패: " + err.message));
+    };
+
     window.saveManualPoint = () => { const d = document.getElementById('pt-date').value, p = document.getElementById('pt-player').value, a = Number(document.getElementById('pt-amount').value), r = document.getElementById('pt-reason').value.trim(); if (!d || !p || !a || !r) return alert("날짜, 회원, 포인트, 사유를 모두 입력하세요."); push(ref(db, 'points'), { date: d, player: p, amount: a, reason: r }).then(() => { alert(`${p}님에게 ${a > 0 ? '+' : ''}${a}P 입력되었습니다.`); document.getElementById('pt-amount').value = ""; document.getElementById('pt-reason').value = ""; }).catch(err => alert("포인트 저장 실패: " + err.message)); };
     window.deleteManualPoint = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const p = allPoints.find(x => x.key === key); if (p && confirm(`${p.player} (${p.amount}P / ${p.reason}) 내역을 삭제할까요?`)) remove(ref(db, 'points/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
 
@@ -1693,16 +1759,16 @@
     window.deleteRound = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const r = allRounds.find(x => x.key === key); if (r && confirm(`${r.date} ${r.course}\n${r.player} (${r.score}타) 기록을 삭제할까요?\n(연동된 자동 벌금 내역도 함께 삭제됩니다)`)) remove(ref(db, 'rounds/' + key)).then(() => remove(ref(db, 'finance/fine_' + key))).catch(err => alert("삭제 실패: " + err.message)); };
 
     window.renderHandiRank = () => {
-      const selYear = document.getElementById('handi-year-filter')?.value || 'all', subLbl = document.getElementById('handi-sub-label');
+      const curYearStr = new Date().toISOString().slice(0, 4);
+      const selYear = document.getElementById('handi-year-filter')?.value || curYearStr, subLbl = document.getElementById('handi-sub-label');
       if (subLbl) subLbl.innerText = `72타 기준 자동산출 (${selYear === 'all' ? '전체 시즌' : selYear + '년'})`;
-      const periodMap = {}; Object.entries(registeredMembers).forEach(([, m]) => { periodMap[m.name] = { regHandi: Number(m.initHandi ?? 18), count: 0, total: 0 }; });
-      allRounds.forEach(r => { if (selYear !== 'all' && !(r.date && r.date.startsWith(selYear))) return; if (!periodMap[r.player]) periodMap[r.player] = { regHandi: 18, count: 0, total: 0 }; periodMap[r.player].count += 1; periodMap[r.player].total += Number(r.score); });
+      const periodMap = {}; Object.entries(registeredMembers).forEach(([, m]) => { const n = (m.name || '').trim(); if (n) periodMap[n] = { regHandi: Number(m.initHandi ?? 18), count: 0, total: 0 }; });
+      allRounds.forEach(r => { if (selYear !== 'all' && !(r.date && r.date.startsWith(selYear))) return; const p = (r.player || '').trim(); if (!p) return; if (!periodMap[p]) periodMap[p] = { regHandi: 18, count: 0, total: 0 }; periodMap[p].count += 1; periodMap[p].total += Number(r.score); });
       const list = Object.entries(periodMap).map(([name, s]) => { const has = s.count > 0, avg = has ? Number((s.total / s.count).toFixed(1)) : null; return { name, avg, handi: has ? Math.max(0, Math.round(avg - 72)) : null, count: s.count, regHandi: s.regHandi }; }).sort((a, b) => { if (a.count > 0 && b.count === 0) return -1; if (a.count === 0 && b.count > 0) return 1; if (a.count > 0 && b.count > 0) return (a.handi - b.handi) || (a.avg - b.avg); return a.regHandi - b.regHandi; });
       let rankNum = 0;
       document.getElementById('handi-tbody').innerHTML = list.length ? list.map(m => { if (m.count > 0) rankNum++; return `<tr><td>${m.count > 0 ? `<span class="rank-badge ${rankNum<=3?'rank-'+rankNum:''}">${rankNum}</span>` : '-'}</td><td style="font-weight:700;">${esc(m.name)}</td><td>${m.avg !== null ? m.avg + '타' : '-'}</td><td style="color:var(--gold);font-weight:700;">${m.handi !== null ? m.handi : `<span style="color:var(--text-muted);font-size:11px;">-</span>`}</td><td>${m.count}회</td></tr>`; }).join('') : '<tr><td colspan="5">등록된 회원이 없습니다.</td></tr>';
     };
 
-    // 회원 탭: 선택된 연도(기본값: 올해) 기준 포인트 표시
     window.renderMembersTab = () => {
       const curYearStr = new Date().toISOString().slice(0, 4);
       const selYear = document.getElementById('members-year-filter')?.value || curYearStr;
@@ -1727,24 +1793,34 @@
     };
 
     window.renderAll = () => {
-      memberStats = {}; Object.entries(registeredMembers).forEach(([key, m]) => { memberStats[m.name] = { key, role: m.role || '회원', regHandi: Number(m.initHandi ?? 18), scores: [], total: 0, best: '-' }; });
-      allRounds.forEach(r => { if (!memberStats[r.player]) memberStats[r.player] = { key: null, role: '회원', regHandi: 18, scores: [], total: 0, best: 999 }; if (memberStats[r.player].best === '-') memberStats[r.player].best = 999; memberStats[r.player].scores.push(r); memberStats[r.player].total += Number(r.score); if (Number(r.score) < memberStats[r.player].best) memberStats[r.player].best = Number(r.score); });
+      memberStats = {};
+      const nameCounts = {};
+      Object.entries(registeredMembers).forEach(([key, m]) => {
+        const clean = (m.name || '').trim(); if (!clean) return;
+        nameCounts[clean] = (nameCounts[clean] || 0) + 1;
+        memberStats[clean] = { key, role: m.role || '회원', regHandi: Number(m.initHandi ?? 18), scores: [], total: 0, best: '-' };
+      });
+      const dupCount = Object.values(nameCounts).filter(c => c > 1).length;
+      const dedupBtn = document.getElementById('dedup-members-btn');
+      if (dedupBtn) dedupBtn.innerText = dupCount > 0 ? `🧹 중복 회원 정리 (${dupCount}명)` : '🧹 중복 회원 정리';
+
+      allRounds.forEach(r => {
+        const p = (r.player || '').trim(); if (!p) return;
+        if (!memberStats[p]) memberStats[p] = { key: null, role: '회원', regHandi: 18, scores: [], total: 0, best: 999 };
+        if (memberStats[p].best === '-') memberStats[p].best = 999;
+        memberStats[p].scores.push(r); memberStats[p].total += Number(r.score);
+        if (Number(r.score) < memberStats[p].best) memberStats[p].best = Number(r.score);
+      });
       memberTotalPoints = computeAllMemberPoints('all');
 
       const curYearStr = new Date().toISOString().slice(0, 4);
       const years = new Set([curYearStr]); allRounds.forEach(r => { if (r.date) years.add(r.date.slice(0, 4)); }); allPoints.forEach(p => { if (p.date) years.add(p.date.slice(0, 4)); });
       const sortedYears = Array.from(years).sort((a, b) => b.localeCompare(a));
 
-      const hyEl = document.getElementById('handi-year-filter'); if (hyEl) { const cur = hyEl.value || 'all'; hyEl.innerHTML = '<option value="all">전체 시즌</option>' + sortedYears.map(y => `<option value="${y}">${y}년</option>`).join(''); hyEl.value = (cur === 'all' || sortedYears.includes(cur)) ? cur : 'all'; }
+      syncYearSelect('handi-year-filter', sortedYears, '전체 시즌', '년');
       window.renderHandiRank();
 
-      const myEl = document.getElementById('members-year-filter');
-      if (myEl) {
-        const prev = myEl.dataset.inited ? myEl.value : curYearStr;
-        myEl.innerHTML = sortedYears.map(y => `<option value="${y}">${y}년 포인트</option>`).join('') + '<option value="all">전체 누적</option>';
-        myEl.value = (prev === 'all' || sortedYears.includes(prev)) ? prev : curYearStr;
-        myEl.dataset.inited = '1';
-      }
+      syncYearSelect('members-year-filter', sortedYears, '전체 누적', '년 포인트');
       window.renderMembersTab();
 
       const allMembersList = Object.entries(memberStats).map(([name, s]) => ({ name, regHandi: s.regHandi })).sort((a, b) => a.regHandi - b.regHandi);
@@ -1762,7 +1838,7 @@
         return `<tr><td><span class="rank-badge ${i<3?'rank-'+(i+1):''}">${i+1}</span></td><td><b>${esc(r.player)}</b><span class="sub-note">${esc(r.course)}</span></td><td><b>${r.actualScore}타</b></td><td style="color:${r.vsHandi <= 0 ? 'var(--green-accent)' : 'var(--red-accent)'};font-weight:700;">${vsStr}<span class="sub-note">(H${r.handi})</span></td><td style="color:var(--gold);font-weight:800;">${totalMonthPts.toLocaleString()} P<span class="sub-note">${ptDetail.join(' / ')}</span></td><td><button class="btn-card" onclick="openScorecardModal('round','${r.key}')">📋 보기</button></td><td class="admin-only"><div class="action-btns"><button class="btn-edit" onclick="openEdit('round','${r.key}')">수정</button><button class="btn-del" onclick="deleteRound('${r.key}')">삭제</button></div></td></tr>`;
       }).join('') : '<tr><td colspan="7">해당 월의 기록이 없습니다.</td></tr>';
 
-      const pyEl = document.getElementById('personal-year'); if (pyEl) { const curY = pyEl.value || 'all'; pyEl.innerHTML = '<option value="all">전체 연도</option>' + sortedYears.map(y => `<option value="${y}">${y}년</option>`).join(''); pyEl.value = (curY === 'all' || sortedYears.includes(curY)) ? curY : 'all'; }
+      syncYearSelect('personal-year', sortedYears, '전체 연도', '년');
       const tDates = Array.from(new Set(allRounds.map(r => r.date).filter(Boolean))).sort((a, b) => b.localeCompare(a)), tSel = document.getElementById('tourney-date-select');
       if (tSel) { const prev = tSel.value; tSel.innerHTML = tDates.length ? tDates.map(d => `<option value="${d}">${d}</option>`).join('') : '<option value="">날짜 없음</option>'; tSel.value = (prev && tDates.includes(prev)) ? prev : (tDates[0] || ''); }
 
@@ -1770,7 +1846,7 @@
     };
 
     window.renderPersonal = () => {
-      const name = document.getElementById('personal-select').value, year = document.getElementById('personal-year').value, s = memberStats[name];
+      const name = document.getElementById('personal-select').value, curYearStr = new Date().toISOString().slice(0, 4), year = document.getElementById('personal-year').value || curYearStr, s = memberStats[name];
       if (!s) {
         document.getElementById('personal-stats').innerHTML = `<div class="stat-box"><div class="lbl">평균 타수</div><div class="val">-</div></div><div class="stat-box"><div class="lbl">베스트</div><div class="val">-</div></div><div class="stat-box"><div class="lbl">등록 핸디</div><div class="val">-</div></div><div class="stat-box"><div class="lbl">누적 포인트</div><div class="val">-</div></div>`;
         document.getElementById('personal-monthly-tbody').innerHTML = '<tr><td colspan="6">회원을 선택하세요.</td></tr>';
@@ -1823,13 +1899,17 @@
       const unpaidTopEl = document.getElementById('fin-unpaid-total');
       if (unpaidTopEl) { unpaidTopEl.innerHTML = totalUnpaidCnt > 0 ? `⏳ 전체 미납(미수금): <b>${totalUnpaidAmt.toLocaleString()} 동</b> (${totalUnpaidCnt}건)` : '✅ 미납된 벌금/회비가 없습니다.'; unpaidTopEl.style.color = totalUnpaidCnt > 0 ? '#fca5a5' : '#6ee7b7'; }
 
-      const feeYearEl = document.getElementById('fee-year-select'), finYearEl = document.getElementById('fin-year-filter'), ySet = new Set([new Date().toISOString().slice(0, 4)]);
+      const curYearStr = new Date().toISOString().slice(0, 4), ySet = new Set([curYearStr]);
       allFinance.forEach(f => { if (f.year) ySet.add(String(f.year)); else if (f.date) ySet.add(f.date.slice(0, 4)); });
       const sortedFinYears = Array.from(ySet).sort((a, b) => b.localeCompare(a));
-      if (feeYearEl) { const curY = feeYearEl.value || new Date().toISOString().slice(0, 4); feeYearEl.innerHTML = sortedFinYears.map(y => `<option value="${y}">${y}년</option>`).join(''); feeYearEl.value = sortedFinYears.includes(curY) ? curY : sortedFinYears[0]; }
-      if (finYearEl) { const curFY = finYearEl.value || 'all'; finYearEl.innerHTML = '<option value="all">전체 연도</option>' + sortedFinYears.map(y => `<option value="${y}">${y}년</option>`).join(''); finYearEl.value = (curFY === 'all' || sortedFinYears.includes(curFY)) ? curFY : 'all'; }
 
-      const selFeeYear = feeYearEl ? feeYearEl.value : new Date().toISOString().slice(0, 4), membersArr = Object.values(registeredMembers), feeTbody = document.getElementById('annual-fee-tbody');
+      syncYearSelect('fee-year-select', sortedFinYears, null, '년');
+      syncYearSelect('fin-year-filter', sortedFinYears, '전체 연도', '년');
+
+      const selFeeYear = document.getElementById('fee-year-select')?.value || curYearStr;
+      // 년회비 표에서도 중복 회원 이름 제거
+      const membersArr = Array.from(new Map(Object.values(registeredMembers).filter(m => m && (m.name || '').trim()).map(m => [(m.name || '').trim(), { ...m, name: (m.name || '').trim() }])).values());
+      const feeTbody = document.getElementById('annual-fee-tbody');
       if (feeTbody) {
         feeTbody.innerHTML = membersArr.length ? membersArr.map(m => {
           const paidSum = allFinance.filter(f => isFinPaid(f) && f.category === '년회비' && f.player === m.name && ((f.year && String(f.year) === selFeeYear) || (f.date && f.date.startsWith(selFeeYear)))).reduce((a, b) => a + Number(b.amount), 0);
@@ -1837,7 +1917,7 @@
         }).join('') : '<tr><td colspan="4">등록된 회원이 없습니다.</td></tr>';
       }
 
-      const fYear = finYearEl ? finYearEl.value : 'all', fMonth = document.getElementById('fin-month-filter')?.value || 'all';
+      const fYear = document.getElementById('fin-year-filter')?.value || curYearStr, fMonth = document.getElementById('fin-month-filter')?.value || 'all';
       const dateFiltered = allFinance.filter(f => { const d = f.date || ''; if (fYear !== 'all' && !d.startsWith(fYear)) return false; if (fMonth !== 'all' && d.slice(5, 7) !== fMonth) return false; return true; });
       const periodUnpaid = dateFiltered.filter(f => !isFinPaid(f)), periodUnpaidSum = periodUnpaid.reduce((a, b) => a + Number(b.amount), 0);
       const periodPaidNet = dateFiltered.filter(f => isFinPaid(f)).reduce((a, b) => a + (b.type === 'in' ? Number(b.amount) : -Number(b.amount)), 0);
