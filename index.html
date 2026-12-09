@@ -77,8 +77,10 @@
     .role-badge { font-size: 10px; background: rgba(212, 175, 55, 0.2); color: var(--gold); padding: 2px 5px; border-radius: 4px; margin-left: 4px; }
     .sub-note { font-size: 10px; color: var(--text-muted); display: block; margin-top: 2px; }
 
-    .action-btns { display: inline-flex; gap: 4px; align-items: center; justify-content: center; }
+    .action-btns { display: inline-flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: nowrap; }
     .btn-edit { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid var(--gold); padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .btn-withdraw { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b; padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .btn-restore { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 3px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-del { background: rgba(239, 68, 68, 0.2); color: var(--red-accent); border: 1px solid var(--red-accent); padding: 3px 7px; border-radius: 5px; font-size: 11px; cursor: pointer; white-space: nowrap; }
     .btn-card { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.6); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-pay { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -87,6 +89,10 @@
     .btn-sm.active { background: var(--gold); color: #0b1914; border-color: var(--gold); font-weight: 800; }
     .btn-sm-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green-accent); padding: 6px 10px; border-radius: 7px; font-size: 12px; cursor: pointer; font-weight: 800; }
     .btn-sm-warn { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 700; }
+
+    .withdrawn-box { background: #0b1914; border: 1px dashed rgba(245, 158, 11, 0.5); border-radius: 12px; padding: 12px; margin-top: 12px; }
+    .withdrawn-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(30, 63, 51, 0.45); gap: 8px; font-size: 13px; }
+    .withdrawn-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .btn-next-hole { width: 100%; margin-top: 12px; padding: 15px 16px; background: linear-gradient(135deg, #f3e5ab, #d4af37); color: #0b1914; border: none; border-radius: 10px; font-size: 16px; font-weight: 900; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); transition: transform 0.12s ease; }
     .btn-next-hole:active { transform: scale(0.98); }
@@ -252,7 +258,7 @@
       th { padding: 11px 6px; font-size: 13px; }
       td { padding: 12px 6px; }
       .rank-badge { width: 26px; height: 26px; line-height: 26px; font-size: 13px; }
-      .btn-edit, .btn-del, .btn-card, .btn-pay { padding: 4px 9px; font-size: 12px; }
+      .btn-edit, .btn-withdraw, .btn-restore, .btn-del, .btn-card, .btn-pay { padding: 4px 9px; font-size: 12px; }
       .stat-grid { gap: 16px; }
       .stat-box { padding: 20px 12px; }
       .stat-box .lbl { font-size: 13px; }
@@ -420,12 +426,13 @@
       <div class="card"><div class="card-title"><span>⭐ 개별 포인트 지급/차감 내역</span></div><div class="table-wrap"><table><thead><tr><th>날짜</th><th>사유</th><th>포인트</th></tr></thead><tbody id="personal-points-tbody"><tr><td colspan="3">회원을 선택하세요.</td></tr></tbody></table></div></div>
     </div>
 
-    <!-- 회원 탭: 연도 선택 (올해 기본) + 중복 회원 정리 버튼 -->
+    <!-- 회원 탭: 탈퇴(숨김) vs 완전 삭제 + 관리자용 탈퇴 회원 보기/복구 -->
     <div id="t-members" class="tab-pane">
       <div class="card">
         <div class="card-title">
           <div><span>👥 등록 회원 명단</span><span style="font-size:11px; color:var(--text-muted); margin-left:6px;" id="member-count">총 0명</span></div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-sm admin-only" id="toggle-withdrawn-btn" onclick="toggleWithdrawnList()">👻 탈퇴 회원 보기 (0명)</button>
             <button class="btn-sm-warn admin-only" id="dedup-members-btn" onclick="cleanupDuplicateMembers()">🧹 중복 회원 정리</button>
             <select id="members-year-filter" onchange="renderMembersTab()" style="background:#0b1914;color:#fff;border:1px solid var(--card-border);border-radius:6px;padding:5px 8px;font-size:12px;">
               <option value="all">전체 누적</option>
@@ -433,6 +440,14 @@
           </div>
         </div>
         <div class="table-wrap"><table><thead><tr><th>이름</th><th>라운드</th><th>베스트</th><th>등록 핸디</th><th id="members-pts-th">포인트</th><th class="admin-only">관리</th></tr></thead><tbody id="members-tbody"><tr><td colspan="6">등록된 회원이 없습니다.</td></tr></tbody></table></div>
+
+        <div id="withdrawn-members-wrap" class="admin-block admin-only" style="display:none !important;">
+          <div class="withdrawn-box">
+            <div style="font-size:13px; font-weight:800; color:#fcd34d; margin-bottom:4px;">👻 탈퇴(숨김) 처리된 회원</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">회원 명단·핸디 순위·이름 선택·조편성·년회비 표에서 가려져 있으며, 과거 성적 및 총 잔액은 그대로 보존됩니다.</div>
+            <div id="withdrawn-members-list"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -910,7 +925,7 @@
     let selectedLiveDate = '', defaultAnnualFee = 2000000, finStatusFilter = 'all';
     let tourneyConfigs = {}, registeredMembers = {}, memberStats = {}, memberTotalPoints = {};
     let currentEdit = null, liveMode = 'group', currentLiveHole = 1, tourneyMode = 'peoria';
-    let livePhotoOpen = true, selectedGuideSubIdx = -1;
+    let livePhotoOpen = true, selectedGuideSubIdx = -1, showWithdrawnList = false;
     let unsubscribes = [], dbListenersActive = false, currentAuthEmail = '';
 
     let myName = localStorage.getItem('hanul_my_name') || '';
@@ -919,10 +934,24 @@
     window._clearCurrentEdit = () => { currentEdit = null; };
 
     const isFinPaid = (f) => f && f.paid !== false;
+    const isMemberWithdrawn = (m) => Boolean(m && m.withdrawn === true);
+
+    const getWithdrawnMemberNamesSet = () => {
+      const activeNames = new Set();
+      const withdrawnNames = new Set();
+      Object.values(registeredMembers).forEach(m => {
+        const n = (m?.name || '').trim();
+        if (!n) return;
+        if (isMemberWithdrawn(m)) withdrawnNames.add(n);
+        else activeNames.add(n);
+      });
+      activeNames.forEach(n => withdrawnNames.delete(n));
+      return withdrawnNames;
+    };
+
     const getActiveSchedule = () => (selectedLiveDate && allSchedules[selectedLiveDate]) ? allSchedules[selectedLiveDate] : null;
     const getActiveLiveList = () => (!selectedLiveDate || !allLiveRoot[selectedLiveDate]) ? [] : Object.entries(allLiveRoot[selectedLiveDate]).map(([key, val]) => ({ key, ...val }));
 
-    // 모든 연도 셀렉트를 기본 '올해'로 초기화하고 사용자 변경 시 유지
     const syncYearSelect = (selectId, sortedYears, allLabel, yearSuffix = '년') => {
       const el = document.getElementById(selectId);
       if (!el) return;
@@ -946,14 +975,24 @@
     };
     initFinMonthSelect();
 
-    const getUniqueSortedMemberNames = () => Array.from(new Set(Object.values(registeredMembers).map(m => (m.name || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+    // 활동 중인 회원 이름만 중복 없이 정렬 반환 (이름 선택 · 조편성 공용)
+    const getUniqueSortedMemberNames = () => Array.from(new Set(
+      Object.values(registeredMembers)
+        .filter(m => !isMemberWithdrawn(m))
+        .map(m => (m.name || '').trim())
+        .filter(Boolean)
+    )).sort((a, b) => a.localeCompare(b));
 
     const renderAdminGroupInputs = (groupsData = {}) => {
       const box = document.getElementById('rs-groups-container'); if (!box) return;
       const membersArr = getUniqueSortedMemberNames();
       const optsHtml = '<option value="">-- 미지정 --</option>' + membersArr.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
       box.innerHTML = GROUP_NAMES.map(g => `<div class="rs-group-box"><div class="rs-group-title">${g}</div><div class="rs-group-grid">${[0, 1, 2, 3].map(idx => `<select class="rs-gp-sel" data-group="${g}" data-slot="${idx}">${optsHtml}</select>`).join('')}</div></div>`).join('');
-      box.querySelectorAll('.rs-gp-sel').forEach(sel => { const g = sel.dataset.group, slot = Number(sel.dataset.slot); sel.value = (groupsData[g]?.players && groupsData[g].players[slot]) ? groupsData[g].players[slot] : ''; });
+      box.querySelectorAll('.rs-gp-sel').forEach(sel => {
+        const g = sel.dataset.group, slot = Number(sel.dataset.slot);
+        const savedVal = (groupsData[g]?.players && groupsData[g].players[slot]) ? groupsData[g].players[slot] : '';
+        sel.value = membersArr.includes(savedVal) ? savedVal : '';
+      });
     };
 
     const getHoleEventInfo = (holeNum1to18, sched = getActiveSchedule()) => {
@@ -1055,10 +1094,9 @@
 
     const updateMyNameButton = () => { const btn = document.getElementById('my-name-btn'); if (btn) btn.innerText = myName ? `👤 ${myName}` : '👤 이름 선택'; };
 
-    // 중복 이름 제거된 본인 선택 팝업
     window.openIdentityModal = (manual = false) => {
       const membersArr = getUniqueSortedMemberNames();
-      if (!membersArr.length) { if (manual) alert('등록된 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.'); return; }
+      if (!membersArr.length) { if (manual) alert('등록된 활동 회원이 아직 없습니다. 관리자가 회원을 먼저 등록해 주세요.'); return; }
       document.getElementById('identity-members-grid').innerHTML = membersArr.map(n => `<button type="button" class="id-pick-btn ${myName === n ? 'selected' : ''}" onclick="selectMyIdentity('${esc(n)}')">${esc(n)}</button>`).join('');
       document.getElementById('identity-modal').style.display = 'flex';
       if (manual) window.pushOverlayState('identity');
@@ -1071,6 +1109,10 @@
     };
 
     const applyMyIdentityDefaults = () => {
+      if (myName && getWithdrawnMemberNamesSet().has(myName)) {
+        myName = '';
+        localStorage.removeItem('hanul_my_name');
+      }
       updateMyNameButton(); if (!myName) return;
       const pSel = document.getElementById('personal-select'); if (pSel && !pSel.value) { pSel.value = myName; window.renderPersonal(); }
       const spSel = document.getElementById('live-single-player'); if (spSel && (!spSel.value || spSel.value !== myName)) spSel.value = myName;
@@ -1147,7 +1189,8 @@
         registeredMembers = snap.val() || {}; window.renderAll();
         const curRsDate = document.getElementById('rs-date')?.value;
         renderAdminGroupInputs((curRsDate && allSchedules[curRsDate]?.groups) ? allSchedules[curRsDate].groups : {});
-        if (!myName && !identityPromptedOnce && !window.isAdmin && Object.keys(registeredMembers).length > 0) { identityPromptedOnce = true; window.openIdentityModal(false); }
+        const activeCount = getUniqueSortedMemberNames().length;
+        if (!myName && !identityPromptedOnce && !window.isAdmin && activeCount > 0) { identityPromptedOnce = true; window.openIdentityModal(false); }
         else applyMyIdentityDefaults();
       }));
 
@@ -1196,7 +1239,7 @@
     window.exportAllCsv = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const today = new Date().toISOString().slice(0, 10), lines = [];
-      lines.push(csvRow(['[1. 회원 명단 및 누적 포인트]']));
+      lines.push(csvRow(['[1. 활동 회원 명단 및 누적 포인트]']));
       lines.push(csvRow(['회원명', '직책', '참여횟수', '베스트타수', '등록핸디', '누적포인트']));
       Object.entries(memberStats).map(([name, s]) => ({ name, role: s.role, count: s.scores.length, best: s.best, regHandi: s.regHandi, pts: memberTotalPoints[name] || 0 }))
         .sort((a, b) => a.regHandi - b.regHandi).forEach(m => lines.push(csvRow([m.name, m.role, m.count, m.best, m.regHandi, m.pts])));
@@ -1286,7 +1329,6 @@
       return { text: `+${diff}`, cls: 'term-double' };
     };
 
-    // 회원 탭에 표시되는 최신 값(마지막 항목)과 100% 동일하게 등록 핸디를 조회
     const getRegisteredHandi = (playerName) => {
       const clean = (playerName || '').trim();
       const matches = Object.values(registeredMembers).filter(x => (x.name || '').trim() === clean);
@@ -1524,7 +1566,14 @@
 
     const renderLiveGroupDropdowns = () => {
       const grp = document.getElementById('live-group-name')?.value || '1조', sched = getActiveSchedule(), players = sched?.groups?.[grp]?.players || ['', '', '', ''];
-      [0, 1, 2, 3].forEach(idx => { const el = document.getElementById('gp-' + (idx + 1)); if (el) el.value = players[idx] || ''; });
+      const activeSet = new Set(getUniqueSortedMemberNames());
+      [0, 1, 2, 3].forEach(idx => {
+        const el = document.getElementById('gp-' + (idx + 1));
+        if (el) {
+          const val = players[idx] || '';
+          el.value = activeSet.has(val) ? val : '';
+        }
+      });
     };
 
     window.onLiveGroupSelectChange = () => { const grp = document.getElementById('live-group-name').value, sched = getActiveSchedule(); renderLiveGroupDropdowns(); currentLiveHole = Number(sched?.groups?.[grp]?.currentHole || 1); renderLiveParStrip(); renderLiveInputUI(); };
@@ -1684,7 +1733,7 @@
         const n = document.getElementById('ed-m-name').value.trim(), r = document.getElementById('ed-m-role').value, h = Number(document.getElementById('ed-m-handi').value) || 0;
         if (!n) return alert("회원 이름을 입력하세요.");
         const otherDup = Object.entries(registeredMembers).some(([k, m]) => k !== key && (m.name || '').trim() === n);
-        if (otherDup) return alert(`'${n}' 이름이 이미 다른 회원으로 등록되어 있습니다.`);
+        if (otherDup) return alert(`'${n}' 이름이 이미 다른 회원(또는 탈퇴 회원)으로 등록되어 있습니다.`);
         update(ref(db, 'members/' + key), { name: n, role: r, initHandi: h }).then(() => window.closeEditModal()).catch(err => alert("수정 실패: " + err.message));
       }
       else if (type === 'round') { const d = document.getElementById('ed-r-date').value, c = document.getElementById('ed-r-course').value.trim(), p = document.getElementById('ed-r-player').value.trim(), s = Number(document.getElementById('ed-r-score').value), h = Number(document.getElementById('ed-r-handi').value); if (!d || !c || !p || !s) return alert("모든 항목을 입력하세요."); const u = { date: d, course: c, player: p, score: s, appliedHandi: isNaN(h) ? 0 : h }; update(ref(db, 'rounds/' + key), u).then(() => syncRoundFine(key, u)).then(() => window.closeEditModal()).catch(err => alert("수정 실패: " + err.message)); }
@@ -1697,18 +1746,160 @@
       else if (type === 'hidden_holes') { const sel = Array.from(document.querySelectorAll('.hh-btn.selected')).map(b => Number(b.dataset.hole)); if (sel.length !== 12) return alert(`정확히 12개 홀을 선택해야 합니다. (현재 ${sel.length}개)`); set(ref(db, 'tourneyConfig/' + key), { hiddenHoles: sel.sort((a, b) => a - b) }).then(() => window.closeEditModal()).catch(err => alert("저장 실패: " + err.message)); }
     };
 
-    // 회원 등록 시 같은 이름 중복 차단
     window.saveMember = () => {
       const n = document.getElementById('m-name').value.trim(), r = document.getElementById('m-role').value, h = Number(document.getElementById('m-handi').value) || 0;
       if (!n) return alert("회원 이름을 입력하세요.");
-      const dup = Object.values(registeredMembers).some(m => (m.name || '').trim() === n);
-      if (dup) return alert(`'${n}' 회원은 이미 등록되어 있습니다.\n정보를 바꾸시려면 [👥 회원] 탭에서 해당 회원의 '수정' 버튼을 눌러주세요.`);
+      const existingEntry = Object.values(registeredMembers).find(m => (m.name || '').trim() === n);
+      if (existingEntry) {
+        if (isMemberWithdrawn(existingEntry)) {
+          return alert(`'${n}' 회원은 현재 [탈퇴(숨김)] 상태입니다.\n재가입하시려면 [👥 회원 → 👻 탈퇴 회원 보기]에서 '복구' 버튼을 눌러주세요.\n테스트 데이터라면 '완전삭제' 후 새로 등록할 수 있습니다.`);
+        }
+        return alert(`'${n}' 회원은 이미 등록되어 있습니다.\n정보를 바꾸시려면 [👥 회원] 탭에서 해당 회원의 '수정' 버튼을 눌러주세요.`);
+      }
       push(ref(db, 'members'), { name: n, role: r, initHandi: h }).then(() => { alert(`${n} 회원이 등록되었습니다!`); document.getElementById('m-name').value = ""; }).catch(err => alert("회원 저장 실패: " + err.message));
     };
 
-    window.deleteMember = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const m = registeredMembers[key]; if (m && confirm(`'${m.name}' 회원을 명단에서 삭제할까요?`)) remove(ref(db, 'members/' + key)).catch(err => alert("삭제 실패: " + err.message)); };
+    // 실제 회원 탈퇴(숨김) 처리: 총 잔액 및 과거 성적은 보존하고 화면에서만 가림
+    window.withdrawMember = (key) => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const m = registeredMembers[key];
+      if (!m) return;
+      const cleanName = (m.name || '').trim();
+      const msg = `'${cleanName}' 회원을 탈퇴(숨김) 처리할까요?\n\n` +
+        `• 가려짐: 회원 명단 · 핸디 순위 · 이름 선택 · 조편성 · 년회비 표\n` +
+        `• 그대로 보존: 총 잔액 · 과거 회비/벌금 내역 · 과거 월별/대회 성적\n\n` +
+        `※ 잘못 만든 테스트 회원을 흔적 없이 지우려면 [완전삭제]를 사용하세요.`;
+      if (!confirm(msg)) return;
 
-    // 중복 회원 1클릭 안전 정리 (화면에 보이는 최신 1건만 남기고 옛날 중복 데이터 삭제)
+      const targets = Object.entries(registeredMembers).filter(([, item]) => (item?.name || '').trim() === cleanName);
+      const updates = {};
+      const today = new Date().toISOString().slice(0, 10);
+      targets.forEach(([k]) => {
+        updates[`members/${k}/withdrawn`] = true;
+        updates[`members/${k}/withdrawnAt`] = today;
+      });
+
+      update(ref(db), updates)
+        .then(() => {
+          if (myName === cleanName) {
+            myName = '';
+            localStorage.removeItem('hanul_my_name');
+            updateMyNameButton();
+          }
+          alert(`'${cleanName}' 회원이 탈퇴(숨김) 처리되었습니다.\n언제든 [👻 탈퇴 회원 보기]에서 복구할 수 있습니다.`);
+        })
+        .catch(err => alert("탈퇴 처리 실패: " + err.message));
+    };
+
+    // 탈퇴(숨김) 회원 복구
+    window.restoreMember = (key) => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const m = registeredMembers[key];
+      if (!m) return;
+      const cleanName = (m.name || '').trim();
+      if (!confirm(`'${cleanName}' 회원을 활동 회원으로 복구할까요?`)) return;
+
+      const targets = Object.entries(registeredMembers).filter(([, item]) => (item?.name || '').trim() === cleanName);
+      const updates = {};
+      targets.forEach(([k]) => {
+        updates[`members/${k}/withdrawn`] = null;
+        updates[`members/${k}/withdrawnAt`] = null;
+      });
+
+      update(ref(db), updates)
+        .then(() => alert(`'${cleanName}' 회원이 활동 회원으로 복구되었습니다.`))
+        .catch(err => alert("복구 실패: " + err.message));
+    };
+
+    // 테스트 회원 완전 삭제: 회원 정보 + 라운딩 + 회비/벌금 + 포인트 + 라이브 + 조편성 100% 영구 삭제
+    window.hardDeleteMember = (key) => {
+      if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
+      const m = registeredMembers[key];
+      if (!m) return;
+      const targetName = (m.name || '').trim();
+      if (!targetName) return;
+
+      const memKeys = Object.entries(registeredMembers)
+        .filter(([k, item]) => k === key || (item?.name || '').trim() === targetName)
+        .map(([k]) => k);
+
+      const roundKeys = allRounds
+        .filter(r => (r.player || '').trim() === targetName)
+        .map(r => r.key);
+      const roundKeySet = new Set(roundKeys);
+
+      const finKeys = allFinance
+        .filter(f => (f.player || '').trim() === targetName || (f.roundKey && roundKeySet.has(f.roundKey)))
+        .map(f => f.key);
+
+      const ptKeys = allPoints
+        .filter(p => (p.player || '').trim() === targetName)
+        .map(p => p.key);
+
+      const livePaths = [];
+      const encodedNameKey = safeKey(targetName);
+      Object.entries(allLiveRoot).forEach(([d, dateMap]) => {
+        if (!dateMap) return;
+        Object.entries(dateMap).forEach(([lk, rec]) => {
+          if (lk === encodedNameKey || (rec?.name || '').trim() === targetName) {
+            livePaths.push(`live/${d}/${lk}`);
+          }
+        });
+      });
+
+      const schedUpdates = [];
+      Object.entries(allSchedules).forEach(([d, sc]) => {
+        if (!sc || !sc.groups) return;
+        GROUP_NAMES.forEach(g => {
+          const players = sc.groups[g]?.players;
+          if (Array.isArray(players) && players.some(p => (p || '').trim() === targetName)) {
+            schedUpdates.push({
+              path: `liveSchedules/${d}/groups/${g}/players`,
+              players: players.map(p => ((p || '').trim() === targetName ? '' : p))
+            });
+          }
+        });
+      });
+
+      const warnMsg =
+        `⚠️ [테스트 회원 완전 삭제: ${targetName}]\n\n` +
+        `아래 모든 데이터가 DB에서 흔적 없이 영구 삭제됩니다:\n` +
+        `• 회원 명단: ${memKeys.length}건\n` +
+        `• 라운딩 성적: ${roundKeys.length}건\n` +
+        `• 회비/벌금 내역: ${finKeys.length}건 (총 잔액 변동 주의!)\n` +
+        `• 개별 포인트: ${ptKeys.length}건\n` +
+        `• 라이브 기록: ${livePaths.length}건 / 조편성: ${schedUpdates.length}건\n\n` +
+        `※ 실제 탈퇴 회원의 성적과 회비 잔액을 보존하려면 [탈퇴] 버튼을 사용하세요.\n` +
+        `정말 흔적 없이 완전히 삭제할까요?`;
+
+      if (!confirm(warnMsg)) return;
+      if (!confirm(`마지막 확인: '${targetName}' 회원의 모든 기록과 회비 내역을 영구 삭제합니다.\n삭제 후에는 복구할 수 없습니다. 진행할까요?`)) return;
+
+      const updates = {};
+      memKeys.forEach(k => { updates[`members/${k}`] = null; });
+      roundKeys.forEach(k => { updates[`rounds/${k}`] = null; });
+      finKeys.forEach(k => { updates[`finance/${k}`] = null; });
+      ptKeys.forEach(k => { updates[`points/${k}`] = null; });
+      livePaths.forEach(p => { updates[p] = null; });
+      schedUpdates.forEach(su => { updates[su.path] = su.players; });
+
+      update(ref(db), updates)
+        .then(() => {
+          if (myName === targetName) {
+            myName = '';
+            localStorage.removeItem('hanul_my_name');
+            updateMyNameButton();
+          }
+          alert(`✅ '${targetName}' 회원과 연결된 모든 데이터가 100% 완전 삭제되었습니다.`);
+        })
+        .catch(err => alert("완전 삭제 실패: " + err.message));
+    };
+
+    window.toggleWithdrawnList = () => {
+      showWithdrawnList = !showWithdrawnList;
+      window.renderMembersTab();
+    };
+
     window.cleanupDuplicateMembers = () => {
       if (!window.isAdmin) return alert("관리자 권한이 필요합니다.");
       const grouped = {};
@@ -1758,15 +1949,29 @@
     };
     window.deleteRound = (key) => { if (!window.isAdmin) return alert("관리자 권한이 필요합니다."); const r = allRounds.find(x => x.key === key); if (r && confirm(`${r.date} ${r.course}\n${r.player} (${r.score}타) 기록을 삭제할까요?\n(연동된 자동 벌금 내역도 함께 삭제됩니다)`)) remove(ref(db, 'rounds/' + key)).then(() => remove(ref(db, 'finance/fine_' + key))).catch(err => alert("삭제 실패: " + err.message)); };
 
+    // 핸디 순위: 탈퇴(숨김) 회원은 제외하고 계산
     window.renderHandiRank = () => {
       const curYearStr = new Date().toISOString().slice(0, 4);
       const selYear = document.getElementById('handi-year-filter')?.value || curYearStr, subLbl = document.getElementById('handi-sub-label');
       if (subLbl) subLbl.innerText = `72타 기준 자동산출 (${selYear === 'all' ? '전체 시즌' : selYear + '년'})`;
-      const periodMap = {}; Object.entries(registeredMembers).forEach(([, m]) => { const n = (m.name || '').trim(); if (n) periodMap[n] = { regHandi: Number(m.initHandi ?? 18), count: 0, total: 0 }; });
-      allRounds.forEach(r => { if (selYear !== 'all' && !(r.date && r.date.startsWith(selYear))) return; const p = (r.player || '').trim(); if (!p) return; if (!periodMap[p]) periodMap[p] = { regHandi: 18, count: 0, total: 0 }; periodMap[p].count += 1; periodMap[p].total += Number(r.score); });
+
+      const withdrawnNames = getWithdrawnMemberNamesSet();
+      const periodMap = {};
+      Object.entries(registeredMembers).forEach(([, m]) => {
+        if (isMemberWithdrawn(m)) return;
+        const n = (m.name || '').trim();
+        if (n) periodMap[n] = { regHandi: Number(m.initHandi ?? 18), count: 0, total: 0 };
+      });
+      allRounds.forEach(r => {
+        if (selYear !== 'all' && !(r.date && r.date.startsWith(selYear))) return;
+        const p = (r.player || '').trim();
+        if (!p || withdrawnNames.has(p)) return;
+        if (!periodMap[p]) periodMap[p] = { regHandi: 18, count: 0, total: 0 };
+        periodMap[p].count += 1; periodMap[p].total += Number(r.score);
+      });
       const list = Object.entries(periodMap).map(([name, s]) => { const has = s.count > 0, avg = has ? Number((s.total / s.count).toFixed(1)) : null; return { name, avg, handi: has ? Math.max(0, Math.round(avg - 72)) : null, count: s.count, regHandi: s.regHandi }; }).sort((a, b) => { if (a.count > 0 && b.count === 0) return -1; if (a.count === 0 && b.count > 0) return 1; if (a.count > 0 && b.count > 0) return (a.handi - b.handi) || (a.avg - b.avg); return a.regHandi - b.regHandi; });
       let rankNum = 0;
-      document.getElementById('handi-tbody').innerHTML = list.length ? list.map(m => { if (m.count > 0) rankNum++; return `<tr><td>${m.count > 0 ? `<span class="rank-badge ${rankNum<=3?'rank-'+rankNum:''}">${rankNum}</span>` : '-'}</td><td style="font-weight:700;">${esc(m.name)}</td><td>${m.avg !== null ? m.avg + '타' : '-'}</td><td style="color:var(--gold);font-weight:700;">${m.handi !== null ? m.handi : `<span style="color:var(--text-muted);font-size:11px;">-</span>`}</td><td>${m.count}회</td></tr>`; }).join('') : '<tr><td colspan="5">등록된 회원이 없습니다.</td></tr>';
+      document.getElementById('handi-tbody').innerHTML = list.length ? list.map(m => { if (m.count > 0) rankNum++; return `<tr><td>${m.count > 0 ? `<span class="rank-badge ${rankNum<=3?'rank-'+rankNum:''}">${rankNum}</span>` : '-'}</td><td style="font-weight:700;">${esc(m.name)}</td><td>${m.avg !== null ? m.avg + '타' : '-'}</td><td style="color:var(--gold);font-weight:700;">${m.handi !== null ? m.handi : `<span style="color:var(--text-muted);font-size:11px;">-</span>`}</td><td>${m.count}회</td></tr>`; }).join('') : '<tr><td colspan="5">등록된 활동 회원이 없습니다.</td></tr>';
     };
 
     window.renderMembersTab = () => {
@@ -1788,16 +1993,57 @@
           <td>${m.best !== '-' ? m.best+'타' : '-'}</td>
           <td style="color:var(--gold);font-weight:700;">${m.regHandi}</td>
           <td style="color:var(--green-accent);font-weight:800;">${m.points.toLocaleString()} P</td>
-          <td class="admin-only">${m.key ? `<div class="action-btns"><button class="btn-edit" onclick="openEdit('member','${m.key}')">수정</button><button class="btn-del" onclick="deleteMember('${m.key}')">삭제</button></div>` : '-'}</td>
-        </tr>`).join('') : '<tr><td colspan="6">등록된 회원이 없습니다.</td></tr>';
+          <td class="admin-only">${m.key ? `<div class="action-btns"><button class="btn-edit" onclick="openEdit('member','${m.key}')">수정</button><button class="btn-withdraw" onclick="withdrawMember('${m.key}')">탈퇴</button><button class="btn-del" onclick="hardDeleteMember('${m.key}')">완전삭제</button></div>` : '-'}</td>
+        </tr>`).join('') : '<tr><td colspan="6">등록된 활동 회원이 없습니다.</td></tr>';
+
+      // 탈퇴(숨김) 회원 목록 (관리자 전용)
+      const withdrawnMap = new Map();
+      Object.entries(registeredMembers).forEach(([k, m]) => {
+        if (!isMemberWithdrawn(m)) return;
+        const n = (m.name || '').trim();
+        if (n) withdrawnMap.set(n, { key: k, ...m, name: n });
+      });
+      const withdrawnList = Array.from(withdrawnMap.values());
+      const toggleBtn = document.getElementById('toggle-withdrawn-btn');
+      if (toggleBtn) {
+        toggleBtn.innerText = showWithdrawnList
+          ? `👻 탈퇴 회원 닫기 (${withdrawnList.length}명)`
+          : `👻 탈퇴 회원 보기 (${withdrawnList.length}명)`;
+        toggleBtn.classList.toggle('active', showWithdrawnList);
+      }
+
+      const wrap = document.getElementById('withdrawn-members-wrap');
+      const listEl = document.getElementById('withdrawn-members-list');
+      if (wrap && listEl) {
+        if (window.isAdmin && showWithdrawnList) {
+          wrap.style.setProperty('display', 'block', 'important');
+          listEl.innerHTML = withdrawnList.length ? withdrawnList.map(wm => `
+            <div class="withdrawn-row">
+              <div>
+                <b>${esc(wm.name)}</b>
+                <span class="sub-note">등록핸디 ${wm.initHandi ?? 18}${wm.withdrawnAt ? ` · 탈퇴일 ${esc(wm.withdrawnAt)}` : ''}</span>
+              </div>
+              <div class="action-btns">
+                <button class="btn-restore" onclick="restoreMember('${wm.key}')">↩ 복구</button>
+                <button class="btn-del" onclick="hardDeleteMember('${wm.key}')">완전삭제</button>
+              </div>
+            </div>
+          `).join('') : '<div style="font-size:12px;color:var(--text-muted);padding:4px 0;">탈퇴(숨김) 처리된 회원이 없습니다.</div>';
+        } else {
+          wrap.style.setProperty('display', 'none', 'important');
+        }
+      }
     };
 
     window.renderAll = () => {
       memberStats = {};
       const nameCounts = {};
+      const withdrawnNames = getWithdrawnMemberNamesSet();
+
       Object.entries(registeredMembers).forEach(([key, m]) => {
         const clean = (m.name || '').trim(); if (!clean) return;
         nameCounts[clean] = (nameCounts[clean] || 0) + 1;
+        if (isMemberWithdrawn(m)) return;
         memberStats[clean] = { key, role: m.role || '회원', regHandi: Number(m.initHandi ?? 18), scores: [], total: 0, best: '-' };
       });
       const dupCount = Object.values(nameCounts).filter(c => c > 1).length;
@@ -1805,7 +2051,7 @@
       if (dedupBtn) dedupBtn.innerText = dupCount > 0 ? `🧹 중복 회원 정리 (${dupCount}명)` : '🧹 중복 회원 정리';
 
       allRounds.forEach(r => {
-        const p = (r.player || '').trim(); if (!p) return;
+        const p = (r.player || '').trim(); if (!p || withdrawnNames.has(p)) return;
         if (!memberStats[p]) memberStats[p] = { key: null, role: '회원', regHandi: 18, scores: [], total: 0, best: 999 };
         if (memberStats[p].best === '-') memberStats[p].best = 999;
         memberStats[p].scores.push(r); memberStats[p].total += Number(r.score);
@@ -1825,7 +2071,7 @@
 
       const allMembersList = Object.entries(memberStats).map(([name, s]) => ({ name, regHandi: s.regHandi })).sort((a, b) => a.regHandi - b.regHandi);
       const optionsHtml = allMembersList.map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('');
-      const updateSelect = (id, ph) => { const el = document.getElementById(id); if (!el) return; const cur = el.value; el.innerHTML = `<option value="">${ph}</option>` + optionsHtml; el.value = cur; };
+      const updateSelect = (id, ph) => { const el = document.getElementById(id); if (!el) return; const cur = el.value; el.innerHTML = `<option value="">${ph}</option>` + optionsHtml; el.value = allMembersList.some(m => m.name === cur) ? cur : ''; };
       updateSelect('personal-select', '회원을 선택하세요'); updateSelect('in-player-select', '-- 등록된 회원 중 선택 --'); updateSelect('pt-player', '-- 회원 선택 --'); updateSelect('f-player', '-- 회원 선택 --'); updateSelect('live-single-player', '-- 회원 선택 --');
       [1,2,3,4].forEach(i => updateSelect('gp-' + i, `조원 ${i} 선택`));
       renderLiveGroupDropdowns();
@@ -1907,14 +2153,18 @@
       syncYearSelect('fin-year-filter', sortedFinYears, '전체 연도', '년');
 
       const selFeeYear = document.getElementById('fee-year-select')?.value || curYearStr;
-      // 년회비 표에서도 중복 회원 이름 제거
-      const membersArr = Array.from(new Map(Object.values(registeredMembers).filter(m => m && (m.name || '').trim()).map(m => [(m.name || '').trim(), { ...m, name: (m.name || '').trim() }])).values());
+      // 년회비 현황 표에서는 탈퇴(숨김) 회원 제외 (이미 납부한 기록과 총 잔액은 하단 내역에 100% 유지됨)
+      const membersArr = Array.from(new Map(
+        Object.values(registeredMembers)
+          .filter(m => m && !isMemberWithdrawn(m) && (m.name || '').trim())
+          .map(m => [(m.name || '').trim(), { ...m, name: (m.name || '').trim() }])
+      ).values());
       const feeTbody = document.getElementById('annual-fee-tbody');
       if (feeTbody) {
         feeTbody.innerHTML = membersArr.length ? membersArr.map(m => {
           const paidSum = allFinance.filter(f => isFinPaid(f) && f.category === '년회비' && f.player === m.name && ((f.year && String(f.year) === selFeeYear) || (f.date && f.date.startsWith(selFeeYear)))).reduce((a, b) => a + Number(b.amount), 0);
           return `<tr><td><b>${esc(m.name)}</b></td><td>${paidSum > 0 ? '<span class="badge-paid">납부완료</span>' : '<span class="badge-unpaid">미납</span>'}</td><td style="color:${paidSum > 0 ? 'var(--green-accent)' : 'var(--text-muted)'};font-weight:700;">${paidSum > 0 ? paidSum.toLocaleString() + '동' : '-'}</td><td class="admin-only"><button class="btn-edit" onclick="quickMarkAnnualFee('${esc(m.name)}')">${paidSum > 0 ? '수정' : '납부입력'}</button></td></tr>`;
-        }).join('') : '<tr><td colspan="4">등록된 회원이 없습니다.</td></tr>';
+        }).join('') : '<tr><td colspan="4">등록된 활동 회원이 없습니다.</td></tr>';
       }
 
       const fYear = document.getElementById('fin-year-filter')?.value || curYearStr, fMonth = document.getElementById('fin-month-filter')?.value || 'all';
